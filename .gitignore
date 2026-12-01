@@ -10,6 +10,7 @@ outputs/
 # Heavy regenerable render caches
 projects/**/graphics-build/parts/
 projects/**/graphics-build/renders/
+projects/**/transcript/work-base*/
 **/.cache/
 
 # Media of any kind

@@ -1,0 +1,86 @@
+{
+  "video": "projects/2.5-robotics-dq/raw/Camera-2026-11-30 15-36-39.mov",
+  "measuredFrames": [
+    90.06,
+    180.12,
+    270.18,
+    360.24,
+    450.3,
+    540.36,
+    630.42,
+    720.48,
+    810.54,
+    900.6,
+    990.66,
+    1080.72,
+    1170.78,
+    1260.84
+  ],
+  "canvas": [
+    1920,
+    1080
+  ],
+  "thresholds": {
+    "detailMax": 18.0,
+    "motionMax": 4.5,
+    "driftWarn": 2.0
+  },
+  "globalExposureDrift": {
+    "frameMeanMin": 110.3,
+    "frameMeanMax": 113.1,
+    "range": 2.8,
+    "stdev": 0.87
+  },
+  "motionExposureNormalised": true,
+  "zones": {
+    "primary": {
+      "x": [
+        1620,
+        1860
+      ],
+      "y": [
+        0,
+        960
+      ],
+      "detail": 3.6,
+      "motion": 0.75,
+      "luma": 150.9,
+      "panelTreatment": "inverted"
+    },
+    "secondary": {
+      "x": [
+        960,
+        1620
+      ],
+      "y": [
+        480,
+        720
+      ],
+      "detail": 4.0,
+      "motion": 0.74,
+      "luma": 192.7,
+      "panelTreatment": "inverted"
+    },
+    "tertiary": {
+      "x": [
+        0,
+        180
+      ],
+      "y": [
+        0,
+        720
+      ],
+      "detail": 1.0,
+      "motion": 0.75,
+      "luma": 146.6,
+      "panelTreatment": "lightReinforced"
+    }
+  },
+  "heroTypeZone": null,
+  "heroTypeZoneMinimum": {
+    "widthPx": 500,
+    "heightPx": 260
+  },
+  "heroTypeAsOverlayPossible": false,
+  "_note": "Authoritative for this job. style.json zones are a fallback and a shape reference only. Re-run if the cut changes."
+}

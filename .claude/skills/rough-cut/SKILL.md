@@ -133,6 +133,28 @@ margin lands the boundary inside the last word, and the splice clips it mid-syll
 silently truncated twelve words ("It worked fine", "let's get started", "environment properly").
 Select words by start time, then derive the segment edge from the last word's **end**.
 
+**Word *end* times are lies on sustained releases, and every mechanical gate is blind to it.**
+On 2.5-robotics-dq (2026-12-01) the human rejected a cut that had passed drift 0.0000ms, a clean
+re-listen and a full judge pass: "words are getting chopped off... for the s, uh ap". WhisperX ends
+words 100 to 1000ms early when the voice holds a sound, so a boundary placed at word end + pad lands
+inside the word. Frames, samples, drift, the audit and the same-model re-listen all measure the cut,
+not the join; a clipped syllable moves nothing they read. **Energy is the only truth at a join**, and
+the catch-all gate is a per-join re-transcription of the *render* (`joins_check.py`). The fix is three
+passes, each owned by a script in the job's `graphics-build/`:
+- `snap_edges.py`: snap any boundary that slices sounding audio out to the voiced **burst edge**
+  (10ms hop against the measured floor; a cap keeps snaps from wandering into the next word).
+- `join_fix.py`: pair-level boundary optimiser for source-adjacent kept pairs. Words in the deleted
+  span are owned by LCS match against the kept neighbours; unowned sounding words push the boundary
+  out. Guards: never reanimate audio a hand kill deleted, never cross a beat fence, bounded walk.
+- The **island pass**, run inside `joins_check.py`: a word straddling one continuous energy island is
+  invisible to word-span reasoning (there is no deleted span to inspect), so adjudicate per word at
+  the render: deleted energy for the word is ~0ms and ASR mis-heard it, or it genuinely straddles and
+  the boundary moves to the island edge.
+Adjudication forensics that kept the gate honest: a near-boundary miss with **0ms of deleted energy**
+is an ASR mis-hearing at low SNR, not a clip (25 of them on v7); a token doubled in the render but
+single in the source waveform is an artefact of the check model over natural speech, not a stutter
+(count the raw tokens, and match the render window's waveform signature against the source).
+
 **ffmpeg eats stdin and will swallow your job list.** A `while read` loop feeding segment jobs to
 ffmpeg silently loses lines — it processed 34 of 92 and then mis-parsed. Always `ffmpeg -nostdin`
 inside a read loop.
@@ -265,7 +287,15 @@ start before that.
    different model size and a disfluent `--initial_prompt`). The script then looks for any word or
    2-4 word phrase that repeats across or near a join, and any word in it that the cut transcript
    does not have.
-3. **Judging agent.** It reads the audit and the measurements behind each flag (energy traces,
+3. **Per-join intelligibility** (`graphics-build/joins_check.py`): transcribe **every join** of the
+   render (about 1.5s either side, large-v3 with alignment) and compare the heard words around the
+   join against the cut transcript's words for that window, with a precision pass on expected words
+   within about 0.45s of the boundary. A whole-cut re-listen averages over joins and misses clipped
+   syllables; this one does not. Expect near-boundary misses and adjudicate them: 0ms of deleted
+   energy for the word is an ASR mis-hearing (pass), real deleted energy moves the boundary to the
+   energy-island edge. Adjudicate render-only token doubling against the source waveform before
+   calling it a stutter.
+4. **Judging agent.** It reads the audit and the measurements behind each flag (energy traces,
    spectrograms of the flagged clips, the independent transcript), then passes or fails every flag
    with a reason. It never passes a flag because the transcript reads cleanly.
 
@@ -275,7 +305,7 @@ start before that.
    unchanged. On 2.2-learning-chaos the audit ran v1 to v8 over the whole cut each time and the
    loop cost about 7h; a re-run of the whole cut for one changed join is the rule-14 mistake moved
    one stage earlier. The full audit runs again only when a fix moves a cut across a flag boundary.
-4. **Human sign-off.** The human listens to the **full cut end to end** on their Mac and signs off.
+5. **Human sign-off.** The human listens to the **full cut end to end** on their Mac and signs off.
    A join reel is a supplement, never a phone proxy: full resolution, about 4s either side of each
    join, slated (`graphics-build/join_reel.py`). On 01-robotics-as-de the 240p, 2s reel "didn't make
    sense" and was skipped; the end-to-end listen is what found the one remaining preference (longer
@@ -288,7 +318,8 @@ start before that.
 - `outputs/base-cut.mp4` exists, opens on the hook, and has no click at any join.
 - `outputs/transcript-cut.json` is remapped onto the edited timeline.
 - Three ranked hook candidates have been put in front of the human.
-- **The base-cut gate has passed: the audit is clean or every flag is judged, and the human has
-  listened to the full cut end to end and signed off.**
+- **The base-cut gate has passed: the audit is clean or every flag is judged, every join is clean in
+  the per-join re-transcription, and the human has listened to the full cut end to end and signed
+  off.**
 
 Hand off to `graphics` only then. **The base cut is never re-rendered after that point.**
