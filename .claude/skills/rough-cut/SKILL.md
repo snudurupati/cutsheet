@@ -140,7 +140,8 @@ words 100 to 1000ms early when the voice holds a sound, so a boundary placed at 
 inside the word. Frames, samples, drift, the audit and the same-model re-listen all measure the cut,
 not the join; a clipped syllable moves nothing they read. **Energy is the only truth at a join**, and
 the catch-all gate is a per-join re-transcription of the *render* (`joins_check.py`). The fix is three
-passes, each owned by a script in the job's `graphics-build/`:
+passes, each owned by a script (canonical copies in `.claude/skills/rough-cut/scripts/`; copy into
+the job's `graphics-build/` at rough-cut setup, and write any fix back to the skill folder):
 - `snap_edges.py`: snap any boundary that slices sounding audio out to the voiced **burst edge**
   (10ms hop against the measured floor; a cap keeps snaps from wandering into the next word).
 - `join_fix.py`: pair-level boundary optimiser for source-adjacent kept pairs. Words in the deleted

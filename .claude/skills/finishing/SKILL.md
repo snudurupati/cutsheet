@@ -81,6 +81,14 @@ the mix.
 `outputs/audio-plan.json` — the effects plan and the exact filtergraph. When a graphics tweak later
 re-renders the base, re-apply the same plan instead of re-deciding every placement from scratch.
 
+**Use `scripts/plan_audio.py` then `scripts/mix_audio.py` (this skill's folder; copy into the job at
+finishing setup).** They take `--render/--job/--style/--cutsheet/--demo/--out` and derive everything:
+voice LUFS from the render, bed gain from the track's measured LUFS against `musicBedDb`, and the
+effects set from the cut sheet's structural beats (demo enter/leave, each full-frame opening, capped
+at `sfxPerVideoMax`; verified on 2.5-robotics-dq to reproduce the human-approved plan exactly). When
+the human has chosen specific beats instead, write them to `audio/sfx-plan.json` as
+`[{file, at, beat}]` entries and the planner uses them verbatim, still gated on the caps.
+
 **Record the file you wrote, as `output`.** A relative path from the job root:
 
 ```json

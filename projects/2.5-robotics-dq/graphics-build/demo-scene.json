@@ -1,0 +1,22 @@
+{
+  "screen": "../raw/Screen-2026-11-30 15-36-39.mov",
+  "enters": {
+    "cutSeconds": 474.933,
+    "frame": 14248
+  },
+  "leaves": {
+    "cutSeconds": 956.333,
+    "frame": 28690
+  },
+  "inset": {
+    "corner": "bottom-right",
+    "w": 480,
+    "h": 480,
+    "left": 1368,
+    "top": 528,
+    "radius": 24,
+    "entersOnce": true,
+    "note": "human pick 2026-12-01: bottom right"
+  },
+  "_derive": "re-derived from transcript/cutsheet-v8.json demo section on 2026-12-01"
+}

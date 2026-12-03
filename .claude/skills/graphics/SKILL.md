@@ -772,15 +772,21 @@ path. Every round re-ran the rest in full:
 Target: a one-graphic fix in 5-8 minutes. **Measured on 01-robotics-as-de (2026-10-17): 2 min 7 s**
 for one part (g21): render 16s, windowed composite + stream-copy splice (30,082 untouched frames
 packet-identical) 81s, windowed gates 2s, audio re-mux + verify_cut 29s. The chain is
-`graphics-build/rebuild.sh` + `assemble.py` on that job; `FULL=1` forces a whole pass (~15 min of
-composite and gates after the renders). Keyframes are forced at every layer boundary with no
-B-frames, which is what makes the stream-copy splice exact.
+`rebuild.sh` + `assemble.py` (canonical copies in `.claude/skills/graphics/scripts/`); `FULL=1`
+forces a whole pass (~15 min of composite and gates after the renders). Keyframes are forced at
+every layer boundary with no B-frames, which is what makes the stream-copy splice exact. A full
+chain run (all 26 parts stale, from scratch) measured 191s on 2.5-robotics-dq (2026-12-02): the
+numbers above are for the *stale one part* path the chain exists to serve.
 
-**Copy `rebuild.sh` + `assemble.py` from `projects/2.1-robotics-as-de/graphics-build/` at graphics
-setup, before the first build, and put every fix after the first through it.** On 2.2-learning-chaos
-(2026-11-14) the chain was rebuilt mid-job on day three; the fix rounds before it paid full-chain
-prices, and most of the job's excess wall time was those rounds. The chain is a starting condition
-now, not an optimization to reach for when rounds start hurting.
+**Copy `rebuild.sh` + `assemble.py` + `render.sh` + `verify_composite.py` + `make_previews.py` +
+`check_parts.py` + `copy_table.py` from `.claude/skills/graphics/scripts/` at graphics setup,
+before the first build, and put every fix after the first through it.** Do not copy them from a
+previous job: jobs drift (2.5's `verify_composite.py` grew a frame-grid seek fix that 2.1's copy
+never got; a sibling copied forward would have re-imported the false-FAIL gate). The skill folder
+is the single canonical home; a fix that survives a job gets written back there. On
+2.2-learning-chaos (2026-11-14) the chain was rebuilt mid-job on day three; the fix rounds before
+it paid full-chain prices, and most of the job's excess wall time was those rounds. The chain is a
+starting condition now, not an optimization to reach for when rounds start hurting.
 
 ### Layer freeze after the graphics sign-off (2.2-learning-chaos retrospective)
 
@@ -792,26 +798,52 @@ building it. A quiet layer is how a signed-off pass stops being signed off.
 
 ## The tool shelf: never rebuild what a past job already wrote
 
-Past jobs leave reusable, rule-12 tools. Copy them into the new job's `graphics-build/` at setup,
-adapt in place, do not rewrite:
+Past jobs leave reusable, rule-12 tools. The canonical copies live in this skill's `scripts/`
+folder; copy them into the new job's `graphics-build/` at setup, adapt in place, do not rewrite:
 
 | Need | Tool, and where it lives |
 |---|---|
-| Face position for framing/crops | `graphics-build/face_position.py` (2.2) |
-| Panel luma under each card box | `graphics-build/measure_panels.py` (2.2) |
-| OCR the screen for punch-in timing | `graphics-build/screen_ocr.py` + `ocr.swift` (2.2) |
-| Cut screen clips on the base segments | `graphics-build/splice_screen.py` (2.2) |
-| Checkpoint preview clips | `graphics-build/make_previews.py` (2.2) |
-| Copy table for the checkpoint | `graphics-build/copy_table.py` (2.2) |
-| Incremental chain | `rebuild.sh` + `assemble.py` (2.1, see above) |
+| Face position for framing/crops | `scripts/face_position.py` |
+| Panel luma under each card box | `scripts/measure_panels.py` |
+| OCR the screen for punch-in timing | `scripts/screen_ocr.py` |
+| Cut screen clips on the base segments | `scripts/splice_screen.py` |
+| Checkpoint preview clips | `scripts/make_previews.py` |
+| Copy table for the checkpoint | `scripts/copy_table.py` |
+| Incremental chain | `scripts/rebuild.sh` + `scripts/assemble.py` (see above) |
+| Composite gate | `scripts/verify_composite.py` (frame-grid seek: never re-add an off-grid `-ss`) |
+| Final-cut gate | `scripts/verify_cut.py` |
+| Demo scene + tracked inset | `scripts/demo_scene.py` + `scripts/make_demo_spec.py` (never hand-type crops) |
+| Part self-check | `scripts/check_parts.py` |
+| Push/copy verification | `scripts/push.py` |
+| Audio plan + mix | `.claude/skills/finishing/scripts/plan_audio.py` + `mix_audio.py` |
 | Zone measurement | `styles/measure_zones.py` |
 | Concept scan | `styles/scan_concepts.py` |
 
 Every tool takes its inputs as arguments and asserts what it read (hard rule 12). A tool worth
-keeping after a job gets copied into the owning skill's folder or `styles/`, with the table above
-updated. Ad hoc one-off probes (`hum.mjs`, `cues-probe.mjs` on 2.2) stay disposable; the moment one
-proves reusable it joins this shelf. Mid-job tool authoring is a hidden round: it costs a writing
-round plus a debug round, on top of the work it was meant to speed.
+keeping after a job gets copied into the owning skill's `scripts/` folder or `styles/`, with the
+table above updated, **and the copy in the skill is the one later jobs copy from, so write the fix
+back there, not just into the job that found it**. Ad hoc one-off probes (`hum.mjs`,
+`cues-probe.mjs` on 2.2) stay disposable; the moment one proves reusable it joins this shelf.
+Mid-job tool authoring is a hidden round: it costs a writing round plus a debug round, on top of
+the work it was meant to speed.
+
+## The component library: recurring art lives in one place
+
+`.claude/skills/graphics/components/` holds the shared build modules. Copy the folder into
+`graphics-build/` at setup and import from it; a component that gets better on a job gets written
+back here (same write-back discipline as the scripts):
+
+| Module | What it gives you |
+|---|---|
+| `lib.mjs` | colours **read from `brand.md`** (never hardcode hex, colour-tokens contract), head/tail/emit, wipeUp/wipeDown, cueIn/cue, ZONE/PANELS, textBox, assertClear/assertCentred, zoomItem, `robot` rig family, `brainInJar(id,l,t,scale,limbs)` (jar brain: `limbs=false` is the LLM analogy, `true` bolts on arms and legs for the agent analogy), `BRAIN_SIMPLE` |
+| `art.mjs` | high-fidelity SVG line art with `pathLength="1"` draw-on (brain, jar, limbs, circuits, docs) |
+| `hum.mjs` | the series ROBOT humanoid (`humanoid`, `HUM` pivots for rigging, `humIdle`). Animate with `svgOrigin`, never `transformOrigin`; idle intervals must not overlap gesture tweens |
+| `so101.mjs` | the SO-101 arm in line art, two variants: `so101` (full rigged `<svg>`, rotate `#id-u` about [91,188] and `#id-f` about [91,84]) and `so101Glyph` (compact `<g>` fragment for cards and chips) |
+
+The humanoid, both brains and the SO-101 shipped on multiple jobs from per-job copies that drifted;
+they are exactly the art a new video will want again. New jobs import them, and the moment a job
+improves one (a better visor, a new limb pose), the improvement is written back to the component
+folder as part of closing out the job (hard rule 9 applies to art as much as to styles).
 
 ## Linter and workflow notes
 

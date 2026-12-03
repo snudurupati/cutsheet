@@ -92,3 +92,9 @@ projects/**/graphics-build/previews/
 .venv/
 # Local agent scratch: smoke frames, npm cache. Never deliverables.
 .scratch/
+# npx package cache. render.sh keeps it job-local (npm_config_cache) so a cold ~/.npm
+# cannot stall a chain under a sandbox; 546MB of it is not system source.
+**/.npm-cache/
+# Agent session scratch written into job folders.
+:memory:.ses
+projects/**/:memory:.ses

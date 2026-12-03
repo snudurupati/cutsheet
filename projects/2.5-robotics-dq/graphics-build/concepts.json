@@ -1,0 +1,333 @@
+{
+  "source": "projects/2.5-robotics-dq/outputs/transcript-cut-v8.json",
+  "fps": 30.0,
+  "totalSeconds": 1136.9,
+  "candidates": [
+    {
+      "start": 30.86,
+      "end": 37.63,
+      "cue": "failure",
+      "scene": "screenshot",
+      "marker": "failed",
+      "draw": "The real terminal, the real error, the real diff. Not a recreation.",
+      "section": null,
+      "text": "A green testing suite just means that nothing failed, but doesn't really tell you if your code is really safe."
+    },
+    {
+      "start": 187.61,
+      "end": 191.91,
+      "cue": "enumeration",
+      "scene": "strike-list",
+      "marker": "three things",
+      "draw": "Counted build. Rows land on their own cues, never all at once.",
+      "section": null,
+      "text": "Three things stood out when the datasets were bad. First thing,"
+    },
+    {
+      "start": 192.25,
+      "end": 196.87,
+      "cue": "cycle",
+      "scene": "loop",
+      "marker": "over and over",
+      "draw": "Closed ring. Travelling dot so a long beat is never still.",
+      "section": null,
+      "text": "the robot freezes or sends the same action over and over again. That means"
+    },
+    {
+      "start": 204.19,
+      "end": 210.37,
+      "cue": "cycle",
+      "scene": "loop",
+      "marker": "every time",
+      "draw": "Closed ring. Travelling dot so a long beat is never still.",
+      "section": null,
+      "text": "Also, if the robot is sending a new action in the action space every time and the robot keeps jumping from"
+    },
+    {
+      "start": 217.3,
+      "end": 236.99,
+      "cue": "enumeration",
+      "scene": "strike-list",
+      "marker": "three things",
+      "draw": "Counted build. Rows land on their own cues, never all at once.",
+      "section": null,
+      "text": "episode is no good. So looking at idle times, I can also identify if you know, the data set is bad. And finally, any timing mismatches, any dropped frames also gives us insights into, you know, an episode being bad. So I use these three things to devise six metrics"
+    },
+    {
+      "start": 247.07,
+      "end": 252.49,
+      "cue": "cycle",
+      "scene": "loop",
+      "marker": "over and over",
+      "draw": "Closed ring. Travelling dot so a long beat is never still.",
+      "section": null,
+      "text": "How often does a robot take the same action over and over again or whether if it's frozen?"
+    },
+    {
+      "start": 327.07,
+      "end": 357.23,
+      "cue": "enumeration",
+      "scene": "strike-list",
+      "marker": "three things",
+      "draw": "Counted build. Rows land on their own cues, never all at once.",
+      "section": null,
+      "text": "in the frame sequence also gives us information. So these six metrics I took them and then I built three parameters out of them. Because earlier, if you notice, I observed three things, right? uh, Whether the robot is frozen, how jittery or jerky the motion is, uh, and then timestamp mismatches and dropped frame. So I designed three parameters called idle parameter, smoothness, and integrity. So I take these six metrics and then I calculate these three parameters to calculate a final score."
+    },
+    {
+      "start": 507.84,
+      "end": 516.22,
+      "cue": "causal-chain",
+      "scene": "loop",
+      "marker": "which means",
+      "draw": "Flow with drawn connectors. The arrow is the content.",
+      "section": null,
+      "text": "uh, So these are written helper functions. If I go to this folder called paida, which means physical AI data architect,"
+    },
+    {
+      "start": 643.9,
+      "end": 696.49,
+      "cue": "superlative",
+      "scene": "card",
+      "marker": "the most important",
+      "draw": "Typographic hit. Scale jump, not another row.",
+      "section": null,
+      "text": "the helper function I wrote to calculate the metrics and calculating it for the entire dataset, a combination of PySpark and pandas. takes a few seconds doesn't take too long because going through a bunch of episodes and then finally this is done so it tells me that the push t has 1050 episodes uh the hb xiong has 188 and the jack while has data 120 episodes uh and then you can see it has action dims 2 action dims 6 so this has like two degrees of freedom. These two have the six degrees of freedom because they're different robots, different tasks. But again, the most important thing I wanted to show you is the metrics, right? So I calculated the metrics for all the three data sets and I just want to show you a sample of what it looks like. So here I have the idle fraction,"
+    },
+    {
+      "start": 696.79,
+      "end": 713.79,
+      "cue": "deixis",
+      "scene": "self-demonstrating",
+      "marker": "right here",
+      "draw": "Annotation anchored to the real thing. Measure the point.",
+      "section": null,
+      "text": "jerk, norm, path_len, everything normalized. you know here right here so these are all here so now that have my six quality metrics i want to calculate the three parameters which i mentioned earlier the idle parameter uh you know so the way"
+    },
+    {
+      "start": 714.04,
+      "end": 731.79,
+      "cue": "magnitude",
+      "scene": "stat",
+      "marker": "half of",
+      "draw": "Count-up or proportion bar. Lands ON the number being said.",
+      "section": null,
+      "text": "i uh weight this uh you know normalize this is it gets you know full score uh if at least uh I mean, if it gets a full score until more than half of your frames are repeating, so 50% of my frames are repeating, it gets a zero,"
+    },
+    {
+      "start": 802.57,
+      "end": 839.29,
+      "cue": "causal-chain",
+      "scene": "loop",
+      "marker": "which means",
+      "draw": "Flow with drawn connectors. The arrow is the content.",
+      "section": null,
+      "text": "you know, the idle fraction is 0.0, which is good. Nothing is idle. The jerk, the normalized jerk is 0.8. path_len is pretty good. But it gets a score of 60, which makes sense because thousands of the episodes are random, which means the data set has a lot of random episodes, a lot of jitter, a lot of noise. So obviously that's not a good data set and the score is low. So it looks like, you know, my score is working as designed. If I look at the hbseong on one, a score of 98, pretty good. And for the other Jack Whale one, I have a score of 97. And these ones, like I showed you in the previous"
+    },
+    {
+      "start": 924.14,
+      "end": 955.89,
+      "cue": "deixis",
+      "scene": "self-demonstrating",
+      "marker": "right here",
+      "draw": "Annotation anchored to the real thing. Measure the point.",
+      "section": null,
+      "text": "And then, you know, the first one with the 90 score, the summary is generated, I can save it. And if I'm working through a bunch of data sets, I can store them. And then after the fact, I can pick up the ones which have a cutoff threshold, like I can say 98 eight score or more and use them for training. And finally, let's compare the three data sets and see what they look like. And the comparison is right here. Right, so that's an easy demo. Again, just to summarize what I've did, you know, I'm trying to identify which datasets are higher quality and I can use them for training."
+    },
+    {
+      "start": 983.64,
+      "end": 994.5,
+      "cue": "enumeration",
+      "scene": "strike-list",
+      "marker": "three things",
+      "draw": "Counted build. Rows land on their own cues, never all at once.",
+      "section": null,
+      "text": "the final goal. And finally, timing mismatches and dropped. frames are also indicated. So these are the three things I took. Designed six metrics, three parameters, weighted them"
+    },
+    {
+      "start": 1100.37,
+      "end": 1105.82,
+      "cue": "contrast",
+      "scene": "contrast",
+      "marker": "instead of",
+      "draw": "Split frame. Two states side by side, both visible at the end.",
+      "section": null,
+      "text": "But again, it's a good baseline for me to get started. So instead of just doing garbage and garbage out, I have some way"
+    }
+  ],
+  "signals": [
+    {
+      "kind": "long-pause",
+      "at": 479.5,
+      "seconds": 1.9,
+      "why": "1.90s of silence before 'I'm'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 775.83,
+      "seconds": 1.6,
+      "why": "1.60s of silence before 'AX'. He is landing something."
+    },
+    {
+      "kind": "long-beat",
+      "at": 51.4,
+      "seconds": 22.11,
+      "why": "22.1s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 51.4,
+      "seconds": 22.11,
+      "why": "'data' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 51.4,
+      "seconds": 22.11,
+      "why": "'policy' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 100.6,
+      "seconds": 25.33,
+      "why": "25.3s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 147.05,
+      "seconds": 9.03,
+      "why": "'were' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 327.07,
+      "seconds": 30.16,
+      "why": "30.2s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 327.07,
+      "seconds": 30.16,
+      "why": "'three' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 327.07,
+      "seconds": 30.16,
+      "why": "'parameters' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 450.95,
+      "seconds": 16.63,
+      "why": "'data' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 526.97,
+      "seconds": 34.78,
+      "why": "34.8s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 526.97,
+      "seconds": 34.78,
+      "why": "'score' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 567.26,
+      "seconds": 22.74,
+      "why": "22.7s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "long-beat",
+      "at": 643.9,
+      "seconds": 52.58,
+      "why": "52.6s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 643.9,
+      "seconds": 52.58,
+      "why": "'metrics' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 643.9,
+      "seconds": 52.58,
+      "why": "'episodes' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 696.79,
+      "seconds": 17.0,
+      "why": "'here' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 714.04,
+      "seconds": 17.75,
+      "why": "'gets' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 769.07,
+      "seconds": 17.4,
+      "why": "'plus' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 802.57,
+      "seconds": 36.72,
+      "why": "36.7s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 802.57,
+      "seconds": 36.72,
+      "why": "'good' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 802.57,
+      "seconds": 36.72,
+      "why": "'score' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 924.14,
+      "seconds": 31.75,
+      "why": "31.7s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "long-beat",
+      "at": 995.2,
+      "seconds": 21.09,
+      "why": "21.1s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1016.88,
+      "seconds": 2.48,
+      "why": "'frame' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1057.77,
+      "seconds": 15.2,
+      "why": "'dataset' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1075.16,
+      "seconds": 12.89,
+      "why": "'data' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 1114.74,
+      "seconds": 20.61,
+      "why": "20.6s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    }
+  ]
+}
