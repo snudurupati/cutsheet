@@ -505,6 +505,13 @@ def main():
         if f in link_targets:
             print(f"\nKEEP  {f}: a kept symlink ({', '.join(link_targets[f])}) points at it")
             continue
+        if os.path.islink(os.path.join(outdir, f)):
+            # A symlink is a contract pointer, not a heavy render. rebuild.sh keys on
+            # outputs/base-screen.mp4; the first --apply retired that symlink even though
+            # its -v8 target was kept (2.5-robotics-dq, 2026-12-03), breaking the demo
+            # scene key path until it was recreated by hand. Pointer costs 0 bytes, so
+            # it is never worth retiring; only its (real) target is a draft.
+            continue
         # The file we promoted FROM is the lossless master. It is retired only under
         # --reclaim, and on --apply only after the final has verified against it; a plain
         # --apply (the close-out right after rendering) keeps it. The dry run lists it.
