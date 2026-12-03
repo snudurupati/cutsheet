@@ -203,6 +203,18 @@ def probe_codecs(path):
     return v, a
 
 
+def probe_height(path):
+    """The delivery height of the master, for the final's name (rule 12/4): a name is a
+    claim about the file. `2160p` was hardcoded for years and would have named a 1080p
+    deliverable 2160p on any job whose source was 1080."""
+    out = _ff('ffprobe', '-v', 'error', '-select_streams', 'v:0',
+              '-show_entries', 'stream=height', '-of', 'csv=p=0', path).stdout.decode()
+    try:
+        return int(out.strip())
+    except ValueError:
+        raise SystemExit(f"cannot probe the video height of {path}; refusing to name the final")
+
+
 def verify_promoted(src, final):
     """A remux is only correct if the picture survived it untouched and the sound
     is still there. Size cannot tell you that once the container changed."""
@@ -378,7 +390,7 @@ def main():
             return 0
         print(how)
         return 1
-    final = os.path.join(outdir, f'{jobname}-final-longform-2160p.mp4')
+    final = os.path.join(outdir, f'{jobname}-final-longform-{probe_height(src)}p.mp4')
 
     print(f"{'APPLY' if apply_ else 'DRY RUN, nothing will change'}")
     print(f"\nPROMOTE  {newest}  ({human(os.path.getsize(src))})")
@@ -471,6 +483,16 @@ def main():
                       f"mtime.\n      It was renamed outside this pipeline. Treating it as "
                       f"the deliverable and keeping it.")
 
+    # Symlinks decide retirement too. On 2.5-robotics-dq the kept base-cut.mov is a
+    # symlink to base-cut-v8.mov: stem-keeping the .mov while retiring the -v8 target
+    # would have left a dangling link and destroyed the durable base cut, which the
+    # contract says a job must always reopen from.
+    link_targets = {}
+    for f in os.listdir(outdir):
+        fp = os.path.join(outdir, f)
+        if os.path.islink(fp):
+            link_targets.setdefault(os.path.basename(os.path.realpath(fp)), []).append(f)
+
     drafts = []
     for f in sorted(os.listdir(outdir)):
         if f in shipped:
@@ -479,6 +501,9 @@ def main():
         if not f.endswith(DRAFT_SUFFIXES) or f in KEEP_ALWAYS:
             continue
         if f == os.path.basename(final):
+            continue
+        if f in link_targets:
+            print(f"\nKEEP  {f}: a kept symlink ({', '.join(link_targets[f])}) points at it")
             continue
         # The file we promoted FROM is the lossless master. It is retired only under
         # --reclaim, and on --apply only after the final has verified against it; a plain
