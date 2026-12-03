@@ -796,6 +796,35 @@ sign-off and frozen there.** Any later addition (an inset, a new overlay track, 
 a change request: state its cost in affected windows and re-runs, and get the human's go before
 building it. A quiet layer is how a signed-off pass stops being signed off.
 
+### 2.5-robotics-dq: the chain delivered; SETTING IT UP was the cost (2026-12-03 postmortem, branch `speedups-2p2-retro`)
+
+The 2.2 retro told the next video to copy the chain at setup and use it for every fix. On
+2.5-robotics-dq that was done and the chain worked as designed. The measured record:
+
+- **Post-sign-off full chain (rule 13, ran once): 191s**, EXIT 0. Demo key match reused the
+  14442f scene (a ~15 min render, skipped every single chain run all job); all 24 renders
+  fresh; step 3 "no layer changed" (the layer freeze held); gates carried; audio planned,
+  mixed (two-pass loudnorm, -14.2 LUFS), verify_cut PASS. Pre-branch baseline for this step
+  was ~38 min (05-agent-swarm: 17 rounds x 38 min).
+- **The failed first run cost 487s** and died on the *gate*, not the pipeline:
+  `verify_composite.py`'s off-grid `-ss` seek grabbed the neighbouring frame and false-FAILed
+  a perfect composite (475.50 vs layer 1.560; frame-number recheck said 0.158 all along).
+  The fix (seek one quarter frame before the grid instant) is in the canonical copy.
+- **Where the session's time actually went: chain setup, not chain runs.** Two runs died on
+  files that existed only inside some previous job's folder (`push.py`, `plan_audio.py`,
+  `mix_audio.py`), one on the PATH `python3` having no PIL (step 4), one on the cold `~/.npm`
+  stalling `npx hyperframes`. The 2.2 retro's own tool-shelf rule was followed, but the shelf
+  had no address: "copy from a past job" meant a search-and-guess round per file per job.
+  **This commit moves every canonical script to `.claude/skills/<stage>/scripts/` and the
+  recurring art (humanoid, SO-101 arm, brain-in-jar LLM/agent) to
+  `.claude/skills/graphics/components/`.** New jobs copy from the skill folder only. Never
+  copy scripts from a sibling job: the two `verify_composite.py` copies had already drifted
+  (the fixed one in 2.5, the buggy one in 2.1), which is how a fix gets un-fixed.
+- What is left in the chain is honest work: two-pass loudnorm on 19 minutes of audio,
+  verify_cut's rule-11 re-transcription, and the composite itself when a layer actually
+  changed. Do not optimize those away; gate them so they run only when their inputs change,
+  which rebuild.sh now does (step 5 is keyed on the plan inputs + style + sfx files).
+
 ## The tool shelf: never rebuild what a past job already wrote
 
 Past jobs leave reusable, rule-12 tools. The canonical copies live in this skill's `scripts/`

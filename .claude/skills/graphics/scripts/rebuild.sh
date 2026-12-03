@@ -21,15 +21,23 @@ J=..; T0=$(date +%s); L=$(mktemp -d)
 # died on ModuleNotFoundError mid-chain. Pick the first interpreter that can import
 # them instead of trusting whatever "python3" is. Override with PYTHON=/path/to/python.
 pick_py() {
-  # any python that actually imports PIL+numpy wins; the bundled harness runtime is
-  # found by GLOB so no username or machine path is baked in (hard rule 12)
-  for c in "${PYTHON:-}" "$HOME"/.dsh/dsh-runtimes/*/dependencies/python/bin/python3 \
+  # any python that actually imports PIL+numpy wins. The repo keeps a .venv toolchain
+  # for exactly this (see .gitignore); the bundled harness runtime is found by GLOB so
+  # no username or machine path is baked in (hard rule 12). Override with PYTHON=/path.
+  for c in "${PYTHON:-}" .venv/bin/python ../.venv/bin/python ../../.venv/bin/python \
+           "$HOME"/.dsh/dsh-runtimes/*/dependencies/python/bin/python3 \
            "$(command -v python3)" /opt/homebrew/bin/python3 /usr/bin/python3; do
     [ -n "$c" ] && [ -x "$c" ] && "$c" -c "import PIL, numpy" 2>/dev/null && { echo "$c"; return; }
   done
   echo "no python with PIL+numpy (needed by verify_composite); set PYTHON=/path" >&2; exit 1
 }
 PY=$(pick_py)
+# the style file, resolved to an absolute path ONCE: the old ../../../styles/editorial/
+# assumed a job exactly two levels down (rule 12 landmine). Override STYLE=... for a
+# job at another depth or a different style.
+STYLE="${STYLE:-../../../styles/editorial/style.json}"
+STYLE="$(cd "$(dirname "$STYLE")" && pwd)/$(basename "$STYLE")"
+[ -f "$STYLE" ] || { echo "style file not found: $STYLE (set STYLE=...)"; exit 1; }
 step() { echo "== $1  (+$(( $(date +%s) - T0 ))s)"; }
 key() { "$PY" - "$@" <<'PY'
 import hashlib, os, sys
@@ -95,13 +103,13 @@ else
 fi
 
 step "5/5 audio"
-AK=$(key cutsheet.json demo-scene.json ../../../styles/editorial/style.json plan_audio.py mix_audio.py $J/outputs/base-audio.wav $J/audio/soundtracks/* $J/audio/sound-effects/*)
+AK=$(key cutsheet.json demo-scene.json "$STYLE" plan_audio.py mix_audio.py $J/outputs/base-audio.wav $J/audio/soundtracks/* $J/audio/sound-effects/*)
 if [ -f $J/outputs/finished.mov ] && [ "$(cat $J/outputs/finished.mov.key 2>/dev/null)" = "$AK" ]; then
   echo "   audio plan inputs unchanged: re-muxing the existing mix onto the new picture"
   ffmpeg -nostdin -v error -y -i $J/outputs/graphics-pass.mov -i $J/outputs/finished.mov -map 0:v -map 1:a -c copy $J/outputs/finished.tmp.mov
   mv $J/outputs/finished.tmp.mov $J/outputs/finished.mov
 else
-  ( cd $J && "$PY" graphics-build/plan_audio.py --render outputs/graphics-pass.mov --job . --style ../../styles/editorial/style.json \
+  ( cd $J && "$PY" graphics-build/plan_audio.py --render outputs/graphics-pass.mov --job . --style "$STYLE" \
       --cutsheet graphics-build/cutsheet.json --demo graphics-build/demo-scene.json --out outputs/audio-plan.json | tail -12 \
     && "$PY" graphics-build/mix_audio.py --plan outputs/audio-plan.json --input outputs/graphics-pass.mov --out outputs/finished.mov \
       --job . --cutsheet graphics-build/cutsheet.json 2>&1 | tr '\r' '\n' | grep -v "size=" | tail -6 )

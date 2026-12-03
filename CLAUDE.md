@@ -264,10 +264,15 @@ up.
     each. 11 of them ran overnight to tweak one opening animation, and each re-rendered the
     15-minute demo scene and the whole 21-minute composite regardless of what changed.
 
-    **Status: built on 01-robotics-as-de (2026-10-17), branch `rebuild-speedups`.** `rebuild.sh` keys
+    **Status: built on 01-robotics-as-de (2026-10-17), branch `rebuild-speedups`; confirmed on
+    2.5-robotics-dq (2026-12-02, branch `speedups-2p2-retro`), where the post-sign-off chain
+    ran once in 191s and every fix round stayed single-graphic.** `rebuild.sh` keys
     the demo scene, renders only stale parts, re-composites only changed layers' windows and splices
     them in by stream copy (packet-verified), gates only those windows, and re-muxes the mix when its
     inputs are unchanged. A one-graphic fix measured **2 min 7 s** end to end (05: ~38 min).
+    Canonical copies of the chain live in `.claude/skills/graphics/scripts/` (with the art in
+    `graphics/components/`): copy from there at setup, never from a sibling job, whose copies
+    drift.
 
 15. **No graphics plan until the base cut is signed off, by an audit and then by the human.** The
     rough cut ends at a gate, and nothing graphics-related starts until it passes. That includes the
