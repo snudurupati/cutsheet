@@ -12,7 +12,17 @@ video: every judgement comes from frames you pull and look at. Never send audio 
 - Read `styles/<style>/style.md`, `style.json` and `brand.md` fresh before you start.
 - Sample at least one frame every 20 seconds, plus 2-3 inside every graphic part (entrance, hold,
   just before exit), and targeted frames wherever something looks off.
-- Judge as the audience would. Name every stretch over ~90s with no graphic or punch-in.
+- Judge geometry and legibility at the render's native scale, never from downscaled previews.
+  On 2.5-robotics-dq (2026-12-03) four of the eight pass-2 findings were downsizing artifacts:
+  a connector "crossing" a label that measured 13px clear at native pixels, a footnote claimed
+  under the type floor that belonged to a different part at 26px, and a punch-in judged absent
+  that was fully engaged on the native frame. Before claiming an overlap, a tiny glyph or a
+  missing element, pull that exact frame full-size (or crop the region from it) and measure ink
+  rows/columns. Report the measurement, not the impression.
+- Judge as the audience would. Name every stretch over the style's bare-stretch rule
+  (styles/editorial/style.md: 60s with no graphic gets a legibility punch-in; the escape is
+  only "OCR finds nothing worth zooming", so check the job's screen OCR file before calling
+  a stretch unfixable).
 - Every finding matters: never label one a nit to be skipped. For each give the part id or
   timestamp, what is wrong, why it matters to the viewer, a concrete fix, and the PNG path. Rank
   most important first.
