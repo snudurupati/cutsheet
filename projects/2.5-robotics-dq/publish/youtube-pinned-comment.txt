@@ -1,0 +1,14 @@
+This week: six metrics (idle fraction, jerk, jerk normalized, path length, timestamp mismatch, dropped frames), collapsed into three parameters and weighted in order of importance: smoothness 0.40, idle 0.30, integrity 0.30. One score from 0 to 100 per dataset.
+
+Run on three datasets I verified frame by frame in earlier weeks: Push-T sim with 1050 episodes, and two SO-101 community datasets with 188 and 120. On Push-T, 36 of the top 50 episodes were the diffusion-generated ones. The score agreed with what I saw by hand.
+
+Everything is in the repo:
+https://github.com/snudurupati/physical-ai-data-architect
+
+- weeks/week-05/notebooks/01_quality_scores.ipynb: the six metrics, the weights, the score.
+- weeks/week-05/notebooks/01_profiler.ipynb: the profiler, runs on any LeRobot dataset.
+- weeks/week-05/results/: every number you see in the video, as measured JSON.
+
+If the score disagrees with what you see on your own robot, open an issue and tell me how you would weight it.
+
+Next week: community datasets, the score as the threshold, and an ACT policy trained on what survives.

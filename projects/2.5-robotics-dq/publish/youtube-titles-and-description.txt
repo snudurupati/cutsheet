@@ -1,0 +1,56 @@
+2.5-robotics-dq: titles, description, tags, thumbnails
+
+Youtube Playlist: AI-Assisted Data Engineering for Robotics.
+
+TITLES (characters in brackets; about 60 survives on mobile and in the sidebar)
+
+Human Approved
+A. Before You Train a Robot Policy, Score the Data (47)
+   Thumbnail A: the smiling face (thumb-A-flow.png) head and shoulders full in
+   frame on the right, the flow card in the left negative space: the humanoid
+   at bottom left pointing up into the six metric boxes spelled out (IDLE
+   FRACTION, JERK, JERK NORMALIZED, PATH LENGTH, TIMESTAMP MISMATCH, DROPPED
+   FRAMES), connectors into SMOOTHNESS 0.40 / IDLE 0.30 / INTEGRITY 0.30, bus
+   into the SCORE chip with the accent rule, under "SIX METRICS. THREE
+   PARAMETERS. ONE SCORE."
+
+Alternates:
+B. Six Metrics. Three Parameters. One Robot Data Score. (52)
+C. Dijkstra Was Right About Your Robot Dataset (43)
+D. Garbage In, Garbage Out: Scoring Robot Data (43)
+
+DESCRIPTION
+
+The description body in youtube-description.txt is built only from verbatim
+spoken lines (make_publish.py gates it): the Dijkstra hook, the week's intent,
+the six-metrics-to-three-parameters line and the garbage-in payoff, exactly as
+said.
+
+Chapters (14, all verbatim, from youtube-description.txt: 1-3 the Dijkstra
+frame and the profiler, 4-8 the metrics and parameters, 9-11 the demo, 12-14
+the takeaways and the send-off):
+
+Full description = youtube-description.txt as written by make_publish.py.
+Add at upload, below the chapters if the human wants links visible:
+
+  Repo: github.com/snudurupati/physical-ai-data-architect
+  Scoring notebook: weeks/week-05/notebooks/01_quality_scores.ipynb
+  The profiler runs on any LeRobot dataset: weeks/week-05/notebooks/01_profiler.ipynb
+  Community data scored in the video: huggingface.co/datasets/jackvial/so101_pickplace_success_120_v2
+    and huggingface.co/datasets/hbseong/record-pick-and-place-so101
+
+TAGS
+
+youtube-tags.txt, 18 tags, 216 chars (YouTube limit 500). Every tag is a term
+the transcript contains, or on-screen text from the profiler run (LeRobot
+passes via the screen OCR; he runs it on LeRobot datasets but never says it).
+
+THUMBNAILS
+
+assets/thumbnail/thumb-A-flow.png and thumb-B-flow.png, 1280x720, plus
+-feed-360.png previews. Face plates: A from the smiling tail of the base cut
+(sharpest of five frames, eye-band Laplacian), B from the open smile at 4.2s
+of the raw face cam. No grade, light sharpen only. The flow card is rendered
+HTML through chrome-headless-shell (Satoshi, brand tokens from brand.md), the
+humanoid from components/hum.mjs frozen in the humReach pose so its gripper
+lands on the metric column. Built by graphics-build/make_thumbnails.py.
