@@ -102,6 +102,17 @@ What stays in `outputs/` is the final plus the KEEP_ALWAYS records: `base-cut`, 
 `audio-plan.json`, `transcript-cut.json` and `deliverable.json`. Each is there for a reason given
 above; none is scratch.
 
+Take that sentence literally: **`--reclaim` sweeps `outputs/` as scratch unless the record or a
+keep family says otherwise.** The named lists in the script match by convention, and on
+2.5-robotics-dq (2026-12-03) a close-out left 15GB no list named: `work-base/` (the splice cache
+under a name `CACHE_DIRS` never saw), a dozen `_inspect`/`_speck-*`/`judge-pngs-*` scratch dirs,
+`base-audio-v2..v7.wav` (`.wav` is not a draft suffix, so even the draft sweep could not see the
+superseded versions) and `demo-scene-oldinset.mp4.bak` (`.bak` hides a render). So after the
+named passes, every entry in `outputs/` goes unless it is the deliverable per `deliverable.json`
+(never a prefix), the current version of a keep family (`base-cut`, `base-audio`, `base-screen`,
+`transcript-cut`, `audio-plan`, `sections`, `deliverable`, symlink pointers included), a file newer
+than the deliverable, or a directory holding authored files. No `deliverable.json`, no sweep.
+
 ## Never sweep build source out of a reclaim target
 
 `RECLAIMABLE_DIRS` names directories by convention and the convention drifts. On 02-first-agent

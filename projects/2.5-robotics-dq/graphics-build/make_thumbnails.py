@@ -232,6 +232,9 @@ def main():
     ap.add_argument("--t", type=float, default=1136.2, help="smile time on the base cut")
     ap.add_argument("--t-raw", type=float, default=4.2, help="open smile time in the raw face cam")
     ap.add_argument("--outdir", required=True)
+    ap.add_argument("--plates", default=None,
+                    help="dir with plate-A.png/plate-B.png to reuse instead of pulling frames "
+                         "(the base cut .mov is disposable once these exist)")
     a = ap.parse_args()
     C = brand()
     here = os.path.dirname(os.path.abspath(__file__))
@@ -246,7 +249,11 @@ def main():
     os.makedirs(a.outdir, exist_ok=True)
     for slug, (src, t) in {"A": (a.video, a.t), "B": (a.raw, a.t_raw)}.items():
         base = os.path.join(tmp, f"base-{slug}.png")
-        plate(src, t, base)
+        reused = os.path.join(a.plates, f"plate-{slug}.png") if a.plates else None
+        if reused and os.path.exists(reused):
+            base = reused
+        else:
+            plate(src, t, base)
         hp = os.path.join(tmp, f"thumb-{slug}.html")
         open(hp, "w").write(html(C, base, fonts))
         fit = render(hp, os.path.join(tmp, f"probe-{slug}.png"), probe_mode=True)
@@ -257,4 +264,5 @@ def main():
         print(f"  {out}  (fit OK)")
 
 
-main()
+if __name__ == "__main__":
+    main()
