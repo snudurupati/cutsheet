@@ -111,12 +111,48 @@ no graphic simply are not in the list.
 { "parts": [
   { "id": "g001", "start": 0.000, "end": 6.500, "kind": "card",
     "class": "overlay",
+    "cues": [[0.32, 1.82], [2.28, 2.6]],
     "direction": "Hook card. Eyebrow 'THE PIPELINE' ...",
     "notes": "script comment L14: 'start zoomed in, rapid zoom out'" }
 ] }
 ```
 
+`cues` is mandatory on every part (measured word windows from `outputs/transcript-cut.json`) and is
+what `scripts/cue_gate.py` fails the plan on at plan time. A plan with unmeasured cue windows is an
+unvalidated plan.
+
 Plus a human-readable table in `graphics-build/PLAN.md` for review.
+
+## The plan gate: the human signs the PLAN itself, before any build (rule 13)
+
+Answering concept questions is **not** plan approval. The pipeline must put the finished `PLAN.md`
+in front of the human, as a message they can read in one pass (every part: window, kind, placement
+against the measured zones, what animates, the exact copy), plus the validated cutsheet, and
+**stop and wait for an explicit yes on the plan as a whole**. No composition file is opened before
+that yes. If questions came back first (hook objects, chip counts), those are inputs to the plan,
+not the gate. 2026-12-10 (2.6-first-act): four concept rulings were collected, the plan was then
+written and built without ever being shown; the result was rejected wholesale and a full build
+round was wasted. The gate item that catches "the card covers the face" is a measured check (ink
+bbox vs `zones.json` subject columns), not a reviewer's impression.
+
+Three obligations on the plan itself, all from the 2.6-first-act rejections:
+
+1. **The plan message is a decision list, not the work.** What the human reads is a short message:
+   the parts table (id, window, placement, one line each) and the numbered decisions with a
+   recommendation per decision. `PLAN.md` rides as an attachment for depth. A 140-line wall is
+   working material; a human who cannot read the plan cannot decide, and an unreadable gate is no
+   gate. If the human says "I can't comprehend this", the failure is the format, not the human.
+2. **The plan passes an independent craft review before the human sees it.** A fresh reviewer agent
+   reads `PLAN.md` + the cutsheet and rules SEND / DO NOT SEND against: does each part convey its
+   meaning without words; does the hook strain; is the narrator unobstructed (measured zone, not
+   layout intuition); does every cue sit inside its own part (`cue_gate.py`); does every anchor
+   clear furniture (`zones.json` furniture boxes). Fix or re-review before sending. On 2.6 v2 the
+   internal review ran after drafting and its verdict (13 findings) was applied before the human
+   ever saw the document; v1 went to the human with none of this.
+3. **The plan validates mechanically first**: `cue_gate.py` (cues real, inside their windows) and
+   `validate_cutsheet.py` must both exit 0 before the plan message is sent. A plan whose part
+   misses its spoken cue renders nothing and errors nowhere; catching it at sign-off is the whole
+   point of cue-locked parts.
 
 ## Validate the plan with a script before the build step ever sees it
 
@@ -205,6 +241,14 @@ over everything. Lock the parts one at a time.
    chip in the upper third and the style file says chips sit under the chin, that is a conflict to
    **flag**, not a decision to make quietly. Following the more recent instruction is recency bias,
    not judgment.
+9. **The narrator's face is not a canvas.** An overlay's ink is gated on its own render against the
+   subject columns of its footage window AND the measured furniture boxes
+   (`check_parts.py --base --furniture`; 2026-12-10, 2.6-first-act: two review passes checked card
+   internals and never asked what the cards covered). Panel drop shadows count as ink: keep the
+   bottom margin.
+10. **Zero words by default.** On-screen text budget is `style.json graphics.textBudget`: spoken
+    digits plus human-approved card copy, nothing else; units are icons. A part that needs a word
+    label to convey its meaning gets its picture rebuilt (2.6-first-act v1).
 
 ## Generating assets mid-edit
 
@@ -842,7 +886,8 @@ folder; copy them into the new job's `graphics-build/` at setup, adapt in place,
 | Composite gate | `scripts/verify_composite.py` (frame-grid seek: never re-add an off-grid `-ss`) |
 | Final-cut gate | `scripts/verify_cut.py` |
 | Demo scene + tracked inset | `scripts/demo_scene.py` + `scripts/make_demo_spec.py` (never hand-type crops) |
-| Part self-check | `scripts/check_parts.py` |
+| Part self-check | `scripts/check_parts.py` (with `--base` for the subject-occlusion gate and `--furniture furniture.json` for wall furniture; run both on every face-time build) |
+| Plan-time cue lock | `scripts/cue_gate.py` (every part carries measured `cues`; the plan fails if a cue has no word or misses its window) |
 | Push/copy verification | `scripts/push.py` |
 | Audio plan + mix | `.claude/skills/finishing/scripts/plan_audio.py` + `mix_audio.py` |
 | Zone measurement | `styles/measure_zones.py` |
@@ -897,6 +942,16 @@ caught once is a fix. Caught at the end it is a rebuild.
 After the plan is approved and every part is built, **stop before the full chain** (demo scene,
 composite, gates, mix). Put all of the following in front of the human in one message, and wait for
 their sign-off. Human decision, 2026-09-30 (05-agent-swarm retrospective).
+
+**When the human explicitly waives this checkpoint** (2026-12-10, 2.6-first-act: "no more previews
+and no more gates for me to check, just race to the end ... but make sure you do thorough quality
+checks"): the checkpoint is **relocated, not deleted**. Every item below still runs, internally, and
+nothing ships until it passes: parts are built and gated (`check_parts.py --base --furniture`), the
+copy table is produced and audited against `graphics.textBudget`, measured checks run with numbers
+on record, and the composition review runs on preview clips rendered anyway, in a sub-agent per
+rule 6, with every finding fixed or escalated before the final render. The waiver is for that one
+video, never carried forward as a default: rule 13 resumes with the next job unless a fresh
+instruction waives it again. A race to the end that skips its own review is how 2.6 v1 shipped.
 
 1. **The preview clips, one file per part.** Every part rendered over its real footage window at
    1080p, as its own clip (`previews/<part>.mp4`), never one long reel:

@@ -272,10 +272,16 @@ The sequence, with its two human checkpoints before anything expensive runs:
    gate"): acoustic audit, independent re-transcription, judging agent, then the human listens to
    the join reel and signs off. **Nothing graphics-related starts before that sign-off**, and an
    unattended run stops here and pings the human.
-1b. Then the graphics plan. **The human approves the plan.**
+1b. Then the graphics plan. **The human approves the plan.** The plan reaches the human as a short
+   decision list (parts table + numbered decisions with recommendations) with `PLAN.md` attached,
+   after `cue_gate.py` + `validate_cutsheet.py` pass and an independent craft review rules SEND
+   (`graphics` skill, "The plan gate"). A plan the human cannot read has not passed the gate.
 2. Build every graphic. Then the **graphics checkpoint** (CLAUDE.md hard rule 13; `graphics` skill,
    "The graphics checkpoint"): preview reel, copy table, measured checks, composition review on
    the reel. **The human signs off.** Animation is iterated in single-part previews (hard rule 14).
+   When the human explicitly waives the checkpoint for one video, it relocates internally rather
+   than vanishing: every part is still built, gated, measured and composition-reviewed before the
+   final render. The waiver is for that video only; rule 13 resumes with the next job.
 3. The full chain, once: demo scene, composite, gates, mix.
 4. Finishing review of the full cut. Fixes go through the incremental chain: one part, its
    window, its gates.

@@ -81,7 +81,8 @@ def main():
         unaddressed = []
         for c in cands:
             hit = any(p["start"] - 2.0 <= c["start"] <= p["end"] + 2.0 for p in parts)
-            declined = any(c["start"] == d.get("conceptStart") for d in parts if d.get("declined"))
+            declined = any(c["start"] == dd.get("conceptStart")
+                           for p in parts for dd in p.get("declined", []))
             if not hit and not declined:
                 unaddressed.append(c)
         if unaddressed:

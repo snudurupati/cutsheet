@@ -62,6 +62,27 @@ def ink_bbox(path, thr=170, alpha=False):
     return None if x1 < 0 else (x0, y0, x1, y1, W, H)
 
 
+def subject_cols(video, t0, t1, n=3, thresh=40.0, scale=5.0):
+    """Subject columns (canvas px) over a footage window, the face_position.py method:
+    mean within-frame stdev per column over n frames; a column above thresh is subject.
+    (wall reads <10, a face 60+; 40 separates.) scale=5 maps the 384px sample column
+    to the 1920 canvas."""
+    import statistics
+    W, H = 384, 216
+    cols_all = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for i in range(n):
+            t = t0 + (t1 - t0) * (i + 1) / (n + 1)
+            p = os.path.join(tmp, f"s{t:.2f}.png")
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{t:.2f}",
+                            "-i", video, "-frames:v", "1", "-vf", f"scale={W}:{H}", p], check=True)
+            px = Image.open(p).convert("L").load()
+            cols_all.append([statistics.pstdev([px[x, y] for y in range(20, H - 20)]) for x in range(W)])
+    mean_cols = [statistics.mean(c[x] for c in cols_all) for x in range(W)]
+    xs = [x for x, c in enumerate(mean_cols) if c > thresh]
+    return None if not xs else (int(min(xs) * scale), int(max(xs) * scale))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cutsheet", required=True)
@@ -74,7 +95,24 @@ def main():
                          "0 disables the check.")
     ap.add_argument("--still-min-beat", type=float, default=20.0,
                     help="only takeovers at least this long are checked (style.md's 20s rule)")
+    ap.add_argument("--base", default="",
+                    help="base render for the occlusion gate (face-time overlays). "
+                         "2026-12-10, 2.6-first-act: two review passes checked card internals "
+                         "and never asked what the card was covering; every face card covered "
+                         "the narrator's face. This makes it a measured gate.")
+    ap.add_argument("--occlusion-margin", type=int, default=4,
+                    help="canvas px of clearance an overlay's ink must keep from the subject columns")
+    ap.add_argument("--furniture", default="",
+                    help="JSON file with furniture exclusion boxes, [{name,x:[x0,x1],y:[y0,y1]}] "
+                         "in canvas px (measured from base-cut frames, e.g. wall picture, lit bulb, "
+                         "shelf). 2026-12-10, 2.6-first-act: the subject gate cannot see furniture; "
+                         "a plan anchor (x1240-1880) sat on the bulb halo and no gate noticed.")
     a = ap.parse_args()
+
+    furn = []
+    if a.furniture:
+        for f in json.load(open(a.furniture)):
+            furn.append((f["name"], f["x"][0], f["y"][0], f["x"][1], f["y"][1]))
 
     parts = json.load(open(a.cutsheet))["parts"]
     if a.only:
@@ -82,6 +120,7 @@ def main():
         parts = [p for p in parts if p["id"] in keep]
     tmp = tempfile.mkdtemp()
     bad = []
+    subj_cache = {}
     print(f"{'part':6} {'class':8} {'ink bbox (canvas)':28} verdict")
     for p in parts:
         ext = "mp4" if p["class"] == "segment" else "mov"
@@ -120,6 +159,32 @@ def main():
         c = lambda v: round(v / 2)          # 4K -> 1920 canvas
         box = f"{c(x0):4},{c(y0):4} -> {c(x1):4},{c(y1):4}"
         notes = []
+        # ---- occlusion gate (2026-12-10, 2.6-first-act) -------------------------
+        # An overlay's ink must not cross the subject columns of the footage it
+        # sits on. Measured, not judged: subject columns come from the base render
+        # over the part's own window (the same detail method as face_position.py);
+        # the ink bbox comes from this part's render. Face-time cards covered the
+        # narrator's face on 2.6-first-act with two review passes none the wiser.
+        # Demo-scene parts (builtBy demo_scene*) place their own face inset and
+        # screen, so the base-window subject test does not apply to them.
+        if a.base and p["class"] == "overlay" and not (p.get("builtBy") or "").startswith("demo_scene"):
+            key = (round(p["start"], 1), round(p["end"], 1))
+            if key not in subj_cache:
+                subj_cache[key] = subject_cols(a.base, p["start"], p["end"])
+            subj = subj_cache[key]
+            if subj and not (c(x1) < subj[0] - a.occlusion_margin or c(x0) > subj[1] + a.occlusion_margin):
+                ix = (max(c(x0), subj[0]), min(c(x1), subj[1]))
+                notes.append(f"COVERS SUBJECT: ink x{c(x0)}-{c(x1)} vs subject x{subj[0]}-{subj[1]} "
+                             f"({ix[1] - ix[0]}px overlap)")
+        # ---- furniture gate (2026-12-10, 2.6-first-act) ---------------------------
+        # The subject gate sees moving columns, not wall furniture. Overlays must
+        # not cross the measured furniture exclusion boxes either (picture, lit bulb,
+        # shelf): an anchor that reads clear of the face can still sit on the bulb.
+        if furn and p["class"] == "overlay" and not (p.get("builtBy") or "").startswith("demo_scene"):
+            for name, fx0, fy0, fx1, fy1 in furn:
+                if not (c(x1) < fx0 - a.occlusion_margin or c(x0) > fx1 + a.occlusion_margin
+                        or c(y1) < fy0 - a.occlusion_margin or c(y0) > fy1 + a.occlusion_margin):
+                    notes.append(f"COVERS FURNITURE [{name}]: ink x{c(x0)}-{c(x1)} y{c(y0)}-{c(y1)} vs {name} x{fx0}-{fx1} y{fy0}-{fy1}")
         # a push is the face footage itself, reframed: it fills the frame by design
         if p.get("builtBy") != "push" and (x0 <= a.edge or y0 <= a.edge or x1 >= W - a.edge or y1 >= H - a.edge):
             notes.append("CLIPPED at the frame edge")

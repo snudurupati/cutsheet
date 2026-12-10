@@ -134,6 +134,14 @@ def main():
     ov_pre = json.load(open(a.overrides))
     kills = sorted((float(k["range"][0]), float(k["range"][1]))
                    for k in ov_pre.get("kills", []) if k.get("session", "a") == "a")
+    # Rule 12 (2026-12-09, 2.6-first-act): the builder's own drop record (filler, repeat,
+    # retake-first-copy and judged drops, each decided on the AUDIO) is the authoritative
+    # log of deleted speech. Without it in the mask, a duplicate ("eventually eventually")
+    # whose first copy is judged-deleted scored as a missing-owned word and got restored,
+    # playing the word twice. Mask every logged deletion, not just overrides kills.
+    drops_logged = [(float(d["start"]), float(d["end"])) for d in cs.get("drops", [])]
+    drops_logged += [(float(k["start"]), float(k["end"])) for k in cs.get("kills", [])]
+    kills = kills + drops_logged
 
     def low_after(f):
         i = int(round(f / fps * 100))
@@ -175,16 +183,42 @@ def main():
         return out
 
     dur = json.load(open(a.words))
-    dw_all = sorted((float(x["start"]), float(x["end"]), norm(x.get("word", "")))
-                    for sd in dur.get("segments", []) for x in sd.get("words", [])
-                    if "start" in x and "end" in x)
+    # Rule 12 (2026-12-09, 2.6-first-act): the ownership model was silently STARVED when --words
+    # was pointed at a cutsheet (words live top-level there, not in segments[].words). Zero durable
+    # words meant every real word read as "owned by nobody", the LCS guard never fired, and clean-seam
+    # moves deleted voiced words ("the third dimension," vanished from the render). Accept both
+    # shapes and fail loud if the model would be blind.
+    _dw = ([x for x in dur.get("words", []) if "start" in x and "end" in x]
+           or [x for sd in dur.get("segments", []) for x in sd.get("words", [])
+               if "start" in x and "end" in x])
+    dw_all = sorted((float(x["start"]), float(x["end"]), norm(x.get("word", ""))) for x in _dw)
+    if len(dw_all) < 500:
+        sys.exit(f"rule 12: --words {a.words} yields only {len(dw_all)} timed words; the ownership "
+                 "model would be blind and delete real words. Pass transcript.json (segments[].words) "
+                 "or a cutsheet carrying top-level words.")
+    dw_starts = [w[0] for w in dw_all]
+
+    def dw_window(t0, t1):
+        i = bisect.bisect_left(dw_starts, t0 - 2.0)
+        out = []
+        while i < len(dw_all) and dw_all[i][0] <= t1:
+            if dw_all[i][1] >= t0:
+                out.append(dw_all[i])
+            i += 1
+        return out
+
 
     own_cache = {}
 
     def owned_set(s):
         sid = s["id"]
         if sid not in own_cache:
-            t0, t1 = s["start"] - 0.6, s["end"] + 0.6
+            # 1.2 s each side, not 0.6: WhisperX segment heads start late (the builder's own
+            # comment: "its starts run late"), so the first real words of a segment sat outside
+            # a 0.6 s window and read as unowned, vetoing the correct head pull ("create an"
+            # at 871.0 against a segment starting 872.067). The shadow guard in owned_by keeps
+            # the wider net from claiming a neighbour's or a deleted retake's copy.
+            t0, t1 = s["start"] - 1.2, s["end"] + 1.2
             dw = [x for x in dw_all if t0 <= (x[0] + x[1]) / 2 <= t1]
             toks = [norm(t) for t in s["text"].split() if norm(t)]
             own = lcs_owned(toks, dw)
@@ -194,13 +228,49 @@ def main():
             own_cache[sid] = own
         return own_cache[sid]
 
+    def _dist_to_span(s, c):
+        if c < s["start"]:
+            return s["start"] - c
+        if c > s["end"]:
+            return c - s["end"]
+        return 0.0
+
     def owned_by(s, w):
+        """Raw word w belongs to kept segment s when its token matches an LCS-owned durable
+        word near it. Two guards added 2026-12-09 (2.6-first-act) after v3 shipped words
+        deleted and words doubled:
+          * centre slop 0.7 s -> 0.45 s, the value the module docstring always claimed;
+          * a word lying wholly OUTSIDE the kept span is owned only when no same-token
+            durable word sits closer to that span. Stutter/retake pairs ("you, you",
+            "eventually eventually") otherwise made the resolver claim the deleted first
+            copy, restore it, and play the word twice, while vetoing the correct deletion
+            of a duplicate elsewhere in the cut."""
         if s is None:
             return False
         c = (w[0] + w[1]) / 2.0
-        for ds, de, dn in owned_set(s):
-            if abs((ds + de) / 2.0 - c) <= 0.7 and tok_match(dn, norm(w[2])):
-                return True
+        own = owned_set(s)
+        if not own:
+            return False
+        lo, hi = c - 2.0, c + 2.0
+        for ds, de, dn in own:
+            if abs((ds + de) / 2.0 - c) > 0.45 or not tok_match(dn, norm(w[2])):
+                continue
+            if _dist_to_span(s, c) > 0.02:
+                shadowed = False
+                for o in dw_all:
+                    oc = (o[0] + o[1]) / 2.0
+                    if oc < lo or oc > hi or o is (ds, de, dn):
+                        continue
+                    if not tok_match(dn, o[2]):
+                        continue
+                    if abs(oc - c) > 0.9:
+                        continue
+                    if _dist_to_span(s, oc) < _dist_to_span(s, c):
+                        shadowed = True
+                        break
+                if shadowed:
+                    continue
+            return True
         return False
 
     ov = ov_pre
@@ -251,14 +321,19 @@ def main():
         for w in rw_window(t0 - 0.35, t1 + 0.35):
             if merged:
                 return 0.0, ["merge-continuous"] if fx != f or fy != g else []
-            # X tail cuts a word mid-sound: audible portion lost past fx
+            # X tail cuts a word mid-sound: audible portion lost past fx. The slice kept
+            # by Y's head (fy..w1) plays anyway, so only the gap-side slice counts (2026-12-09:
+            # the unclamped measure hallucinated a 840 ms loss at s101/s102 whose onset sat
+            # in X's own kept span, and the resolver opened a 2.6 s merge that ate the builder's
+            # "an attention, ... encoded" to escape a fragment that was never lost).
             if w[0] < fx / fps - 0.02 and w[1] > fx / fps + 0.02:
-                m = voiced_excl(fx / fps, min(w[1], fx / fps + 0.4))
+                m = voiced_excl(fx / fps, min(w[1], fy / fps))
                 if m > worst:
                     worst = m; detail = [f"Xtail-frag:{w[2]}@{round(m)}"]
-            # Y head starts inside a word: portion lost before fy
+            # Y head starts inside a word: portion lost before fy. The slice kept by X's
+            # tail (w0..fx) plays anyway.
             if w[0] < fy / fps - 0.02 and w[1] > fy / fps + 0.02:
-                m = voiced_excl(max(w[0], fy / fps - 0.4), fy / fps)
+                m = voiced_excl(max(w[0], fx / fps), fy / fps)
                 if m > worst:
                     worst = m; detail = [f"Yhead-frag:{w[2]}@{round(m)}"]
             # deleted span removes part of a sounding word
@@ -267,8 +342,10 @@ def main():
                 if dm > worst:
                     worst = dm; detail = [f"del-partial:{w[2]}@{round(dm)}"]
             elif dm >= TOL and (t1 - t0) <= a.close_max:
-                # fully deleted word the kept text owns: a builder slip, restore
-                if owned_by(X, w) or owned_by(Y, w):
+                # fully deleted word the kept text owns: a builder slip, restore.
+                # Words inside a logged drop/kills (filler, judged retake copy) are
+                # judged deletions; restoring them would reanimate what was heard dead.
+                if (not inside_kill((w[0] + w[1]) / 2.0)) and (owned_by(X, w) or owned_by(Y, w)):
                     if dm > worst:
                         worst = dm; detail = [f"missing-owned:{w[2]}@{round(dm)}"]
         return worst, detail
@@ -314,12 +391,41 @@ def main():
         for a_t, b_t in spans:
             if b_t <= a_t:
                 continue
-            for w in rw_window(a_t - 0.05, b_t + 0.05):
-                if w[1] <= a_t + 0.02 or w[0] >= b_t - 0.02:
+            seen = set()
+            for w in rw_window(a_t - 0.05, b_t + 0.05) + dw_window(a_t - 0.05, b_t + 0.05):
+                if w in seen or w[1] <= a_t + 0.02 or w[0] >= b_t - 0.02:
                     continue
+                seen.add(w)
                 if voiced_excl(w[0], w[1]) < TOL:
                     continue
+                # never reanimate a judged deletion: LCS ownership can match the killed
+                # first copy of a retake (durable keeps both copies), which would play
+                # the word twice
+                if inside_kill((w[0] + w[1]) / 2.0):
+                    return False
                 if not (owned_by(X, w) or owned_by(Y, w)):
+                    return False
+        # newly-deleted guard (2026-12-09, 2.6-first-act): a move that SHRINKS a kept
+        # side must not delete a whole voiced word the kept text owns. frag_ms scored only
+        # straddlers, so v3 deleted 31 owned words ("the third dimension,") via "clean seam"
+        # moves that this guard vetoes: the edge stays put and the join is reported
+        # UNRESOLVED for a judged edge instead of being silently eaten.
+        dels = []
+        if fx < f:
+            dels.append((fx / fps, f / fps))
+        if fy > g:
+            dels.append((g / fps, fy / fps))
+        for a_t, b_t in dels:
+            if b_t <= a_t:
+                continue
+            for w in rw_window(a_t - 0.05, b_t + 0.05):
+                if w[0] < a_t - 0.02 or w[1] > b_t + 0.02:
+                    continue                 # straddlers are frag_ms' business
+                if voiced_excl(w[0], w[1]) < 80:
+                    continue
+                if inside_kill((w[0] + w[1]) / 2.0):
+                    continue                 # already a judged deletion (filler/retake copy)
+                if owned_by(X, w) or owned_by(Y, w):
                     return False
         if fx > max_frame or fy > max_frame:
             return False

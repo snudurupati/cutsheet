@@ -86,7 +86,9 @@
     "typeOnlyHookForbidden": true,
     "headlineCardOnHook": false,
     "defaultObject": "the video's own subject, drawn as line art and put under load until it fails or strains",
-    "_mustBeDrawnObjectWhy": "2026-09-07, job1. The hook was a type card: eyebrow, headline, accent rule. The human's words: 'the graphics are unimaginative, its just text, text is not motion graphics'. He is right, and 'opensOnMotion' did not fix it \u2014 a headline that animates in is still a headline. The hook is now a DRAWN OBJECT that performs something, and the spoken line is not repeated on screen: the viewer already hears the question, so setting it in Satoshi Black adds nothing and costs the one moment the audience is deciding. Three concepts were mocked for job1 (a strike-list of jobs that stalls, a pipe that jams on mismatched feeds, an autocomplete that gives up) and the human's instruction was that the drawn-object hook 'should always win automatically' and be the default, with the others offered as a choice. So this is not a job-local preference.",
+    "humanoidPreferred": true,
+    "_humanoidWhy": "2026-12-10, 2.6-first-act, human: 'to the extent possible always use a humanoid for the hook, always, even if the opener doesn't demand it'. The video's subject is a person doing the thing; a humanoid carries the story where a machine part cannot. When the subject is a tool or an object, the humanoid performs the relationship with the tool rather than the tool being drawn alone.",
+    "_mustBeDrawnObjectWhy": "2026-09-07, job1. The hook was a type card: eyebrow, headline, accent rule. The human's words: 'the graphics are unimaginative, its just text, text is not motion graphics'. He is right, and 'opensOnMotion' did not fix it — a headline that animates in is still a headline. The hook is now a DRAWN OBJECT that performs something, and the spoken line is not repeated on screen: the viewer already hears the question, so setting it in Satoshi Black adds nothing and costs the one moment the audience is deciding. Three concepts were mocked for job1 (a strike-list of jobs that stalls, a pipe that jams on mismatched feeds, an autocomplete that gives up) and the human's instruction was that the drawn-object hook 'should always win automatically' and be the default, with the others offered as a choice. So this is not a job-local preference.",
     "alternativesOfferedToHuman": true,
     "_alternativesWhy": "the OBJECT is still a human choice, offered as two or three candidates the way rough-cut offers three hook lines. What is not a choice is whether the hook is drawn.",
     "payoffObjectPreviewWhen": "the analogy lands within a few seconds of the hook",
@@ -94,7 +96,9 @@
     "graphicEntersOn": "firstClauseBreak",
     "_graphicEntersOnWhy": "2026-09-23, human decision on 04-lightweight-ontology. Frame 1 carries motion through the push on the face (opensOnMotion); the drawn object enters on the first clause break after the opening words, 0.2s before the cue word ('because' at 2.0s), and the hook sfx is derived from the same cue. A graphic on frame 0 sat over an awkward first frame and arrived before the viewer knew what it was about.",
     "scriptCueWins": true,
-    "_scriptCueWinsWhy": "01-robotics-as-de (human 2026-10-17): 'I asked you to refer the hook from my script'. When the script carries an [MG] cue for the hook, it is the hook's spec (object, typed text, the word left on screen); the defaults above fill only what it leaves open. Any conflict with this file is raised, not resolved silently."
+    "_scriptCueWinsWhy": "01-robotics-as-de (human 2026-10-17): 'I asked you to refer the hook from my script'. When the script carries an [MG] cue for the hook, it is the hook's spec (object, typed text, the word left on screen); the defaults above fill only what it leaves open. Any conflict with this file is raised, not resolved silently.",
+    "humanoidMustActOnRelationToTool": true,
+    "_humanoidMustActOnRelationToToolWhy": "'always use a humanoid for the hook' means the humanoid performs a RELATIONSHIP with the subject object (puppeteering, teaching, carrying), under load until it strains (hook.defaultObject); a humanoid standing next to a prop, or the object alone, is not a hook (2.6-first-act v1 hook rejected: too much text, conveyed nothing)."
   },
   "graphics": {
     "kinds": [
@@ -127,22 +131,27 @@
     "pipEntersOncePerRun": true,
     "typeOverFootageNeedsPanel": true,
     "heroTypeNeverCoversFace": true,
+    "narratorSide": "left",
+    "_narratorSideWhy": "2026-12-10, 2.6-first-act, human: 'a permanent rule change: this video and all future videos will have the narrator on the left, so all graphics need to be on the right. This is a consistent mistake in all past videos.' The narrator occupies the left; every face-time graphic lives on the right side. Demo scenes are the exception: there the screen is the content and the face is the inset, so chips sit clear of both. The occlusion is a measured gate, not a reviewer impression: check_parts compares every part's ink bbox against the job's zones.json and fails any card that lands on the narrator's side. Two review passes on 2.6-first-act (2026-12-09) judged card internals and never asked what the card was covering, which is why this became a gate.",
+    "graphicsLandOppositeNarrator": true,
     "panelFill": "$bg at 92% + 1px $rule",
     "zones": {
       "_canvas": [
         1920,
         1080
       ],
-      "_why": "camera fixed left of a two-display desk, speaker right of it. Measured from footage, not assumed. Re-measure when the room changes.",
-      "leftColumn": {
+      "_why": "Narrator sits LEFT (human ruling 2026-12-10, permanent: 'this video and all future videos will have the narrator on the left, so all graphics need to be on the right'). Face-time graphics live on the RIGHT side of the frame. Measured per job; this block is a fallback and a shape reference only. graphicsLandOppositeNarrator makes the side a gate, not a preference.",
+      "narratorSide": "left",
+      "rightColumn": {
         "x": [
-          96,
-          840
+          1020,
+          1824
         ],
         "y": [
           100,
           980
-        ]
+        ],
+        "_why": "Side cards, stats, stacks, quote cards. The full-height negative space on the narrator-opposite side. 2.6-first-act measured the lower wall clean to luma 188.9 at y480-720; anything above y480 must clear the framed picture (tertiary strip x1740-1920 read clean; x1020-1740 y<480 is furniture). Re-measure per job."
       },
       "lowerBand": {
         "x": [
@@ -153,41 +162,42 @@
           720,
           972
         ],
-        "_why": "y690 crossed the jaw. The chin measured y710-820 across this recording depending on posture, so hero type starts at 720 and stops at the 972 title-safe line."
+        "_why": "Full-width strips only, hero type never. The chin sits between y710 and y820 depending on posture; re-measure per job."
       },
       "topBand": {
         "x": [
-          96,
-          1200
+          720,
+          1824
         ],
         "y": [
           60,
           280
-        ]
+        ],
+        "_why": "Pipeline diagrams and horizontal node rows, on the narrator-opposite half. Mirror of the old left-anchored band; stops before anything readable, per job measurement."
       },
-      "subjectStartsAtX": 840,
-      "nothingReadableRightOf": 820,
-      "_remeasured": "2026-08-30, 02-first-agent. Vertical luma strips over five frames: clean wall reads 159-166 out to x560, 146-153 at 560-720, 128-140 at 720-840 (the shadow the speaker casts), and the subject itself at 102-126 from x840. So the usable left column ends near x700 and the subject starts at x840, not the 900 measured on still-data-engineer. The left wall now reads 152-166, clearly above the 150 threshold, so left-column parts are INVERTED where the previous job straddled it at 147-156. The speaker also gestures into the left column (hand reached x290-580 at one point), so lower-left content can be crossed. Re-measure per job.",
-      "heroLeft": {
+      "subjectEndsAtX": 1020,
+      "nothingReadableLeftOf": 1020,
+      "heroRight": {
         "x": [
-          96,
-          820
+          1020,
+          1824
         ],
         "y": [
           300,
           940
         ],
-        "_why": "hero cards sit here. x820 stops short of the subject edge measured at ~840."
+        "_why": "Title, hook and verdict cards sit here: the narrator-opposite wall. x1020 keeps clear of the subject edge measured at ~1020 on 2.6-first-act (1920 canvas). Re-measure per job; if no zone on this side meets graphics.heroTypeZoneMinimum, escalate to the human instead of crossing the face. heroTypeAsOverlayPossible false + heroTypeZone null in a job's zones.json is a STOP, not a licence to reuse the old left column."
       },
       "_chinRange": [
         710,
         820
       ],
-      "_chinWhy": "measured across this recording: the chin ranges y710-820 with posture, so the stored lowerBand y690 crosses the jaw. Re-measure per job.",
+      "_chinWhy": "chin ranges y710-820 with posture (old room). Re-measure per job.",
       "measurePerJob": true,
       "measuredZonesFile": "graphics-build/zones.json",
       "script": "styles/measure_zones.py",
-      "_measurePerJobWhy": "2026-09-07, job1. Every zone in this block was measured on 02-first-agent, a wide shot with the speaker right of a two-display desk. job1 is a tight close-up of the same person in the same room and the numbers do not transfer at all: leftColumn, heroLeft and lowerBand ALL measured as sitting on his face (detail 63.6, 67.1 and 79.7 against a clean-wall reading under 10). The only clear space was a 400x580 strip at x0-400 y180-760 and a 720x220 strip at x1180-1900 y520-740. The shipped job1 verdict card sits across his mouth as a direct result. The boxes below are now a FALLBACK and a shape reference; the authoritative numbers for a job live in its own zones.json. Detail (mean within-frame stdev) separates face from wall far better than luma does \u2014 luma called the face-covering boxes 128 and the clean wall 178, which looks like a difference of degree rather than the difference between 'wall' and 'a man's head'."
+      "_measurePerJobWhy": "2026-09-07, job1. Every zone in this block was measured on 02-first-agent, a wide shot with the speaker right of a two-display desk. job1 is a tight close-up of the same person in the same room and the numbers do not transfer at all: leftColumn, heroLeft and lowerBand ALL measured as sitting on his face (detail 63.6, 67.1 and 79.7 against a clean-wall reading under 10). The only clear space was a 400x580 strip at x0-400 y180-760 and a 720x220 strip at x1180-1900 y520-740. The shipped job1 verdict card sits across his mouth as a direct result. The boxes below are now a FALLBACK and a shape reference; the authoritative numbers for a job live in its own zones.json. Detail (mean within-frame stdev) separates face from wall far better than luma does — luma called the face-covering boxes 128 and the clean wall 178, which looks like a difference of degree rather than the difference between 'wall' and 'a man's head'. 2026-12-12 addendum (2.6-first-act): per-job measurement existed AND produced the right answer (zones.json put the clean wall at x1020-1920) and the build still used the fallback left column at x96-760, covering the face. The fallback is now mirrored to the ruling, and the gate in check_parts fails any ink bbox crossing the narrator side regardless of what a fallback says.",
+      "_leftRoomHistory": "Pre-2026-12-10 the room was mirrored (camera right of the desk, speaker right of it, subject from x840, hero cards in a left wall column). Those boxes left behind the fallacy this block replaces: on 2.6-first-act every hero card built against them sat on the narrator's face, and the human ruled (rule 9): 'this video and all future videos will have the narrator on the left, so all graphics need to be on the right.'"
     },
     "panelContrast": {
       "_how": "sample mean luma of the base render inside the part's box across its window",
@@ -307,8 +317,8 @@
     "_heroTypeIsBandLimited": "the 120px headline and 220px stat are FULL-FRAME figures. The lower band is 290px tall: a 120px headline over two lines overflows it by 62px and a 220px numeral overlaps its own label. In-band: headline one line at ~100px, stat at the 160px floor with its sub-line in the card's right column. Verdict is the exception at 180px.",
     "cueTimesLiveInTheCutsheet": true,
     "_cueTimesWhy": "any timing derived from the transcript is re-derived at build time and range-checked against the part that owns it. Hardcoded cues left the end card firing against the wrong words the moment the cut was re-timed, and a mm:ss value read as seconds scheduled five of a diagram's six nodes AFTER the card had ended, so they never rendered and nothing errored.",
-    "heroTypeZone": "heroLeft",
-    "_heroTypeZoneWhy": "Title, hook and verdict cards live in the LEFT NEGATIVE SPACE, never across the frame. The lower band spans the full width and therefore crosses the speaker's chin and mouth; 'face clear above' is not enough when the band itself runs under the face. Requested by the human 2026-08-30 after the hook and verdict cards both landed on his face, and noted as a repeat of the same mistake in earlier videos.",
+    "heroTypeZone": "heroRight",
+    "_heroTypeZoneWhy": "Title, hook and verdict cards live in the narrator-opposite (RIGHT) negative space. The lower band spans the full width and crosses the chin, so hero type never uses it; and no hero card may cross the narrator's columns, which the check_parts occlusion gate measures against the job's zones.json. Human rulings: 2026-08-30 hero cards out of the lower band; 2026-12-10 narrator left, graphics right, permanent.",
     "_sceneTypesWhy": "analogy, contrast, loop, strike-list and self-demonstrating were all built by hand on real jobs and then died with them: g003/g009 (loop) and g008 (analogy) on 02-first-agent, g005 (self-demonstrating), g007 (strike-list). Rule 9 writes CORRECTIONS back to the style file and nothing wrote INVENTIONS back, so each one had to be re-imagined from scratch or requested by the human. Anatomy for all five is in style.md.",
     "nonTypographicMinimum": {
       "perConceptCandidate": 1,
@@ -324,7 +334,7 @@
       "_markersAreStructural": "cue patterns match sentence shape, never topic. 'brain' would have found the jar on this one video and nothing on any other."
     },
     "typographicCardIsNotADefault": true,
-    "_typographicCardWhy": "reach for a drawn scene first and a card only where type IS the content \u2014 a verbatim quote, a lower-third name, an end card. 'What could this beat DO instead of say it' is the question asked of every beat, before any card anatomy is opened. 02-first-agent shipped 10 of 12 as type on a panel and job1 shipped 18 of 18.",
+    "_typographicCardWhy": "reach for a drawn scene first and a card only where type IS the content — a verbatim quote, a lower-third name, an end card. 'What could this beat DO instead of say it' is the question asked of every beat, before any card anatomy is opened. 02-first-agent shipped 10 of 12 as type on a panel and job1 shipped 18 of 18.",
     "_heroTypeZoneFixed": "2026-09-07: this knob read 'leftColumn' while style.md named heroLeft in two places and zones.heroLeft._why said 'hero cards sit here'. Three sources to one, so the knob was the typo, left behind when the 2026-08-30 correction was written into the prose and the zones block. Resolved with the human's authorisation and reported, never silently. check_style.py now compares the two so it cannot drift again.",
     "spelling": "US",
     "_spellingWhy": "US English everywhere, on screen and in every document. 2026-09-08: 'organisation' shipped in a card and the human corrected it.",
@@ -486,7 +496,19 @@
         "entersOnItsSectionsFirstCue": true,
         "_why": "on every card it repeated the speech and the cards' own labels, added a second and third accent and blinked per card (round 1). Trimmed, it was 'acceptable, not essential' (round 2). Off by default; the human turns it on per video."
       }
-    }
+    },
+    "textBudget": {
+      "zeroWordsByDefault": true,
+      "allowed": [
+        "digits that are the spoken fact (counters, stats read aloud)",
+        "card copy the human approved explicitly"
+      ],
+      "unitsBecomeIcons": true,
+      "_why": "Human, 2026-12-10 (2.6-first-act): ALL FACETIME GRAPHICS ARE UGLY AND DONT CONVEY ANYTHING / has to much text. A part that needs a word-label to be understood is a failed part: rebuild the picture, do not label it."
+    },
+    "furnitureExclusionGate": true,
+    "_furnitureExclusionWhy": "'Right side' is not free: wall furniture (picture, lit bulb, shelf) occupies it too. The subject-column gate cannot see furniture. Measure furniture bounding boxes from native base-cut frames into zones.json furniture[] and gate overlays with check_parts.py --base --furniture (2.6-first-act v2: an anchor x1240-1880 sat on the bulb halo and no gate noticed).",
+    "_cueGateWhy": "'a cue that falls outside its own part renders nothing and errors nowhere' is now a plan-time FAIL, not a discovered defect: every part carries cues:[[t0,t1],...] measured from transcript-cut.json; scripts/cue_gate.py checks each cue has a real word midpoint and sits inside [start+0.5, end-1.2] before the plan may be signed (2.6-first-act v2: three cue windows missed their cues)."
   },
   "audio": {
     "musicBedDb": -12,
@@ -882,6 +904,26 @@
     {
       "date": "2026-11-13",
       "rule": "Parts are audited for a MISSING exitIfFree call, not just a no-op one: a part with no exit call hard-cuts on its last frame even when it has a real gap to the next part (2.2 gZ11)."
+    },
+    {
+      "date": "2026-12-10",
+      "rule": "Zero words by default on every graphic (graphics.textBudget): only spoken digits and human-approved card copy; units go to icons. A part needing a label to convey its meaning is rebuilt, not labeled (2.6-first-act: 16 rejected face cards explained themselves with text)."
+    },
+    {
+      "date": "2026-12-10",
+      "rule": "Overlays are gated against furniture as well as the subject (graphics.furnitureExclusionGate, check_parts.py --furniture furniture.json): measure picture/lamp/shelf bboxes from native frames into zones.json before choosing any anchor (2.6-first-act v2 anchor sat on the bulb halo)."
+    },
+    {
+      "date": "2026-12-10",
+      "rule": "Every part carries measured cues and passes scripts/cue_gate.py at plan time (graphics.cueTimesLiveInTheCutsheet); unmeasured cue windows render nothing and error nowhere (2.6-first-act v2: three windows missed their words)."
+    },
+    {
+      "date": "2026-12-10",
+      "rule": "What the human reads is a decision list, not the work: PLAN goes out as a short message (parts table + numbered D-questions with recommendations), the full PLAN.md is attached reference only (2.6-first-act: the plan was called a 1000 page book and unreadable)."
+    },
+    {
+      "date": "2026-12-10",
+      "rule": "Long beats get idle motion between cues (graphics.continuousMotionAboveSeconds): plan-time check that no cue-to-cue stretch of a >=20s part is static (2.6-first-act review: e01/v01/m01/r02 had 18-22s statics inside beats)."
     }
   ],
   "cut": {
@@ -890,6 +932,8 @@
       1.0
     ],
     "sectionPause": 1.5,
+    "videoEndsOnBestFaceFrame": true,
+    "_videoEndsOnBestFaceFrameWhy": "2026-12-10, 2.6-first-act, human: 'base cut should stop at smile, do not show face turning away. This mistake happening on all videos. Fix permanently.' The last second of every video is the face the viewer leaves with. Pull the final seconds at 10fps and end the cut on the last frame where the narrator still faces camera (smiling if there is a smile); frames where eyes close, the head turns, or the mouth drops are cut. This is a rough-cut gate item measured from frames, not a reviewer impression. Silence after the last word belongs to the end card, never to a turning head.",
     "_note": "seconds of silence at a join: between sentences, and at a section change (hook to thesis, intro to demo, demo to outro). Section joins are listed per video as 'beats' in transcript/cut-overrides.json; the pause comes from the recording's own silence, room tone only where there is none."
   }
 }

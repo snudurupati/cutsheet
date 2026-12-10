@@ -240,6 +240,13 @@ Satoshi Black adds nothing and spends the one moment they are deciding.
 - **Take the video's own subject and put it under load.** The object is whatever the video is
   actually about, drawn as line art, then pushed until it strains, jams, stalls or fails. That
   failure is the hook: it poses the question the video answers, without stating it.
+- **Prefer a humanoid doing the thing.** Ruled by the human 2026-12-10 (2.6-first-act, permanent;
+  the knob is `hook.humanoidPreferred`). The ruling, verbatim:
+  "to the extent possible always use a humanoid for the hook, always, even if the opener doesn't demand it." A humanoid carries intent and stakes a machine part cannot, and it rhymes with the
+  talking head who is telling the story. When the video's subject is a tool or an object, the
+  humanoid *performs the relationship* with it rather than the tool being drawn alone: a figure
+  wrestling the jammed pipe, not just the pipe. A robot arm is a machine, not a humanoid. Offer the
+  humanoid as the recommended candidate; the human still chooses.
 - **Frame 1 already carries movement, and the drawn object lands on the first clause break.** A
   static opening frame is a frame people leave on, so the video opens on the face with a slow `push`
   from frame 1. The drawn object then enters on the first clause break after the opening words
@@ -330,33 +337,37 @@ Short form, 1080×1920 frame:
 
 ## Graphic zones — where things can go in this setup
 
-The camera sits left of a two-display desk and the speaker sits right of it, so the frame is
-permanently asymmetric: empty wall on the left, speaker and dressed background (bookcase, lamp,
-picture) on the right. That is a fixed constraint of the room, not a framing choice, so the zones
-below are measured from the footage rather than assumed. Canvas coordinates, 1920×1080.
+**The narrator sits on the left; all face-time graphics go on the right.** Ruled by the human on
+2026-12-10, permanent, on 2.6-first-act: "this video and all future videos will have the narrator
+on the left, so all graphics need to be on the right. This is a consistent mistake in all past
+videos." The knob is `graphics.narratorSide` plus `graphicsLandOppositeNarrator`, and the
+placement is a measured gate: check_parts fails any part whose ink bbox crosses the narrator's
+columns at that job's subject edge. Demo scenes are the exception: the screen is the content there
+and the face is the inset, so chips and insets are placed clear of both, per measurement.
 
 | Zone | Canvas box | Use |
 |------|-----------|-----|
-| Left column | `x 96 → 840`, `y 100 → 980` | Side cards, stats, stacks, quote cards. The full-height negative space. |
-| Lower band | `x 96 → 1824`, `y 720 → 972` | **Largely unavailable in this setup. See below.** Full-width strips only; hero type never. |
-| Hero left | `x 96 → 820`, `y 300 → 940` | Title, hook and verdict cards. The left negative space, clear of the face entirely. |
-| Top band | `x 96 → 1200`, `y 60 → 280` | Pipeline diagrams and horizontal node rows. Stops at 1200 — the framed picture starts there. |
-
-The speaker's silhouette begins at roughly `x 840`, with the shadow it casts starting near `x 720`.
-**Nothing readable goes right of `x 820` outside the lower band.** The chin sits between `y 710` and
-`y 820` depending on posture, which is why the lower band starts at 720 rather than 690.
+| Right column | `x 1020 → 1824`, `y 100 → 980` | Side cards, stats, stacks, quote cards. The full-height negative space opposite the narrator. |
+| Lower band | `x 96 → 1824`, `y 720 → 972` | Full-width strips only; hero type never. The chin sits between `y 710` and `y 820` depending on posture. |
+| Hero right | `x 1020 → 1824`, `y 300 → 940` | Title, hook and verdict cards. The narrator-opposite wall, clear of the face entirely. |
+| Top band | `x 720 → 1824`, `y 60 → 280` | Pipeline diagrams and horizontal node rows, on the narrator-opposite half. |
 
 **These boxes are a fallback and a shape reference. They are not the numbers to build against.**
 Zones are measured PER JOB into `graphics-build/zones.json` with `styles/measure_zones.py`, and that
-file is authoritative. On 2026-09-07 job1 proved why: same person, same room, same lighting, but a
-tight close-up instead of a wide shot, and all three boxes below measured as sitting on his face.
-The shipped verdict card crosses his mouth because the plan trusted this table.
+file is authoritative. Two jobs proved why, from opposite directions. job1 (2026-09-07): same
+person, same room as the original measurements, tight close-up instead of a wide shot, and all the
+stored boxes measured as sitting on his face; the shipped verdict card crosses his mouth because the
+plan trusted the table. 2.6-first-act (2026-12-09): the per-job measurement ran, produced the right
+answer (`heroTypeZone: null`, clean wall on the right at `x 1020 → 1920`), and the build ignored it
+and built every hero card in the old left-column fallback at `x 96 → 760` anyway. The fallback is
+now mirrored to the narrator-left ruling, and the occlusion gate in check_parts fails cards on the
+narrator's side no matter what a fallback says. If a job's zones.json finds no right-side zone
+meeting `heroTypeZoneMinimum`, that is a stop to raise with the human, not a licence to cross the
+face or fall back to the narrator's side.
 
-**There is no room at the bottom of this frame, and there is room to the left.** Confirmed by the
-human on 2026-09-07 as a property of the setup rather than of one recording: graphics go LEFT of the
-face, and the full-width lower band is not a placement to plan for. `job1` looks different only
-because it was shot on a 50mm on APS-C instead of the 35mm used since; that is a recording defect,
-logged in the `tech-video-editor` recording spec, not an editing choice to design around.
+The old room (camera and desk mirrored: speaker right of the desk, subject from `x 840`, graphics in
+the left wall column) is recorded in `zones._leftRoomHistory`; anything in the prose below quoting
+left-column measurements predates the 2026-12-10 ruling and reads as history.
 
 Measure **detail** (mean within-frame standard deviation), not just luma. Detail separates face from
 wall unambiguously (a clean wall reads under 10 and a face reads 60+) where luma called the
@@ -629,6 +640,17 @@ Corrections that should apply to every future video get appended here (and to `l
   inside `heroLeft`. Resolved 2026-09-22 on 04-lightweight-ontology, where this paragraph and the
   anatomy section disagreed and the verdict shipped at 84px, no bigger than a stat card. The full-width lower band remains available
   for lower thirds and chips, which are small enough to sit beside the face rather than over it.
+- **2026-12-10: the room flipped, and so did the zones. Narrator left, graphics right, permanently.**
+  Supersedes the `heroLeft`/left-column placement above: "this video and all future videos will have
+  the narrator on the left, so all graphics need to be on the right. This is a consistent mistake in
+  all past videos." Title, hook and verdict cards now sit in `heroRight`, measured per job (on
+  2.6-first-act: `x 1020 → 1824`, `y 300 → 940`). The deeper lesson from 2.6-first-act is not which
+  side: it is that the build used the style fallback while the job's own measured `zones.json`
+  disagreed (`heroTypeZone: null`), and two review passes checked card internals and never once asked
+  what the card was covering. Occlusion is now a measured gate in check_parts (ink bbox vs the job's
+  subject columns) plus a mandatory check in the composition reviewer's prompt, not a reviewer
+  impression. If a job measures no right-side zone meeting `heroTypeZoneMinimum`, the pipeline stops
+  and asks the human; falling back to the narrator's side is not an option.
 - **2026-09-23: wins are marked as loudly as misses.** When a video checks results, every success the
   speaker calls out gets a mark at least as strong as a failure's: on a punch-in an `$accent` box with
   a label, on a card a drawn tick. On 04-lightweight-ontology the misses had strikes, accent boxes and
@@ -703,3 +725,29 @@ Corrections that should apply to every future video get appended here (and to `l
   the montage), and no on-screen text is set below 20px.
 - **2026-08-19 — `demo` scene added.** Screen recordings with the speaker present get a corner inset
   over a full-frame screen, not the `panel` split, which shrinks dense screen text past legibility.
+
+- **2026-12-10 (2.6-first-act): graphics carry no words the audio does not say.** A part tells its
+  meaning by picture: a scene that needs a label to be understood is the wrong scene and gets
+  rebuilt, not annotated. Digits that ARE the spoken fact (a counter for a number read aloud) are
+  the only on-screen numerals by default, and their units go to icons (a clock face for time, a
+  stack for samples, a gear for steps), keeping the words the speaker already said off the panel.
+  The rejected v1 of 2.6 explained itself with text over the narrator's face and conveyed nothing.
+- **2026-12-10 (2.6-first-act): "the free side" is measured against furniture, not just the face.**
+  A wall on the opposite side of the frame still holds a picture, a lit lamp, a shelf of books.
+  Before any anchor is chosen, furniture bounding boxes are measured from native base-cut frames
+  into the job's `zones.json`, and every overlay's ink is gated against them
+  (`check_parts.py --base --furniture`), with enough bottom margin that a panel's own drop shadow
+  stays inside the gate. The v2 anchor x1240-1880 read "clear of the face" and sat on a bulb halo.
+- **2026-12-10 (2.6-first-act): cue windows are plan-time facts.** Each part carries its spoken
+  cue windows measured from the cut transcript, and `scripts/cue_gate.py` fails the plan when a cue
+  has no word inside it or sits outside its part's live window. A cue outside its own part renders
+  nothing and errors nowhere, so the check belongs before sign-off, not in review.
+- **2026-12-10 (2.6-first-act): the humanoid hook acts on the subject.** "A humanoid for the hook"
+  means the series humanoid performs a relationship with the video's subject object (puppeteering
+  it, teaching it, carrying it) and the relationship goes under load until it strains: the failure
+  is the hook. A humanoid standing beside a prop, or the prop alone, is scenery. (2.6 v1's hook was
+  two clip-art figures in a pleasant duet with no strain and no question.)
+- **2026-12-10 (2.6-first-act): what goes in front of the human is a decision list.** The plan
+  arrives as one short message: the parts table and the numbered questions with recommendations,
+  with `PLAN.md` attached as reference. A 140-line document is working material, not a review
+  surface; a human who cannot read it cannot decide, and a plan that cannot be read is not a gate.

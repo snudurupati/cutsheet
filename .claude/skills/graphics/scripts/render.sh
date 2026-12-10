@@ -79,7 +79,11 @@ mkdir -p renders/.log
 stale=()
 for d in parts/g*/; do
   id=$(basename "$d")
-  [ -n "$ONLY" ] && [ "$ONLY" != "$id" ] && continue
+  # ONLY is a comma-separated list (./render.sh g002,g013). It used to be an exact
+  # [ != ] match, so a comma list matched NO part, queued nothing, and the script
+  # printed "ALL RENDERS OK" having rendered nothing at all (2.6-first-act, 2026-12-09:
+  # six trimmed parts kept their old renders and only check_parts caught it).
+  if [ -n "$ONLY" ]; then case ",$ONLY," in *",$id,"*) ;; *) continue ;; esac; fi
   out=""; for e in mov mp4; do [ -f "renders/$id.$e" ] && out="renders/$id.$e"; done
   # stale when ANY file in the part (composition, assets, fonts) is newer than its
   # render, not only index.html: a changed asset used to leave a render "up to date"

@@ -526,8 +526,14 @@ export const robotIdle = (id, t0, t1, amp = 5) => {
 // guessed a length from the character count (e.g. chars * 22 + 20) and ran past short words or fell
 // short of wide ones, on every project (human 2026-09-30: "fix this once and for all"). Animate
 // with strikeIn(), which scales it in from the left.
+// The bar deliberately paints OVER the glyphs (a strike that hid behind the text is no strike), and
+// hyperframes check scores any opaque element over text as text_occluded. 2.6-first-act: g002 and
+// g013 failed the gate for the strike itself. This is the checker's sanctioned way to say "the
+// layering is the design" (its own Fix hint), so the flag lives here once, not per call site. It
+// goes on the WRAPPER span: layout-audit reads it with element.closest() from the occluded TEXT,
+// and the strike bar is a sibling of that text, not an ancestor of it (measured on g002, 2026-12-09).
 export const struck = (id, text, color, thickness = 3) =>
-  `<span style="position:relative;display:inline-block;white-space:nowrap">${text}<span id="${id}" style="position:absolute;left:2px;right:1px;top:calc(50% - ${thickness / 2}px);height:${thickness}px;border-radius:${thickness}px;background:${color};transform:scaleX(0);transform-origin:left center"></span></span>`;
+  `<span data-layout-allow-occlusion style="position:relative;display:inline-block;white-space:nowrap">${text}<span id="${id}" style="position:absolute;left:2px;right:1px;top:calc(50% - ${thickness / 2}px);height:${thickness}px;border-radius:${thickness}px;background:${color};transform:scaleX(0);transform-origin:left center"></span></span>`;
 export const strikeIn = (id, t, d = 0.3) =>
   `tl.fromTo("#${id}",{scaleX:0},{scaleX:1,duration:${d},ease:"power2.out"},${(+t).toFixed(3)});\n`;
 

@@ -195,6 +195,16 @@ black tail on the end. Probe and strip chapters when re-encoding.
 ffprobe -v error -show_chapters -of json <clip>   # then re-encode with -map_chapters -1
 ```
 
+**The cut ends on the last frame where the speaker still faces camera.** 2026-12-10,
+2.6-first-act, human: "base cut should stop at smile, do not show face turning away. This mistake
+happening on all videos. Fix permanently." The final second is the face the viewer leaves with, so
+after the last word's audio is placed, pull the last two seconds at 10fps and read them in a
+sub-agent (hard rule 6): end on the last frame with eyes open and head toward camera, smiling if a
+smile is there. Frames where eyes close, the head turns aside, or the mouth drops mid-yawn are cut,
+even when the segment's silence pad would otherwise carry them. This is a base-cut gate item like
+the others, measured from frames, not a reviewer impression. Any graphic whose window reached past
+the new end (the end card especially) shrinks with it.
+
 ## The mishear pass
 
 Two layers, in this order.
