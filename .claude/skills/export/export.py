@@ -252,6 +252,16 @@ def pick_deliverable(job, outdir, jobname, plan_path):
     A denylist of stems cannot fix this class of bug. Gating on what the plan knows can.
     """
     existing = [f for f in sorted(os.listdir(outdir)) if f.startswith(f'{jobname}-final')]
+    if not existing:
+        # A job folder renamed after it shipped (01-robotics-as-de became
+        # 2.1-robotics-as-de) leaves the deliverable record as the only true
+        # name. The prefix test alone misreads the shipped file as absent, and
+        # with the plan's output retired too, reclaim refuses to run at all.
+        dj0 = os.path.join(outdir, 'deliverable.json')
+        if os.path.exists(dj0):
+            shipped_name = json.load(open(dj0)).get('name', '')
+            if shipped_name and os.path.exists(os.path.join(outdir, shipped_name)):
+                existing = [shipped_name]
     plan = {}
     if os.path.exists(plan_path):
         plan = json.load(open(plan_path))
@@ -411,6 +421,10 @@ def do_reclaim(job, deliverable_mtime, apply_, skip=()):
                 continue
             if f in shipped or f in ('transcript-readable.txt',):
                 continue
+            if f.endswith('.srt') or f.startswith('youtube-'):
+                continue   # publish sidecar (the skill's keep list). 2026-12-11: the
+                           # generic sweep retired 02-data-profiling.srt from outputs/,
+                           # where publishing kept it before jobs grew a publish/ folder
             if f.startswith(f'{jobname}-final') or '-final-' in f:
                 continue      # belt and braces: a final is never scratch
             m = fam_of[f]
