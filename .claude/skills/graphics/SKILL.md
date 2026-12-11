@@ -390,6 +390,20 @@ Four more in the same family: valid markup, clean lint, and the wrong picture.
   came out ink-on-ink because `ic()` passed `chip1-r0-i216` to `F()`. Pass the part id
   down (2.6-first-act, BLOCKER caught only by frame review).
 
+- **A count-up slot that omits its target silently renders 0.** Counters driven by a
+  `{v: undefined}` proxy with the number taken from a per-slot object: pushing
+  `{count: item}` where the build meant `{count: item.count}` leaves the slot at 0
+  for the whole part, lint-clean, and the card reads "0 / 0K". Every count slot must
+  carry `count: <number>` plus prefix/suffix/sep at the ITEM level, and the end frame
+  must be frame-pulled and read once ("50,000 / 21,000", not "0 / 0K").
+  2.6-first-act shipped two chips at zero this way.
+
+- **Shared art helpers that stamp `id` into a root `<svg id=...>` must never be
+  called with the PART id.** `lossCurve(id)` bakes the argument into the svg id;
+  calling it with the part id collides with the composition root and the timeline
+  binds to the wrong element. Pass a unique sub-id (`"l01-lc"`), same discipline as
+  every generated child id.
+
 - **Never position text character by character.** Laying out per-character spans at a
   fixed advance width (`size * 0.615`) breaks the font's real metrics: Satoshi
   rendered "DATA ENGINEER" as "DATA ENGI NEER" because `I` is narrow. For a typing
