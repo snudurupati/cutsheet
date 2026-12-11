@@ -1,0 +1,2483 @@
+1
+00:00:00,162 --> 00:00:03,645
+I just trained my first transformer and
+no, not an LLM,
+
+2
+00:00:04,226 --> 00:00:07,969
+a transformer for a physical robot policy,
+which predicts
+
+3
+00:00:08,950 --> 00:00:11,452
+joint trajectories instead of text.
+
+4
+00:00:12,212 --> 00:00:14,815
+And I can sum up the experience in only
+one way.
+
+5
+00:00:15,560 --> 00:00:17,221
+you ever read the book called Flatland,
+
+6
+00:00:18,161 --> 00:00:20,503
+it's a story of a person who
+
+7
+00:00:21,704 --> 00:00:23,024
+is a two-dimensional being
+
+8
+00:00:24,065 --> 00:00:28,968
+and has lived his entire life, his family,
+his friends, his entire society is
+
+9
+00:00:29,028 --> 00:00:29,728
+two-dimensional.
+
+10
+00:00:30,569 --> 00:00:31,269
+They
+
+11
+00:00:31,610 --> 00:00:34,812
+don't know that space or another dimension
+exists.
+
+12
+00:00:36,093 --> 00:00:38,374
+And my experience was when the narrator
+
+13
+00:00:39,074 --> 00:00:41,315
+meets a sphere for the very first time
+
+14
+00:00:42,235 --> 00:00:43,695
+and he's completely flabbergasted.
+
+15
+00:00:43,935 --> 00:00:46,176
+The sphere tries his best
+
+16
+00:00:47,076 --> 00:00:48,559
+to explain the third dimension,
+
+17
+00:00:50,090 --> 00:00:51,951
+And at one point, the narrator,
+
+18
+00:00:52,511 --> 00:00:54,352
+the two-dimensional being, accepts.
+
+19
+00:00:55,312 --> 00:00:56,012
+the sphere,
+
+20
+00:00:57,072 --> 00:00:58,933
+whatever the spirit is saying as a gospel.
+
+21
+00:00:59,433 --> 00:01:01,674
+But he doesn't he can't comprehend
+
+22
+00:01:02,774 --> 00:01:04,334
+what space looks like or feels like.
+
+23
+00:01:05,335 --> 00:01:06,555
+I felt the exact same way,
+
+24
+00:01:07,155 --> 00:01:11,896
+like a three dimensional being trying to
+understand and comprehend and get an idea
+
+25
+00:01:12,036 --> 00:01:12,736
+of
+
+26
+00:01:12,796 --> 00:01:15,997
+a multidimensional being, which is a
+transformer model.
+
+27
+00:01:17,278 --> 00:01:18,538
+That's the best way I can sum it up.
+
+28
+00:01:19,455 --> 00:01:20,155
+But again,
+
+29
+00:01:20,456 --> 00:01:25,286
+the LeRobot library from Hugging Face
+makes things easy for you so you know how
+
+30
+00:01:25,326 --> 00:01:26,327
+to deal with the whole
+
+31
+00:01:27,267 --> 00:01:30,809
+multi-dimensional drama that's going
+inside of it.
+
+32
+00:01:30,849 --> 00:01:34,311
+You just create a LeRobot data set, you
+make sure everything's in there, the
+
+33
+00:01:34,351 --> 00:01:36,333
+format matters, you but invoke
+
+34
+00:01:36,933 --> 00:01:37,633
+the training.
+
+35
+00:01:38,314 --> 00:01:39,795
+You do have to understand a few things
+
+36
+00:01:40,375 --> 00:01:41,075
+and then
+
+37
+00:01:41,376 --> 00:01:43,597
+the complexity is taken care of for you.
+
+38
+00:01:44,550 --> 00:01:49,313
+But again, I do have an appreciation when
+AI researchers come forward and say
+
+39
+00:01:50,208 --> 00:01:54,390
+that an AI model, an LLM model, the 1
+billion, 2 billion, 100 billion, 1
+
+40
+00:01:54,430 --> 00:01:56,251
+trillion parameters is a black box and
+
+41
+00:01:56,271 --> 00:01:57,672
+we don't really understand what it's
+doing.
+
+42
+00:01:58,419 --> 00:02:00,960
+I have a new appreciation for what they
+mean by that.
+
+43
+00:02:01,701 --> 00:02:06,884
+Yes, you have a general idea of what goes
+on, how the attention mechanism works.
+
+44
+00:02:07,544 --> 00:02:12,895
+But again, to gain a deep appreciation,
+especially being a data engineer, is kind
+
+45
+00:02:12,915 --> 00:02:13,615
+of difficult.
+
+46
+00:02:14,113 --> 00:02:19,185
+But let me try to sum it up as to what I
+did, what I understood, and what the
+
+47
+00:02:19,225 --> 00:02:19,925
+outcome was.
+
+48
+00:02:20,506 --> 00:02:23,469
+So I trained two different policies, one
+for Push-T
+
+49
+00:02:24,425 --> 00:02:26,887
+Push-T is your hello world for robotics,
+
+50
+00:02:28,426 --> 00:02:33,507
+And I created a random data set, you know,
+a random policy and a diffusion policy
+
+51
+00:02:33,547 --> 00:02:34,468
+with 50 good data
+
+52
+00:02:34,488 --> 00:02:38,209
+sets and 1,000 completely random data sets
+would never accomplish the task.
+
+53
+00:02:38,989 --> 00:02:42,850
+And one community source data set for
+SO-101
+
+54
+00:02:43,630 --> 00:02:46,071
+which is curated and pretty good.
+
+55
+00:02:47,111 --> 00:02:51,332
+So I trained my model on those two things,
+and I'll take you through the journey.
+
+56
+00:02:52,372 --> 00:02:55,815
+But before I jump into what I trained and
+show you the code,
+
+57
+00:02:56,915 --> 00:02:59,645
+I just want to give you a primer on the
+ACT
+
+58
+00:03:00,746 --> 00:03:04,221
+transformer model and tell you what is it
+trying to solve.
+
+59
+00:03:04,942 --> 00:03:09,385
+Again, from a data engineer's perspective
+who has done some classical ML in the
+
+60
+00:03:09,425 --> 00:03:10,125
+past.
+
+61
+00:03:10,572 --> 00:03:14,794
+So the problem you're trying to solve here
+is, you know, I'm trying to create a
+
+62
+00:03:14,834 --> 00:03:16,776
+policy, just call it a model, right, a
+
+63
+00:03:16,816 --> 00:03:17,636
+regression model,
+
+64
+00:03:18,397 --> 00:03:23,800
+where given the robot's current state, I'm
+trying to predict its next step, right,
+
+65
+00:03:23,820 --> 00:03:24,620
+the next action
+
+66
+00:03:24,640 --> 00:03:25,461
+that it should perform.
+
+67
+00:03:26,682 --> 00:03:30,592
+you can call it like a, you know, sum it
+up like a simple regression problem.
+
+68
+00:03:30,772 --> 00:03:34,514
+You have a set of inputs, features, let's
+call them, and then you're trying to
+
+69
+00:03:34,574 --> 00:03:35,274
+predict
+
+70
+00:03:35,615 --> 00:03:36,315
+the label.
+
+71
+00:03:36,770 --> 00:03:39,772
+It's just that, you know, since you're
+dealing with a robot which has degrees of
+
+72
+00:03:39,812 --> 00:03:42,880
+freedom, so it's not a a single variable
+I'm trying to predict,
+
+73
+00:03:43,780 --> 00:03:45,541
+let's call it multivariable regression.
+
+74
+00:03:46,325 --> 00:03:50,643
+So, in this specific case, I'm either
+trying to predict the x and y coordinates
+
+75
+00:03:50,663 --> 00:03:52,664
+for the Push-T or, you know, the joint
+
+76
+00:03:53,685 --> 00:03:54,505
+trajectories for
+
+77
+00:03:55,245 --> 00:03:57,466
+the SO-101, which has six different arms.
+
+78
+00:03:58,867 --> 00:04:02,128
+But again, just to simplify things, just
+for my understanding, let's call it a
+
+79
+00:04:02,148 --> 00:04:03,248
+simple regression problem.
+
+80
+00:04:03,419 --> 00:04:04,119
+right,
+
+81
+00:04:04,235 --> 00:04:06,736
+And if you have done, you know, your
+classic
+
+82
+00:04:07,336 --> 00:04:11,705
+ML and you 101 and you build a linear
+regression model where Y is equal to AX
+
+83
+00:04:11,745 --> 00:04:13,406
+plus B, that's a straight line.
+
+84
+00:04:13,446 --> 00:04:13,576
+Right.
+
+85
+00:04:13,626 --> 00:04:15,260
+You have a bunch of data points.
+
+86
+00:04:16,454 --> 00:04:20,063
+on the XY coordinate space and you're
+trying to fit a a straight line, a slope
+
+87
+00:04:20,372 --> 00:04:21,072
+through the model.
+
+88
+00:04:21,966 --> 00:04:24,427
+But again, it's not as simple as that
+because here we're dealing with
+
+89
+00:04:24,507 --> 00:04:28,230
+multidimensional data and not just
+numerical or categorical
+
+90
+00:04:28,270 --> 00:04:28,540
+data.
+
+91
+00:04:28,590 --> 00:04:31,291
+We're also dealing with camera frames,
+which are,
+
+92
+00:04:31,911 --> 00:04:36,248
+you know, much more denser than any other
+tabular data that we have dealt with as a
+
+93
+00:04:36,288 --> 00:04:36,988
+data engineer.
+
+94
+00:04:37,653 --> 00:04:39,514
+So there are different ways of doing
+regression.
+
+95
+00:04:39,554 --> 00:04:41,255
+You could use simple linear regression.
+
+96
+00:04:41,275 --> 00:04:44,896
+You could use a probabilistic model like a
+naive Bayes,
+
+97
+00:04:45,769 --> 00:04:46,691
+or Bayesian regression,
+
+98
+00:04:47,790 --> 00:04:49,891
+or you could use an artificial neural
+network.
+
+99
+00:04:50,659 --> 00:04:55,761
+And again, since our data is so complex
+and you know, also the data sets are hard
+
+100
+00:04:55,781 --> 00:04:56,481
+to come by,
+
+101
+00:04:56,953 --> 00:04:58,723
+we can't use linear regression.
+
+102
+00:04:59,530 --> 00:05:03,492
+Also, Bayesian regression is not conducive
+for dealing with
+
+103
+00:05:04,092 --> 00:05:06,093
+multidimensional pixel kind of
+
+104
+00:05:06,720 --> 00:05:07,420
+data.
+
+105
+00:05:07,520 --> 00:05:08,961
+So, you know, the natural choice
+
+106
+00:05:09,906 --> 00:05:12,790
+is is to use an artificial neural network.
+
+107
+00:05:13,870 --> 00:05:15,832
+But again, in a nutshell, that's what
+we're trying to do.
+
+108
+00:05:15,992 --> 00:05:17,452
+We have an artificial neural network.
+
+109
+00:05:18,073 --> 00:05:21,015
+In this case, a combination of, you know,
+a
+
+110
+00:05:21,575 --> 00:05:23,876
+convoluted neural network and a
+transformer model.
+
+111
+00:05:24,644 --> 00:05:27,185
+And we're trying to predict the next best
+action
+
+112
+00:05:27,846 --> 00:05:29,627
+for the robot given its current state.
+
+113
+00:05:30,764 --> 00:05:30,974
+Right.
+
+114
+00:05:31,024 --> 00:05:31,965
+So let's go the
+
+115
+00:05:32,685 --> 00:05:34,486
+definition one letter at a time.
+
+116
+00:05:34,566 --> 00:05:35,266
+So we have
+
+117
+00:05:35,766 --> 00:05:39,348
+an A-C-T model, and the A stands for
+action.
+
+118
+00:05:39,468 --> 00:05:43,049
+So we're trying to predict the next best
+action given the current state of the
+
+119
+00:05:43,089 --> 00:05:43,789
+robot.
+
+120
+00:05:44,298 --> 00:05:46,160
+the c stands for chunking
+
+121
+00:05:47,001 --> 00:05:48,122
+so what is chunking
+
+122
+00:05:48,723 --> 00:05:53,794
+why do we need to do chunking right so in
+a typical regression we predict one label
+
+123
+00:05:53,814 --> 00:05:54,514
+at a time
+
+124
+00:05:55,216 --> 00:05:55,917
+but
+
+125
+00:05:56,557 --> 00:06:00,822
+here we're dealing with physical robots
+right physical AI where newtonian physics
+
+126
+00:06:01,643 --> 00:06:04,486
+the loss of you know mechanics are
+involved here.
+
+127
+00:06:04,586 --> 00:06:05,286
+So
+
+128
+00:06:05,542 --> 00:06:09,609
+when the robot tries to push on something,
+the object tends to push back.
+
+129
+00:06:09,749 --> 00:06:10,870
+Newton's third law, right?
+
+130
+00:06:10,910 --> 00:06:11,740
+Classical mechanics,
+
+131
+00:06:12,520 --> 00:06:17,714
+So what I'm trying to get at is, so when
+you give a robot an instruction, you can't
+
+132
+00:06:17,834 --> 00:06:18,575
+expect it to
+
+133
+00:06:18,695 --> 00:06:19,855
+follow it exactly.
+
+134
+00:06:20,016 --> 00:06:24,298
+So when you say move to, you know,
+so-and-so XY coordinates, or you say,
+
+135
+00:06:25,466 --> 00:06:27,915
+you know, align your arms in a certain
+angle,
+
+136
+00:06:28,835 --> 00:06:33,478
+physics and friction and other things get
+involved, and it may not accomplish the
+
+137
+00:06:33,518 --> 00:06:34,838
+task as we instructed
+
+138
+00:06:34,898 --> 00:06:36,499
+it, which means there could be drift.
+
+139
+00:06:36,960 --> 00:06:40,862
+We asked the robot to do something, it did
+slightly something different, and if we
+
+140
+00:06:40,902 --> 00:06:43,270
+keep predicting and at every step the
+robot
+
+141
+00:06:43,750 --> 00:06:47,212
+keeps drifting, there is a possibility
+that the robot might
+
+142
+00:06:47,892 --> 00:06:49,073
+never accomplish the task.
+
+143
+00:06:50,087 --> 00:06:51,088
+So how do we solve it?
+
+144
+00:06:51,408 --> 00:06:52,108
+Again,
+
+145
+00:06:52,409 --> 00:06:56,431
+AI researchers decided instead of
+predicting one action for a given state,
+
+146
+00:06:57,091 --> 00:07:00,133
+it's better to, you know, chunk those
+actions and predict
+
+147
+00:07:00,953 --> 00:07:01,653
+n actions,
+
+148
+00:07:02,200 --> 00:07:05,322
+So for the ACT model, the n actions is
+100.
+
+149
+00:07:05,602 --> 00:07:06,302
+So
+
+150
+00:07:06,883 --> 00:07:10,405
+at a given step, I read the robot's
+current state and the model predicts
+
+151
+00:07:11,085 --> 00:07:14,487
+the next 100 actions that the robot should
+take in sequence.
+
+152
+00:07:15,725 --> 00:07:18,486
+Just to simplify things, so this average
+is the error out.
+
+153
+00:07:19,098 --> 00:07:24,155
+So if in the 100 actions, if the robot
+makes one or two actions, it has some
+
+154
+00:07:24,217 --> 00:07:24,917
+drift,
+
+155
+00:07:25,338 --> 00:07:29,217
+it kinds of, you know, it gets taken care
+of because the drift is not compounding
+
+156
+00:07:29,717 --> 00:07:31,077
+and feeding back into the model.
+
+157
+00:07:31,581 --> 00:07:34,999
+So there is a good chance the robot might
+still accomplish its end goal
+
+158
+00:07:35,723 --> 00:07:37,700
+in spite of, you know, some drift here and
+there.
+
+159
+00:07:38,221 --> 00:07:41,002
+So that's the chunking or the action
+chunking.
+
+160
+00:07:41,753 --> 00:07:44,576
+And now here we're dealing with camera
+frames, right?
+
+161
+00:07:44,636 --> 00:07:45,336
+So
+
+162
+00:07:45,497 --> 00:07:50,101
+a given robot has at least one or two
+cameras, one on the robot arm itself and
+
+163
+00:07:50,281 --> 00:07:51,516
+one which is observing
+
+164
+00:07:51,556 --> 00:07:52,254
+the
+
+165
+00:07:52,304 --> 00:07:55,067
+from a third party or from a third person
+perspective.
+
+166
+00:07:55,747 --> 00:07:58,049
+So we have at least two camera frames, if
+not more.
+
+167
+00:07:59,244 --> 00:08:00,265
+That means there's a lot of
+
+168
+00:08:00,946 --> 00:08:03,909
+image data coming in, and the best way to
+deal with image data
+
+169
+00:08:04,530 --> 00:08:05,230
+is
+
+170
+00:08:05,625 --> 00:08:09,049
+CNN's convolutional neural networks, and
+we use a ResNet here.
+
+171
+00:08:10,104 --> 00:08:10,804
+So
+
+172
+00:08:11,145 --> 00:08:11,845
+the
+
+173
+00:08:12,226 --> 00:08:15,704
+model itself has three phases, the image
+backbone,
+
+174
+00:08:16,304 --> 00:08:18,167
+an encoder, and then a decoder.
+
+175
+00:08:18,954 --> 00:08:23,659
+So let me go step by step and give you my
+understanding of, you know, how this ACT
+
+176
+00:08:23,719 --> 00:08:25,000
+model looks like.
+
+177
+00:08:25,260 --> 00:08:29,472
+I'm giving you an inference perspective,
+but the training, you know, works more or
+
+178
+00:08:29,492 --> 00:08:30,233
+less the same, right?
+
+179
+00:08:30,293 --> 00:08:32,715
+So let's talk about an inference point of
+view.
+
+180
+00:08:32,755 --> 00:08:33,455
+I have a robot.
+
+181
+00:08:34,677 --> 00:08:35,658
+It's in a certain angle.
+
+182
+00:08:35,678 --> 00:08:36,658
+That's its current state.
+
+183
+00:08:37,605 --> 00:08:39,007
+And I have two camera frames.
+
+184
+00:08:40,199 --> 00:08:45,576
+I feed them into the ACT model, the first
+step that happens is two camera frames are
+
+185
+00:08:45,616 --> 00:08:46,356
+converted into
+
+186
+00:08:46,877 --> 00:08:47,617
+pixel vectors.
+
+187
+00:08:47,997 --> 00:08:51,679
+Again, this is all taken care of by the
+LeRobot training
+
+188
+00:08:52,799 --> 00:08:53,499
+library.
+
+189
+00:08:53,971 --> 00:08:57,132
+The CNN takes the camera frames and
+converts them
+
+190
+00:08:58,236 --> 00:09:02,031
+into 49 vectors of 512, 512 dimension
+each.
+
+191
+00:09:02,711 --> 00:09:04,192
+So each camera frame
+
+192
+00:09:04,772 --> 00:09:06,493
+yields 49 vectors.
+
+193
+00:09:07,893 --> 00:09:08,593
+So
+
+194
+00:09:09,074 --> 00:09:12,735
+in case of Push-T, I have one camera, so
+I'll get 49 vectors.
+
+195
+00:09:12,896 --> 00:09:18,358
+In case of SO-101 Arm, I have two cameras,
+so I get 49 times two vectors.
+
+196
+00:09:19,471 --> 00:09:23,376
+Then I also have the state, the
+observations about state, the current
+
+197
+00:09:23,798 --> 00:09:25,740
+action and the, you know, the current
+
+198
+00:09:26,072 --> 00:09:26,813
+joint angles.
+
+199
+00:09:27,474 --> 00:09:31,840
+In case of SO-101, I have six different
+joints, so six different, you know,
+
+200
+00:09:31,860 --> 00:09:32,560
+joints.
+
+201
+00:09:33,261 --> 00:09:34,102
+input values there,
+
+202
+00:09:34,662 --> 00:09:36,544
+which are also converted into one vector,
+
+203
+00:09:37,124 --> 00:09:41,088
+which is, you know, again, of dimension
+512.
+
+204
+00:09:41,970 --> 00:09:43,231
+So the CNN gives you
+
+205
+00:09:44,312 --> 00:09:47,468
+49 vectors per, camera frame and then one
+vector.
+
+206
+00:09:47,628 --> 00:09:51,992
+Again, the CNN doesn't do it, but the end
+of the stage one is, you know, 49 times
+
+207
+00:09:52,252 --> 00:09:53,713
+camera frame vectors plus
+
+208
+00:09:53,813 --> 00:09:55,294
+one vector for the observation state.
+
+209
+00:09:56,150 --> 00:09:57,993
+And now I have these vectors.
+
+210
+00:09:58,808 --> 00:10:01,321
+The next step, All right, so I have 49
+
+211
+00:10:02,062 --> 00:10:02,762
+times
+
+212
+00:10:03,243 --> 00:10:05,186
+n vectors plus one state vector.
+
+213
+00:10:05,506 --> 00:10:08,651
+And in this case, we want to feed the
+information
+
+214
+00:10:09,768 --> 00:10:12,569
+encode the information from one vector
+into another vector.
+
+215
+00:10:13,257 --> 00:10:16,198
+So we can do it using CNN, but it's time
+taking process
+
+216
+00:10:17,338 --> 00:10:18,979
+where it can do one vector at a time.
+
+217
+00:10:19,139 --> 00:10:22,261
+But instead, if we use the attention
+mechanism and use a transformer,
+
+218
+00:10:23,421 --> 00:10:28,003
+we can encode all 49 times and vectors
+plus the one state vector
+
+219
+00:10:28,663 --> 00:10:29,404
+in one go.
+
+220
+00:10:30,144 --> 00:10:36,403
+and then create an attention, encoded
+vector, where each vector knows about the
+
+221
+00:10:36,443 --> 00:10:37,224
+rest of the vectors.
+
+222
+00:10:38,064 --> 00:10:41,975
+So for that reason, my understanding is
+that we use a transformer to
+
+223
+00:10:42,708 --> 00:10:46,452
+attention and cold, all these vectors, and
+this happens in the encoded step.
+
+224
+00:10:47,412 --> 00:10:48,873
+So at the end of the encoder step,
+
+225
+00:10:49,533 --> 00:10:54,357
+I have 49 times number of camera frames
+plus one vectors.
+
+226
+00:10:54,997 --> 00:10:58,753
+In case of a Push-T, it's 50 attention
+encoder vectors.
+
+227
+00:10:58,793 --> 00:11:00,614
+In case of an SO-101, it's 99
+
+228
+00:11:01,207 --> 00:11:02,635
+the attention encoder vectors.
+
+229
+00:11:02,675 --> 00:11:05,216
+And we call this the context.
+
+230
+00:11:05,396 --> 00:11:08,558
+And once we have the context, we feed this
+into the decoder phase.
+
+231
+00:11:09,538 --> 00:11:14,407
+The decoder is your actual transformer
+neural network where it does a bunch of
+
+232
+00:11:14,447 --> 00:11:15,727
+things, and I'll not get too
+
+233
+00:11:15,767 --> 00:11:16,467
+deep into
+
+234
+00:11:17,087 --> 00:11:17,787
+what it does,
+
+235
+00:11:18,408 --> 00:11:19,108
+but to give
+
+236
+00:11:19,604 --> 00:11:23,182
+you a high-level overview, we want to
+produce 100 next actions.
+
+237
+00:11:23,469 --> 00:11:24,169
+transformer,
+
+238
+00:11:24,569 --> 00:11:25,529
+the decoder has
+
+239
+00:11:26,630 --> 00:11:29,154
+100 slots, each initialized with a random
+weight,
+
+240
+00:11:29,855 --> 00:11:31,711
+and it has one layer and one head.
+
+241
+00:11:32,151 --> 00:11:33,011
+So it takes the
+
+242
+00:11:33,611 --> 00:11:34,311
+context
+
+243
+00:11:34,692 --> 00:11:40,295
+The attention encoder context and then
+attention encodes all the hundred vectors.
+
+244
+00:11:40,315 --> 00:11:42,597
+So each vector has information about the
+context
+
+245
+00:11:43,297 --> 00:11:45,898
+as well as what's happening with the other
+99 vectors.
+
+246
+00:11:47,299 --> 00:11:49,053
+So that gives you the first
+
+247
+00:11:49,794 --> 00:11:50,494
+layer of weights.
+
+248
+00:11:51,515 --> 00:11:53,016
+And this happens for each step.
+
+249
+00:11:54,110 --> 00:11:57,235
+So after the first step, I don't have
+random weights anymore.
+
+250
+00:11:57,255 --> 00:12:00,360
+I have weights which have an idea of
+what's going on with the other
+
+251
+00:12:01,181 --> 00:12:04,126
+vectors as well as what went on in the
+context.
+
+252
+00:12:04,586 --> 00:12:05,928
+And the more steps I repeat,
+
+253
+00:12:06,892 --> 00:12:11,021
+the better the weights get at predicting
+my next best action, And this is where,
+
+254
+00:12:11,061 --> 00:12:13,322
+again, you know, classical ML always
+confused
+
+255
+00:12:13,382 --> 00:12:16,703
+me because this is where the art of data
+science comes into play, where,
+
+256
+00:12:17,283 --> 00:12:19,604
+hey, how do I choose how many steps?
+
+257
+00:12:19,664 --> 00:12:21,185
+Right now, it's arbitrary, right?
+
+258
+00:12:21,405 --> 00:12:23,526
+I did some math, ran a few samples,
+
+259
+00:12:24,106 --> 00:12:28,115
+and I wanted to keep my training under,
+under you know minutes so i chose
+
+260
+00:12:28,735 --> 00:12:33,056
+50 000 steps for the for the Push-T and
+then 21 000 steps
+
+261
+00:12:33,856 --> 00:12:38,037
+for the SO-101 and again in my case it's
+completely arbitrary if you're an AI
+
+262
+00:12:38,057 --> 00:12:40,058
+researcher if there is a rule
+
+263
+00:12:40,098 --> 00:12:42,712
+behind the madness as to how many steps
+you choose
+
+264
+00:12:43,872 --> 00:12:46,813
+right so just you know tell me in the
+comments or something
+
+265
+00:12:47,447 --> 00:12:51,804
+But again, yeah, after X number of steps,
+the weights become more and more refined.
+
+266
+00:12:51,824 --> 00:12:53,585
+And this you can measure with the loss
+function.
+
+267
+00:12:53,705 --> 00:12:56,608
+If your loss function is going down, then,
+you know, your model is learning.
+
+268
+00:12:57,621 --> 00:12:59,590
+So that's on a very high level
+
+269
+00:13:00,164 --> 00:13:01,631
+what an act does, right?
+
+270
+00:13:01,651 --> 00:13:04,173
+The action chunking transformer,
+
+271
+00:13:04,914 --> 00:13:09,658
+which predicts the next best action for a
+robot given its current state, 100,
+
+272
+00:13:10,338 --> 00:13:14,347
+or again, an arbitrary number of, you
+know, set number of actions at a given
+
+273
+00:13:14,367 --> 00:13:15,067
+point of time.
+
+274
+00:13:15,830 --> 00:13:16,500
+Hope it makes sense.
+
+275
+00:13:16,550 --> 00:13:17,250
+If it doesn't,
+
+276
+00:13:17,671 --> 00:13:19,326
+there's a whole research paper, go read
+it.
+
+277
+00:13:20,387 --> 00:13:21,728
+I did my best to explain this to you.
+
+278
+00:13:21,928 --> 00:13:25,930
+And like I said, I feel like the narrator
+in Flatland who's trying to make sense of
+
+279
+00:13:26,131 --> 00:13:28,032
+a sphere when my entire life has been
+
+280
+00:13:28,212 --> 00:13:28,823
+two-dimensional.
+
+281
+00:13:28,873 --> 00:13:32,074
+Like in this case, a three-dimensional
+being trying to explain a
+
+282
+00:13:32,134 --> 00:13:33,555
+multi-dimensional being to you.
+
+283
+00:13:33,695 --> 00:13:34,395
+So
+
+284
+00:13:34,756 --> 00:13:36,597
+if I made some mistakes, I apologize.
+
+285
+00:13:37,384 --> 00:13:38,385
+All right, so with that said,
+
+286
+00:13:39,085 --> 00:13:43,075
+let me jump into the demo and show you, I
+won't show you the training because the
+
+287
+00:13:43,115 --> 00:13:45,257
+training took me upwards of three hours
+
+288
+00:13:45,818 --> 00:13:47,039
+using my trusty
+
+289
+00:13:47,719 --> 00:13:50,421
+DGX Spark with 6,000 plus CUDA cores.
+
+290
+00:13:51,222 --> 00:13:53,284
+It didn't break a sweat, but I was
+slightly worried.
+
+291
+00:13:53,464 --> 00:13:55,486
+So I'm not going to show you the whole
+training right now.
+
+292
+00:13:55,506 --> 00:13:58,281
+I'll know, the model weights which it
+generated
+
+293
+00:13:58,942 --> 00:14:00,343
+and how good or bad it was
+
+294
+00:14:01,023 --> 00:14:01,723
+and
+
+295
+00:14:01,824 --> 00:14:03,385
+what are my key takeaways, right?
+
+296
+00:14:03,405 --> 00:14:04,246
+So let's talk about that.
+
+297
+00:14:05,763 --> 00:14:07,145
+All right, here's the notebook.
+
+298
+00:14:08,106 --> 00:14:10,988
+And I'll make this available, as usual, in
+my Git repo, which is public.
+
+299
+00:14:11,448 --> 00:14:15,171
+And you can, you know, look in the
+comments as to what the repo is.
+
+300
+00:14:16,571 --> 00:14:17,332
+So go look at it.
+
+301
+00:14:18,813 --> 00:14:19,513
+So
+
+302
+00:14:19,713 --> 00:14:23,496
+I am on my Mac, but I am remoted into my
+Mac.
+
+303
+00:14:24,300 --> 00:14:26,161
+DGX Spark, which is called Verinci.
+
+304
+00:14:26,441 --> 00:14:27,181
+That's what I named it.
+
+305
+00:14:27,261 --> 00:14:28,101
+Don't ask me what it means.
+
+306
+00:14:28,161 --> 00:14:28,902
+It's a Sanskrit name,
+
+307
+00:14:29,742 --> 00:14:31,823
+which basically means the creator, right?
+
+308
+00:14:32,123 --> 00:14:33,143
+It's creating models.
+
+309
+00:14:33,163 --> 00:14:34,303
+So that's why I named it that.
+
+310
+00:14:35,319 --> 00:14:38,358
+So the first thing is the notebook is
+connected to
+
+311
+00:14:39,298 --> 00:14:42,822
+my DGX Spark environment, I am
+
+312
+00:14:43,400 --> 00:14:46,361
+My kernel is loaded with all the required
+LeRobot
+
+313
+00:14:47,021 --> 00:14:47,961
+and CUDA libraries.
+
+314
+00:14:48,001 --> 00:14:50,562
+So let me print and make sure it is
+
+315
+00:14:51,282 --> 00:14:53,103
+making use of device CUDA.
+
+316
+00:14:53,923 --> 00:14:57,626
+And I'm using Torch 210.0 with CUDA 130.
+
+317
+00:14:57,826 --> 00:14:59,107
+So I am
+
+318
+00:15:00,048 --> 00:15:03,750
+making use of all the CUDA cores, which I
+paid $8,000 per.
+
+319
+00:15:05,872 --> 00:15:06,572
+Yeah.
+
+320
+00:15:07,112 --> 00:15:07,993
+Just one caveat.
+
+321
+00:15:08,505 --> 00:15:11,920
+My DGX Park has about 128, and I
+
+322
+00:15:12,576 --> 00:15:13,777
+gigs of unified memory.
+
+323
+00:15:14,782 --> 00:15:17,704
+I wasn't sure how much memory this
+training is going to consume, so I
+
+324
+00:15:17,824 --> 00:15:18,844
+unloaded my LLM
+
+325
+00:15:19,499 --> 00:15:23,326
+to clear up the whole memory, and I ran
+this, And just to give you some stats,
+
+326
+00:15:24,127 --> 00:15:26,437
+which I had made note of in this book
+somewhere,
+
+327
+00:15:27,118 --> 00:15:27,818
+so for
+
+328
+00:15:28,672 --> 00:15:33,917
+the Push-T, you know, the total memory
+consumed was about 7 GB.
+
+329
+00:15:34,177 --> 00:15:39,120
+The GPU was at like 70% out utilization
+and the CPU was at a mere 15% utilization.
+
+330
+00:15:39,180 --> 00:15:42,683
+So just for the SO-101, I didn't even need
+to unload my
+
+331
+00:15:43,683 --> 00:15:44,464
+LLM from the memory.
+
+332
+00:15:44,484 --> 00:15:47,586
+The LLM took about like 110 GB or
+something.
+
+333
+00:15:47,606 --> 00:15:49,047
+So I still had 30 GB left over.
+
+334
+00:15:49,848 --> 00:15:53,630
+Same goes for the SO-101 training, which
+consumed about 13%.
+
+335
+00:15:55,111 --> 00:16:00,553
+cpu 13 gb of memory and the gpu was at a
+constant 95 so
+
+336
+00:16:01,253 --> 00:16:02,533
+i could have left the LLM loaded
+
+337
+00:16:03,293 --> 00:16:07,642
+while the the SO-101 training was going on
+but i doubt there would have been any
+
+338
+00:16:07,682 --> 00:16:09,302
+bandwidth gpu bandwidth to do
+
+339
+00:16:09,462 --> 00:16:11,603
+any interactions with the LLM but for good
+measure
+
+340
+00:16:12,323 --> 00:16:13,923
+i unloaded my lm from the memory
+
+341
+00:16:14,604 --> 00:16:16,404
+shut down the docker container
+
+342
+00:16:16,964 --> 00:16:21,102
+and then ran my training and the the the
+the Push-T took about 15 minutes
+
+343
+00:16:21,722 --> 00:16:22,422
+end to end
+
+344
+00:16:22,902 --> 00:16:26,004
+and then the SO-101 took about 90 minutes
+
+345
+00:16:27,004 --> 00:16:27,704
+for
+
+346
+00:16:28,245 --> 00:16:32,006
+50 000 steps and 21 000 steps each
+respectively
+
+347
+00:16:33,567 --> 00:16:34,267
+all right
+
+348
+00:16:34,568 --> 00:16:39,350
+so i already talked about what primaries
+gave you my cardboard version of it so let
+
+349
+00:16:39,370 --> 00:16:40,730
+me just show you you
+
+350
+00:16:40,770 --> 00:16:42,972
+know you know, what the parameters are.
+
+351
+00:16:42,992 --> 00:16:45,493
+The chunk size is 100, so I'm predicting
+the 100 next
+
+352
+00:16:46,234 --> 00:16:47,835
+actions.
+
+353
+00:16:48,375 --> 00:16:53,117
+The DIMM model is 5 and 2, so each vector
+that is used and generated in the entire
+
+354
+00:16:53,398 --> 00:16:54,098
+act,
+
+355
+00:16:54,298 --> 00:17:00,604
+whether it be the CNN, the ResNet, which
+produces 49 vectors per camera frame,
+
+356
+00:17:00,644 --> 00:17:01,344
+whether it be
+
+357
+00:17:02,726 --> 00:17:07,610
+the observation state vector or whether it
+be the output vectors which the
+
+358
+00:17:08,218 --> 00:17:10,280
+decoder produces before the head stage,
+
+359
+00:17:10,840 --> 00:17:11,540
+they're all fight
+
+360
+00:17:12,817 --> 00:17:13,517
+well
+
+361
+00:17:13,832 --> 00:17:14,532
+know, numbers
+
+362
+00:17:15,610 --> 00:17:16,310
+of size.
+
+363
+00:17:17,565 --> 00:17:22,368
+The encoder has four layers, the decoder
+only has one layer, though the paper says
+
+364
+00:17:22,448 --> 00:17:23,748
+that the decoder, you
+
+365
+00:17:23,768 --> 00:17:27,510
+know, they recommend using eight layers,
+but the LeRobot implementation only has
+
+366
+00:17:27,630 --> 00:17:28,330
+one layer.
+
+367
+00:17:29,690 --> 00:17:31,451
+So observation.state has six
+
+368
+00:17:32,832 --> 00:17:33,182
+items.
+
+369
+00:17:33,232 --> 00:17:33,932
+Again, you know,
+
+370
+00:17:34,588 --> 00:17:39,432
+Yes, this is for SO-101 So, yeah, it has
+six joints, six degrees of freedom.
+
+371
+00:17:39,532 --> 00:17:40,232
+So, you know,
+
+372
+00:17:40,814 --> 00:17:42,575
+six values and observations of state.
+
+373
+00:17:43,316 --> 00:17:45,298
+So the action also produces six values.
+
+374
+00:17:46,117 --> 00:17:47,378
+Now, let me run this cell.
+
+375
+00:17:48,188 --> 00:17:49,809
+So this basically says there are
+
+376
+00:17:50,809 --> 00:17:51,930
+the number of parameters,
+
+377
+00:17:52,783 --> 00:17:55,745
+the backbone layer, which is the ResNet
+has four layers.
+
+378
+00:17:57,166 --> 00:17:58,686
+Again, it's taking pixels
+
+379
+00:17:59,487 --> 00:18:03,156
+and giving a feature map and then it gives
+you forty nine positions.
+
+380
+00:18:03,196 --> 00:18:05,538
+That means for each frame you get forty
+nine vectors.
+
+381
+00:18:06,386 --> 00:18:10,191
+And the decoder has 100 slots because
+you're trying to produce 100 different
+
+382
+00:18:10,231 --> 00:18:10,931
+values.
+
+383
+00:18:11,649 --> 00:18:16,910
+And then finally, the model, once it's
+trained, is saved in the model dot safe
+
+384
+00:18:16,930 --> 00:18:17,659
+tensors as
+
+385
+00:18:17,699 --> 00:18:18,330
+its customary.
+
+386
+00:18:18,380 --> 00:18:20,242
+And it's about 200 MB
+
+387
+00:18:21,083 --> 00:18:24,047
+for the SO-101 ACT model after it's
+trained,
+
+388
+00:18:24,699 --> 00:18:25,509
+pre-trained model.
+
+389
+00:18:26,480 --> 00:18:28,741
+All right, just take a look at the data
+sets
+
+390
+00:18:29,375 --> 00:18:30,201
+you know, that I used.
+
+391
+00:18:31,642 --> 00:18:36,610
+So for the Push-T it's a 10 FPS, two
+action dims, because the Push-T uses XY
+
+392
+00:18:37,110 --> 00:18:37,720
+coordinates on
+
+393
+00:18:37,770 --> 00:18:38,751
+the coordinate space.
+
+394
+00:18:39,831 --> 00:18:41,471
+It has 185K samples.
+
+395
+00:18:42,526 --> 00:18:47,032
+and then 50,000 steps, and it took about
+15 minutes wall time.
+
+396
+00:18:47,112 --> 00:18:48,234
+And the SO-101
+
+397
+00:18:48,889 --> 00:18:51,733
+has six dimensions, about 80K samples.
+
+398
+00:18:52,868 --> 00:18:56,693
+ran it for 21,000 steps and took about 90
+minutes wall time.
+
+399
+00:18:57,862 --> 00:19:03,449
+And for each of them, I did withhold a few
+samples, which I did not show to the model
+
+400
+00:19:03,509 --> 00:19:03,940
+because I
+
+401
+00:19:03,990 --> 00:19:05,051
+need to evaluate the model.
+
+402
+00:19:05,409 --> 00:19:07,835
+of The loss curve tells me only so much.
+
+403
+00:19:07,895 --> 00:19:09,697
+But reducing loss curve
+
+404
+00:19:10,351 --> 00:19:12,333
+doesn't necessarily tell me if the model
+learned anything.
+
+405
+00:19:12,353 --> 00:19:14,736
+So, again, it's customary, you know,
+always before you train.
+
+406
+00:19:15,505 --> 00:19:18,041
+You create a test and a train data set.
+
+407
+00:19:18,321 --> 00:19:22,086
+The test data sets you withhold from the
+training so that we can evaluate on that.
+
+408
+00:19:22,607 --> 00:19:26,800
+Classical ML, know, leaderboard act
+follows the same policy.
+
+409
+00:19:26,880 --> 00:19:28,802
+I'm not going to run the actual model
+here.
+
+410
+00:19:29,630 --> 00:19:32,791
+but just to show you what the commands
+looks like
+
+411
+00:19:33,531 --> 00:19:34,231
+so
+
+412
+00:19:36,252 --> 00:19:42,273
+lead robot train policy type is act you
+know push the same data set i gave it
+
+413
+00:19:42,313 --> 00:19:43,013
+the data set
+
+414
+00:19:43,473 --> 00:19:46,494
+you know the repository steps is fifty
+thousand
+
+415
+00:19:48,855 --> 00:19:49,915
+this is the output directory
+
+416
+00:19:51,202 --> 00:19:52,664
+Same thing with the SO-101.
+
+417
+00:19:52,944 --> 00:19:56,647
+So the same ACT model, different data set,
+and the different data set produces
+
+418
+00:19:57,268 --> 00:19:59,070
+a different model altogether, right?
+
+419
+00:19:59,250 --> 00:19:59,991
+Makes things easy
+
+420
+00:20:00,911 --> 00:20:05,175
+for you to train this for multiple
+different kinds of robots, sim or real
+
+421
+00:20:05,296 --> 00:20:05,996
+ones.
+
+422
+00:20:07,326 --> 00:20:12,269
+So here, you know, a curious thing to
+notice here is that for the Push-T,
+
+423
+00:20:13,690 --> 00:20:15,651
+if you remember from my week three
+training,
+
+424
+00:20:17,072 --> 00:20:17,992
+or even week two,
+
+425
+00:20:18,853 --> 00:20:23,615
+the Push-T, I generated a thousand random
+samples, right, random,
+
+426
+00:20:24,316 --> 00:20:28,218
+you know, episodes, and 50 of them were
+actually from a diffusion model, a
+
+427
+00:20:28,258 --> 00:20:29,359
+community diffusion model.
+
+428
+00:20:29,899 --> 00:20:32,101
+And out of that, 36 completed the task.
+
+429
+00:20:33,161 --> 00:20:38,585
+And when I built my data profiler data
+quality score last week, the push data set
+
+430
+00:20:38,605 --> 00:20:39,305
+that I use
+
+431
+00:20:39,386 --> 00:20:40,827
+scored about 68 percent.
+
+432
+00:20:41,187 --> 00:20:45,557
+So it was, you know, only 50 percent as
+good and did not have a lot of episodes
+
+433
+00:20:45,978 --> 00:20:47,259
+which could teach how
+
+434
+00:20:47,299 --> 00:20:48,179
+to complete the task.
+
+435
+00:20:48,219 --> 00:20:48,409
+Right.
+
+436
+00:20:48,459 --> 00:20:50,481
+It was not a good quality data set.
+
+437
+00:20:51,281 --> 00:20:55,517
+the Push-T sorry the SO-101 101 which i
+got from the community
+
+438
+00:20:56,078 --> 00:20:59,060
+scored a 98 percent data score
+
+439
+00:20:59,661 --> 00:21:01,302
+data quality score so it
+
+440
+00:21:01,922 --> 00:21:03,483
+based on my scoring mechanism
+
+441
+00:21:04,344 --> 00:21:05,044
+it was a good
+
+442
+00:21:05,805 --> 00:21:07,106
+data set to use
+
+443
+00:21:07,846 --> 00:21:13,710
+and the results show for it right so the
+Push-T i ran for 50 000 steps you know i
+
+444
+00:21:13,750 --> 00:21:13,840
+did
+
+445
+00:21:13,890 --> 00:21:16,132
+not get a good you know loss curve
+
+446
+00:21:16,812 --> 00:21:21,598
+so i trained it for 70,000 more steps,
+starting from the same checkpoint as this
+
+447
+00:21:21,738 --> 00:21:22,999
+one, and the loss function,
+
+448
+00:21:23,059 --> 00:21:24,741
+the loss did not improve at all.
+
+449
+00:21:26,543 --> 00:21:32,264
+So this kind of disproves Robert Sutton,
+who says in his paper called The Bitter
+
+450
+00:21:32,785 --> 00:21:33,485
+Problem
+
+451
+00:21:33,806 --> 00:21:36,349
+or The Bitter Truth, I don't remember what
+the paper is called,
+
+452
+00:21:37,269 --> 00:21:38,450
+Where he says, you know,
+
+453
+00:21:39,110 --> 00:21:41,471
+your model accuracy, I'm paraphrasing
+
+454
+00:21:42,358 --> 00:21:45,199
+model accuracy improves as you scale your
+compute.
+
+455
+00:21:45,819 --> 00:21:49,161
+But the basic premise stands that garbage
+in, garbage out.
+
+456
+00:21:49,241 --> 00:21:49,941
+So
+
+457
+00:21:50,101 --> 00:21:54,803
+no matter how much you scale your compute,
+if your data set is of poor quality, your
+
+458
+00:21:54,843 --> 00:21:56,324
+model is going to be of
+
+459
+00:21:56,404 --> 00:21:57,484
+poor quality, right?
+
+460
+00:21:57,504 --> 00:21:58,472
+And that's a proof.
+
+461
+00:21:59,072 --> 00:22:00,413
+And that's the basics, right?
+
+462
+00:22:00,453 --> 00:22:03,155
+Again, coming from data engineering, we
+understand that
+
+463
+00:22:03,803 --> 00:22:06,144
+you have to have good, pristine data
+quality,
+
+464
+00:22:06,905 --> 00:22:07,215
+right?
+
+465
+00:22:07,265 --> 00:22:08,086
+Whether you're doing
+
+466
+00:22:08,787 --> 00:22:09,487
+reporting,
+
+467
+00:22:09,887 --> 00:22:11,568
+scorecarding, operational reporting,
+
+468
+00:22:12,149 --> 00:22:13,590
+you have to have accurate data.
+
+469
+00:22:13,610 --> 00:22:15,191
+Data accuracy is important.
+
+470
+00:22:15,271 --> 00:22:16,772
+But even for machine learning
+
+471
+00:22:17,693 --> 00:22:19,934
+or any kind of statistical or
+probabilistic training,
+
+472
+00:22:20,855 --> 00:22:23,997
+the higher the quality of your sample, the
+better the model will be.
+
+473
+00:22:24,117 --> 00:22:24,918
+And then this here,
+
+474
+00:22:25,645 --> 00:22:27,059
+a my training is proof.
+
+475
+00:22:27,877 --> 00:22:28,577
+before
+
+476
+00:22:28,939 --> 00:22:33,000
+And then if you look at my SO-101, you
+know, I scored the data quality as 98%.
+
+477
+00:22:33,280 --> 00:22:37,442
+And then you saw that my loss function
+from random, you know, after the 21,000
+
+478
+00:22:37,462 --> 00:22:41,403
+step training went down all the way to
+0.144,
+
+479
+00:22:41,703 --> 00:22:42,583
+which is excellent.
+
+480
+00:22:43,163 --> 00:22:45,304
+And in the eval habits, you can see that
+
+481
+00:22:46,264 --> 00:22:46,964
+the model,
+
+482
+00:22:47,385 --> 00:22:49,225
+in spite of throwing all the compute at
+it,
+
+483
+00:22:50,246 --> 00:22:50,946
+the Push-T
+
+484
+00:22:51,731 --> 00:22:53,067
+you know doesn't perform well.
+
+485
+00:22:53,127 --> 00:22:54,181
+And I'll show you that in a bit.
+
+486
+00:22:54,621 --> 00:22:57,690
+But before I do that, I just wanted to
+show you the loss curves.
+
+487
+00:22:58,330 --> 00:23:02,772
+When I looked at the training for both
+Push-T and SO-101, the loss curves are
+
+488
+00:23:02,833 --> 00:23:03,593
+beautiful, right?
+
+489
+00:23:04,213 --> 00:23:08,338
+they start high they start going down they
+stabilize and go flat
+
+490
+00:23:08,938 --> 00:23:10,440
+so if i just looked at the pure training
+
+491
+00:23:11,360 --> 00:23:15,805
+results training logs both trainings were
+beautiful right but again
+
+492
+00:23:16,492 --> 00:23:22,477
+the evaluation shows that garbage and
+garbage out since Push-T data set was not
+
+493
+00:23:22,517 --> 00:23:23,217
+pristine
+
+494
+00:23:23,718 --> 00:23:25,720
+the outcome was not good as well
+
+495
+00:23:26,369 --> 00:23:28,142
+so here i designed the eval harness
+
+496
+00:23:29,163 --> 00:23:33,963
+For the Push-T, it's a SIM, so I could
+just take the model, run a whole SIM and
+
+497
+00:23:34,003 --> 00:23:34,784
+measure success.
+
+498
+00:23:35,044 --> 00:23:35,765
+And then since
+
+499
+00:23:36,505 --> 00:23:39,809
+my data quality was not good, I did not
+have a lot of episodes which were
+
+500
+00:23:39,949 --> 00:23:40,649
+successful.
+
+501
+00:23:40,990 --> 00:23:44,174
+My success from the eval was zero.
+
+502
+00:23:45,355 --> 00:23:47,417
+So again, just reiterating myself here
+that
+
+503
+00:23:48,478 --> 00:23:50,780
+No matter how much compute you throw at
+your training,
+
+504
+00:23:51,381 --> 00:23:52,081
+if your
+
+505
+00:23:52,321 --> 00:23:58,406
+training sample is not of high quality,
+your resultant model will not be of
+
+506
+00:23:58,466 --> 00:23:59,166
+resilient quality.
+
+507
+00:23:59,186 --> 00:24:02,735
+So I can throw the entire worldwide web
+corp at it.
+
+508
+00:24:03,596 --> 00:24:04,316
+It won't give me
+
+509
+00:24:04,917 --> 00:24:09,721
+a good data set unless I've curated my
+data set and made the sample indicative of
+
+510
+00:24:09,741 --> 00:24:11,122
+the task I'm trying to accomplish.
+
+511
+00:24:11,382 --> 00:24:12,463
+So that still stands.
+
+512
+00:24:13,321 --> 00:24:18,547
+And for the SO-101, I can't run a sim
+because the community dataset was for
+
+513
+00:24:18,628 --> 00:24:19,509
+their robot
+
+514
+00:24:19,529 --> 00:24:23,073
+and I have a different kind of robot and
+there is no sim for that in
+
+515
+00:24:24,643 --> 00:24:27,293
+MuJoCo or, or Hugging Face.
+
+516
+00:24:27,313 --> 00:24:28,275
+So I couldn't run a sim.
+
+517
+00:24:28,315 --> 00:24:30,678
+So what I did is the traditional kind of
+scoring where
+
+518
+00:24:31,351 --> 00:24:36,755
+I try to predict the action based on my
+model and then try to verify how close it
+
+519
+00:24:36,815 --> 00:24:37,736
+is to the human
+
+520
+00:24:37,776 --> 00:24:38,696
+measured value, right?
+
+521
+00:24:39,137 --> 00:24:42,476
+Since I had withheld a few episodes which
+had not shown the
+
+522
+00:24:43,174 --> 00:24:45,195
+to the model, I could have I used those
+
+523
+00:24:46,007 --> 00:24:47,096
+to do my eval.
+
+524
+00:24:47,477 --> 00:24:50,439
+And then the eval came back beautiful,
+right?
+
+525
+00:24:50,539 --> 00:24:52,360
+Saying that the model performed very well.
+
+526
+00:24:52,380 --> 00:24:53,261
+There were a lot of...
+
+527
+00:24:53,381 --> 00:24:54,081
+for
+
+528
+00:24:55,630 --> 00:24:58,874
+The L1 per element was very close to
+
+529
+00:24:59,515 --> 00:25:01,343
+or minimal, basically saying that
+
+530
+00:25:02,123 --> 00:25:05,807
+the label that the action that I predicted
+versus the action that a human
+
+531
+00:25:06,387 --> 00:25:09,290
+performed in the data set almost close to
+each other.
+
+532
+00:25:09,331 --> 00:25:11,533
+The average difference was minimal.
+
+533
+00:25:13,479 --> 00:25:14,179
+So
+
+534
+00:25:14,580 --> 00:25:17,577
+just to conclude, right, garbage in,
+garbage out,
+
+535
+00:25:18,152 --> 00:25:19,493
+ACT policy, right?
+
+536
+00:25:19,553 --> 00:25:23,697
+Just curate your data set, use data sets
+which are of high quality score, and then
+
+537
+00:25:23,797 --> 00:25:24,938
+test them after the fact.
+
+538
+00:25:25,179 --> 00:25:27,361
+Make sure you eval them after the fact,
+because
+
+539
+00:25:28,070 --> 00:25:31,132
+the training loss function itself does not
+tell you the full story.
+
+540
+00:25:31,152 --> 00:25:34,555
+You know, the training loss may minimize
+beautifully, but doesn't mean the model or
+
+541
+00:25:34,615 --> 00:25:35,315
+everything.
+
+542
+00:25:36,343 --> 00:25:37,184
+So that's what I did.
+
+543
+00:25:37,690 --> 00:25:41,446
+I also wanted to the actual model I
+trained and use it on the actual physical
+
+544
+00:25:41,846 --> 00:25:43,587
+robots I have here on my desk handy.
+
+545
+00:25:45,168 --> 00:25:48,975
+But there were a few things I needed to
+have and I had to align the camera angles
+
+546
+00:25:48,995 --> 00:25:51,076
+and everything before I fed them.
+
+547
+00:25:51,156 --> 00:25:52,857
+So that's my plan for next week.
+
+548
+00:25:53,477 --> 00:25:54,618
+where I'm going to...
+
+549
+00:25:54,878 --> 00:25:58,441
+So this was like a baseline data set that
+I took, which I scored, which was good
+
+550
+00:25:58,481 --> 00:25:58,731
+enough.
+
+551
+00:25:58,781 --> 00:26:01,183
+Next week, I'm going to try to curate my
+data sets even more,
+
+552
+00:26:01,778 --> 00:26:04,059
+either from community, or I'm going to see
+if I can do
+
+553
+00:26:04,780 --> 00:26:07,962
+some kind of tele-op here to produce my
+own data sets and then train,
+
+554
+00:26:08,662 --> 00:26:13,046
+and then see if I can actually run them on
+my robot and see how they perform, if it
+
+555
+00:26:13,106 --> 00:26:14,119
+can accomplish the task.
+
+556
+00:26:14,959 --> 00:26:18,616
+But nonetheless, right, yeah, I trained my
+first transformer I try to make sense of,
+
+557
+00:26:18,656 --> 00:26:20,357
+you know, what happens within the ACT
+
+558
+00:26:20,978 --> 00:26:26,549
+model itself, gain some appreciation for
+that, and I couldn't be any more excited,
+
+559
+00:26:26,889 --> 00:26:27,589
+right?
+
+560
+00:26:28,197 --> 00:26:28,897
+So with that,
+
+561
+00:26:29,638 --> 00:26:31,479
+thank you, and I'll see you next week.
+

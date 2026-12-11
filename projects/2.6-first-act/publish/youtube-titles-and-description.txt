@@ -1,0 +1,42 @@
+2.6-first-act: titles, description, tags, thumbnails
+
+Youtube Playlist: AI-Assisted Data Engineering for Robotics.
+
+TITLES (characters in brackets; about 60 survives on mobile and in the sidebar)
+
+Human Approved
+A. I Trained My First Transformer for a Robot Policy (49)
+   Thumbnail: thumb-first-act.png (1280x720). The keeper frame from the raw
+   pre-roll at t=5.27s: his open right palm raised, palm facing right. The
+   series humanoid robot drawn paper white with ink outlines and the accent
+   visor, bust rising through the bottom frame edge, its open mitten centered
+   on his palm with an accent spark at the contact. FIRST (cream) / ACT
+   (accent) on two lines, Satoshi 900, right-aligned top. Feed preview:
+   thumb-first-act-feed-360.png.
+
+Alternates:
+B. Garbage In, Garbage Out: My First ACT Transformer (49)
+C. No Compute Can Fix Bad Robot Data (33)
+D. My First ACT Transformer: Push-T and SO-101 on DGX Spark (56)
+
+DESCRIPTION
+
+The description body in youtube-description.txt is built only from verbatim
+spoken lines (make_publish.py gates it): the first-transformer hook, the
+compute-cannot-fix-bad-data line, and the garbage-in payoff, exactly as said.
+
+Chapters (15, all verbatim, from youtube-description.txt: 1-3 the hook and the
+Flatland frame, 4-6 what the policy predicts and the ACT architecture, 7-9 the
+notebook and the run parameters, 10-13 the results and the Sutton point, 14-15
+the takeaway and the send-off):
+
+Full description = youtube-description.txt as written by make_publish.py.
+Add at upload, below the chapters if the human wants links visible:
+
+  Repo: github.com/snudurupati/physical-ai-data-architect
+  The community SO-101 dataset scored and trained on in this video.
+  His DGX Spark box is named Verinci, a Sanskrit name for the creator.
+
+SRT: 2.6-first-act.srt (561 cues, word-for-word from the cut transcript with
+mishears fixed; house style: no em-dashes anywhere).
+Tags: youtube-tags.txt (every tag spoken in the video, gate-checked).

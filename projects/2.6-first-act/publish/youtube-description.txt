@@ -1,0 +1,22 @@
+I just trained my first transformer and no, not an LLM, a transformer for a physical robot policy, which predicts joint trajectories instead of text.
+
+So again, just reiterating myself here that No matter how much compute you throw at your training, if your training sample is not of high quality, your resultant model will not be of resilient quality.
+
+So just to conclude, right, garbage in, garbage out, ACT policy, right?
+
+Chapters
+00:00 I just trained my first transformer
+00:15 you ever read the book called Flatland
+02:38 one community source data set for SO-101 which is curated and pretty good
+05:07 We have an artificial neural network
+08:48 this is all taken care of by the LeRobot
+11:23 the decoder has 100 slots
+14:03 here's the notebook
+16:42 The chunk size is 100, so I'm predicting the 100 next actions
+18:47 the SO-101 has six dimensions, about 80K samples
+21:26 this kind of disproves Robert Sutton
+22:33 after the 21,000 step training went down all the way to 0.144
+23:45 No matter how much compute you throw at your training
+24:47 the eval came back beautiful
+25:13 garbage in, garbage out, ACT policy
+26:28 I'll see you next week
