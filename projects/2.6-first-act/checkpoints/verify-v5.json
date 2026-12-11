@@ -1,0 +1,98 @@
+{
+ "render": "outputs/base-cut-v5.mp4",
+ "audio": {
+  "duration": 1592.833,
+  "cutsheet": 1592.833,
+  "leading400_match": 0.9,
+  "full_match": 0.8254
+ },
+ "video": {
+  "samples": [
+   {
+    "play": 0.15,
+    "src": 104.517,
+    "seg": "s001",
+    "pixdiff": 0.001
+   },
+   {
+    "play": 0.9,
+    "src": 105.267,
+    "seg": "s001",
+    "pixdiff": 0.001
+   },
+   {
+    "play": 1.9,
+    "src": 106.267,
+    "seg": "s001",
+    "pixdiff": 0.001
+   },
+   {
+    "play": 3.0,
+    "src": 107.367,
+    "seg": "s001",
+    "pixdiff": 0.0
+   },
+   {
+    "play": 147.53,
+    "src": 286.597,
+    "seg": "s014",
+    "pixdiff": 0.0
+   },
+   {
+    "play": 292.061,
+    "src": 447.361,
+    "seg": "s044",
+    "pixdiff": 0.001
+   },
+   {
+    "play": 436.591,
+    "src": 603.758,
+    "seg": "s066",
+    "pixdiff": 0.001
+   },
+   {
+    "play": 581.121,
+    "src": 798.355,
+    "seg": "s092",
+    "pixdiff": 0.001
+   },
+   {
+    "play": 725.652,
+    "src": 978.818,
+    "seg": "s110",
+    "pixdiff": 0.0
+   },
+   {
+    "play": 870.182,
+    "src": 1158.282,
+    "seg": "s132",
+    "pixdiff": 0.009
+   },
+   {
+    "play": 1014.712,
+    "src": 1317.712,
+    "seg": "s147",
+    "pixdiff": 0.004
+   },
+   {
+    "play": 1159.242,
+    "src": 1488.842,
+    "seg": "s170",
+    "pixdiff": 0.004
+   },
+   {
+    "play": 1303.773,
+    "src": 1639.139,
+    "seg": "s181",
+    "pixdiff": 0.004
+   },
+   {
+    "play": 1448.303,
+    "src": 1787.37,
+    "seg": "s195",
+    "pixdiff": 0.004
+   }
+  ],
+  "worst_pixdiff": 0.009
+ }
+}

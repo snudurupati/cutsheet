@@ -62,25 +62,44 @@ def ink_bbox(path, thr=170, alpha=False):
     return None if x1 < 0 else (x0, y0, x1, y1, W, H)
 
 
-def subject_cols(video, t0, t1, n=3, thresh=40.0, scale=5.0):
-    """Subject columns (canvas px) over a footage window, the face_position.py method:
-    mean within-frame stdev per column over n frames; a column above thresh is subject.
-    (wall reads <10, a face 60+; 40 separates.) scale=5 maps the 384px sample column
-    to the 1920 canvas."""
+def subject_cols(video, t0, t1, n=5, thresh=40.0, tthresh=6.0, scale=5.0):
+    """Subject columns (canvas px) over a footage window: the columns where the
+    picture actually MOVES. Spatial stdev alone (the face_position.py method) calls
+    a wall shelf a person: 2026-12-10 measured the shelf/bulb column at spatial
+    47 mean / 88 max, above the threshold 40, while the speaker reads 19-30 per
+    frame of temporal change against the furniture's 0.5-2.5. So a column is the
+    subject only when it is BOTH textured (spatial > thresh) and changing
+    (temporal > tthresh), and the span is the single busiest run of such columns,
+    not the min..max of every spike: one flickering corner must not stretch the
+    span across the frame. Wall furniture has its own gate (furniture.json);
+    requiring motion here loses nothing and kills a wall of false positives."""
     import statistics
     W, H = 384, 216
-    cols_all = []
     with tempfile.TemporaryDirectory() as tmp:
+        imgs = []
         for i in range(n):
             t = t0 + (t1 - t0) * (i + 1) / (n + 1)
             p = os.path.join(tmp, f"s{t:.2f}.png")
             subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{t:.2f}",
                             "-i", video, "-frames:v", "1", "-vf", f"scale={W}:{H}", p], check=True)
-            px = Image.open(p).convert("L").load()
-            cols_all.append([statistics.pstdev([px[x, y] for y in range(20, H - 20)]) for x in range(W)])
-    mean_cols = [statistics.mean(c[x] for c in cols_all) for x in range(W)]
-    xs = [x for x, c in enumerate(mean_cols) if c > thresh]
-    return None if not xs else (int(min(xs) * scale), int(max(xs) * scale))
+            imgs.append(Image.open(p).convert("L").load())
+    sp = [statistics.mean([statistics.pstdev([im[x, y] for y in range(20, H - 20)]) for im in imgs])
+          for x in range(W)]
+    td = [statistics.mean([abs(imgs[i][x, y] - imgs[i + 1][x, y])
+                           for i in range(n - 1) for y in range(20, H - 20)])
+          for x in range(W)]
+    hit = [sp[x] > thresh and td[x] > tthresh for x in range(W)]
+    runs, x = [], 0
+    while x < W:
+        if not hit[x]: x += 1; continue
+        x0 = x; score = 0.0
+        while x < W and (hit[x] or (x + 1 < W and hit[x + 1]) or (x + 2 < W and hit[x + 2])):
+            if hit[x]: score += td[x]
+            x += 1
+        runs.append((score, x0, x - 1))
+    if not runs: return None
+    _, a, b = max(runs)
+    return (int(a * scale), int(b * scale))
 
 
 def main():

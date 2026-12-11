@@ -33,8 +33,12 @@ def main():
         sys.exit(f"the plan was measured against a {ma['frames']}-frame render "
                  f"({ma['render']}), but {a.input} has {frames}. Re-run plan_audio.py")
 
-    music=os.path.join(a.job,p["music"]["track"])
-    if not os.path.exists(music): sys.exit(f"missing music: {music}")
+    music = None
+    if p["music"]["track"]:
+        music = os.path.join(a.job, p["music"]["track"])
+        if not os.path.exists(music): sys.exit(f"missing music: {music}")
+    elif p["music"]["placements"]:
+        sys.exit("plan has music placements but no track; re-run plan_audio.py")
     inputs=["-i",a.input]
     parts=[]; labels=[]
     # voice, promoted to stereo so the bed and effects keep their image

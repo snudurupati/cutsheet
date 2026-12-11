@@ -40,6 +40,10 @@ def main():
     ap.add_argument("--cutsheet", required=True)
     ap.add_argument("--demo", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--no-music", action="store_true",
+                    help="no music bed on this video (CLAUDE.md: 'no music on this one' is "
+                         "prompt-level human direction; the pipeline must be able to carry it). "
+                         "Voice and sfx are planned as normal.")
     a = ap.parse_args()
 
     st = json.load(open(a.style))["audio"]
@@ -52,59 +56,69 @@ def main():
 
     tracks = sorted(f for f in os.listdir(os.path.join(a.job, "audio/soundtracks"))
                     if f.lower().endswith((".mp3", ".wav", ".m4a")))
-    if not tracks:
-        sys.exit("no soundtrack in the job")
-    if len(tracks) > 1:
-        sys.exit(f"{len(tracks)} soundtracks; which one is a human choice, not mine")
-    track = os.path.join("audio/soundtracks", tracks[0])
-    tl = lufs(os.path.join(a.job, track))
-    td = dur(os.path.join(a.job, track))
-    target = voice + st["musicBedDb"]
-    gain = round(target - tl, 1)
-    print(f"music {tracks[0]}\n  source {tl:.1f} LUFS -> target {target:.1f} -> gain {gain:+.1f} dB")
+    if a.no_music:
+        music = {"track": None, "trackLufs": None, "targetLufs": None, "gainDb": None,
+                 "placements": [],
+                 "_why": ("human decision at prompt level: 'no background music for this "
+                          "specific video' (CLAUDE.md allows direction the files cannot "
+                          "supply). Voice and sfx are planned unchanged. This is per video; "
+                          "the next job asks again.")}
+        print("music: none (human decision, --no-music)")
+        tl = td = None
+    else:
+        if not tracks:
+            sys.exit("no soundtrack in the job (and no --no-music). A missing bed is a human decision, not a default.")
+        if len(tracks) > 1:
+            sys.exit(f"{len(tracks)} soundtracks; which one is a human choice, not mine")
+        track = os.path.join("audio/soundtracks", tracks[0])
+        tl = lufs(os.path.join(a.job, track))
+        td = dur(os.path.join(a.job, track))
+        target = voice + st["musicBedDb"]
+        gain = round(target - tl, 1)
+        print(f"music {tracks[0]}\n  source {tl:.1f} LUFS -> target {target:.1f} -> gain {gain:+.1f} dB")
 
-    # Intro and outro only, flat, no ducking.
-    #
-    # INTRO_END is the director's mark, not a derived number: he wants the bed to
-    # have finished tapering by "so let's get started with the demo" at 2:28, which
-    # is 20s before the demo scene actually enters. So the fade LANDS on 148.0
-    # rather than running until the section boundary.
-    #
-    # The outro needs 224.0s and the track is 168.86s, so one placement cannot cover
-    # it. It used to be trimmed to the track length, which left the last 55.1s of the
-    # video (the whole closing argument and the end card) with no bed at all. A
-    # second placement picks the track up again for the remainder and carries the
-    # final fade.
-    INTRO_END = d0                    # the bed runs under the opening card, the hook scene and the intro, up to the demo
-    fade = st["musicFadeOutSeconds"]
-    intro_len = min(td, INTRO_END)
-    outro_len = min(td, total - d1)
-    tail_len = max(0.0, (total - d1) - outro_len)
-    music = {"track": track, "trackLufs": tl, "targetLufs": round(target, 1), "gainDb": gain,
-             "_why": (f"style.json musicBedDb {st['musicBedDb']} relative to the measured voice. "
-                      f"Not ducked: style.json musicDucking is false, and if a future bed fights "
-                      f"the voice the instruction is to lower it before reaching for a sidechain."),
-             "placements": [
-                 {"id": "m1", "start": 0.0, "trim": [0.0, round(intro_len, 2)],
-                  "fadeOut": {"at": round(intro_len - fade, 2), "dur": fade},
-                  "beat": "intro, under the hook and the analogy"},
-                 {"id": "m2", "start": round(d1, 2), "trim": [0.0, round(outro_len, 2)],
-                  "fadeOut": {"at": round(outro_len - fade, 2), "dur": fade}
-                             if tail_len <= 0.01 else {"at": round(outro_len, 2), "dur": 0.01},
-                  "beat": "outro, from where he returns to camera"},
-             ]}
-    # 01-robotics-as-de: the intro (326.7s) is longer than the track (202.7s); like the outro, a second
-    # placement picks the track up again so the bed carries all the way to the demo
-    intro_tail = max(0.0, INTRO_END - intro_len)
-    if intro_tail > 0.01:
-        music["placements"][0]["fadeOut"] = {"at": round(intro_len, 2), "dur": 0.01}
-        music["placements"].insert(1, {"id": "m1b", "start": round(intro_len, 2), "trim": [0.0, round(intro_tail, 2)],
-            "fadeOut": {"at": round(intro_tail - fade, 2), "dur": fade}, "beat": "intro continued, up to the demo"})
-    if tail_len > 0.01:
-        music["placements"].append(
-            {"id": "m3", "start": round(d1 + outro_len, 2), "trim": [0.0, round(tail_len, 2)],
-             "fadeOut": {"at": round(tail_len - fade, 2), "dur": fade},
-             "beat": "outro continued, so the close and the end card are not dry"})
+        # Intro and outro only, flat, no ducking.
+        #
+        # INTRO_END is the director's mark, not a derived number: he wants the bed to
+        # have finished tapering by "so let's get started with the demo" at 2:28, which
+        # is 20s before the demo scene actually enters. So the fade LANDS on 148.0
+        # rather than running until the section boundary.
+        #
+        # The outro needs 224.0s and the track is 168.86s, so one placement cannot cover
+        # it. It used to be trimmed to the track length, which left the last 55.1s of the
+        # video (the whole closing argument and the end card) with no bed at all. A
+        # second placement picks the track up again for the remainder and carries the
+        # final fade.
+        INTRO_END = d0                # the bed runs under the opening card, the hook scene and the intro, up to the demo
+        fade = st["musicFadeOutSeconds"]
+        intro_len = min(td, INTRO_END)
+        outro_len = min(td, total - d1)
+        tail_len = max(0.0, (total - d1) - outro_len)
+        music = {"track": track, "trackLufs": tl, "targetLufs": round(target, 1), "gainDb": gain,
+                 "_why": (f"style.json musicBedDb {st['musicBedDb']} relative to the measured voice. "
+                          f"Not ducked: style.json musicDucking is false, and if a future bed fights "
+                          f"the voice the instruction is to lower it before reaching for a sidechain."),
+                 "placements": [
+                     {"id": "m1", "start": 0.0, "trim": [0.0, round(intro_len, 2)],
+                      "fadeOut": {"at": round(intro_len - fade, 2), "dur": fade},
+                      "beat": "intro, under the hook and the analogy"},
+                     {"id": "m2", "start": round(d1, 2), "trim": [0.0, round(outro_len, 2)],
+                      "fadeOut": {"at": round(outro_len - fade, 2), "dur": fade}
+                                 if tail_len <= 0.01 else {"at": round(outro_len, 2), "dur": 0.01},
+                      "beat": "outro, from where he returns to camera"},
+                 ]}
+        # 01-robotics-as-de: the intro (326.7s) is longer than the track (202.7s); like the outro, a second
+        # placement picks the track up again so the bed carries all the way to the demo
+        intro_tail = max(0.0, INTRO_END - intro_len)
+        if intro_tail > 0.01:
+            music["placements"][0]["fadeOut"] = {"at": round(intro_len, 2), "dur": 0.01}
+            music["placements"].insert(1, {"id": "m1b", "start": round(intro_len, 2), "trim": [0.0, round(intro_tail, 2)],
+                "fadeOut": {"at": round(intro_tail - fade, 2), "dur": fade}, "beat": "intro continued, up to the demo"})
+        if tail_len > 0.01:
+            music["placements"].append(
+                {"id": "m3", "start": round(d1 + outro_len, 2), "trim": [0.0, round(tail_len, 2)],
+                 "fadeOut": {"at": round(tail_len - fade, 2), "dur": fade},
+                 "beat": "outro continued, so the close and the end card are not dry"})
 
     # Structural beats only. style.json sfxPerVideoMax is 6 and the skill says sparse:
     # transitions and the hook. Nothing lands inside the demo, where the screen is

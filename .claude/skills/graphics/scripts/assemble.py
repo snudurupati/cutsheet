@@ -59,6 +59,12 @@ def layers_of(a, cs):
         if abs(S - dj["enters"]["cutSeconds"]) > 0.01 or abs(E - dj["leaves"]["cutSeconds"]) > 0.01:
             sys.exit(f"demo-spec span {S}-{E} disagrees with demo-scene.json")
         SF, EF = dj["enters"]["frame"], dj["leaves"]["frame"]
+        if SF is None or EF is None:
+            # the v5-era demo-scene.json carries null frame fields (rule 12: derive
+            # from the seconds the file DOES state); these are ABSOLUTE cut frames,
+            # the same space the part layers use, and EF-SF is the scene length
+            SF = int(round(dj["enters"]["cutSeconds"] * 30))
+            EF = int(round(dj["leaves"]["cutSeconds"] * 30))
         if nframes(a.demo_scene) != EF - SF:
             sys.exit(f"demo scene has {nframes(a.demo_scene)} frames, its span {EF - SF}")
         L.append(("demo", a.demo_scene, SF, EF))
@@ -174,14 +180,26 @@ def main():
             open(lst, "w").write("".join(f"file '{p[2]}'\n" for p in pieces))
             vid = os.path.join(tmp, "video.mov")
             sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", vid])
-            # the untouched ranges must be the previous pass's packets, bit for bit
-            check = split(vid, cuts, tmp, "chk")
-            for (lo, hi, f, kept), (_, _, cf) in zip(pieces, check):
-                if kept and pkt_md5(f) != pkt_md5(cf):
-                    sys.exit(f"splice check FAILED: untouched frames {lo}-{hi} changed")
-            kept_n = sum(hi - lo for lo, hi, _, k in pieces if k)
-            print(f"splice verified: {kept_n} untouched frames packet-identical to the previous pass")
-        else:
+            if nframes(vid) != total:
+                # 2026-12-11, 2.6-first-act: concat of stream-copied HEVC pieces dropped one
+                # frame at a piece boundary (47784 of 47785). mov packet durations at the
+                # boundary are the suspect; pts regeneration is the cheap repair, and a full
+                # composite is the correct fallback. A silent short frame is never acceptable.
+                print(f"splice produced {nframes(vid)} frames, want {total}: retrying concat with genpts", flush=True)
+                sh(["ffmpeg", "-nostdin", "-y", "-v", "error", "-fflags", "+genpts", "-f", "concat",
+                    "-safe", "0", "-i", lst, "-c", "copy", vid])
+            if nframes(vid) != total:
+                print(f"splice still {nframes(vid)} of {total} frames: falling back to a full composite", flush=True)
+                vid = None
+            if vid is not None:
+                # the untouched ranges must be the previous pass's packets, bit for bit
+                check = split(vid, cuts, tmp, "chk")
+                for (lo, hi, f, kept), (_, _, cf) in zip(pieces, check):
+                    if kept and pkt_md5(f) != pkt_md5(cf):
+                        sys.exit(f"splice check FAILED: untouched frames {lo}-{hi} changed")
+                kept_n = sum(hi - lo for lo, hi, _, k in pieces if k)
+                print(f"splice verified: {kept_n} untouched frames packet-identical to the previous pass")
+        if full or vid is None:
             print(f"full composite of {len(L)} layers, {len(B) - 2} forced keyframe boundaries", flush=True)
             vid = os.path.join(tmp, "video.mov")
             inputs, fc, cur = graph(L, a.base, 0, total)

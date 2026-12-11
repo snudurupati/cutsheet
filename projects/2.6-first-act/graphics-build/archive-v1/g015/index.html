@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<title>g015</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Satoshi";src:url("fonts/Satoshi-Variable.ttf") format("truetype");
+  font-weight:300 900;font-style:normal;font-display:block}
+@font-face{font-family:"SatoshiBold";src:url("fonts/Satoshi-Bold.otf") format("opentype");
+  font-weight:700;font-style:normal;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+#root{position:relative;width:3840px;height:2160px;overflow:hidden;background:transparent}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;
+  transform:scale(2);transform-origin:top left}
+.clip{position:absolute;inset:0}
+.disp{font-family:"Satoshi",sans-serif;font-variation-settings:"wght" 900}
+.med{font-family:"Satoshi",sans-serif;font-variation-settings:"wght" 500}
+.capt{font-family:"SatoshiBold","Satoshi",sans-serif;font-weight:700}
+/* over the speaker: measured 138-145 luma, lightReinforced */
+/* Edge treatment, director 2026-09-09. The old 2px $rule border and .20 shadow
+   MEASURED as invisible: across the card's bottom edge the frame went 147 -> 142
+   luma over 140px, so the card read as a flat rectangle butted against the wall. */
+.sheet{background:#F7F5F1EB;border:6px solid #FFFFFF;
+  box-shadow:0 16px 52px rgba(0,0,0,.38);color:#14110E;border-radius:4px}
+.sheet .muted{color:#6E665C}
+/* over the screen recording: OPAQUE, not 92%. At 92% a terminal's text ghosts
+   through the card and the muted sub-line becomes the lowest-contrast element
+   in the video. */
+.opaque{background:#14110E;border:6px solid #F7F5F1;
+  box-shadow:0 16px 52px rgba(0,0,0,.50);color:#F7F5F1;border-radius:4px}
+.opaque .muted{color:#B9B2A8}
+.accentbar{background:#E8542F}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase}
+.dr{stroke-dasharray:1;stroke-dashoffset:1}
+.pl{stroke-dasharray:0.07 0.93;stroke-dashoffset:1}
+</style></head>
+<body>
+<div id="root" data-composition-id="g015" data-start="0" data-width="3840" data-height="2160"
+     data-duration="20.700000" data-fps="30">
+<div id="stage"><style>.dr{stroke-dasharray:1;stroke-dashoffset:1}
+.pl{stroke-dasharray:0.07 0.93;stroke-dashoffset:1}</style><div id="g015" class="sheet" style="position:absolute;left:96px;top:320px;width:664px;height:580px"><div id="g015-a" class="disp" style="position:absolute;left:32px;top:56px;font-size:76px;color:#14110E;line-height:1.06">GARBAGE IN,</div>
+     <div id="g015-b" class="disp" style="position:absolute;left:40px;top:168px;font-size:76px;color:#14110E;line-height:1.06">GARBAGE OUT<span style="color:#E8542F">.</span></div><div id="g015-sub" class="" style="position:absolute;left:32px;top:300px;width:600px;font-family:Satoshi,sans-serif;font-variation-settings:'wght' 500;font-size:34px;line-height:1.12;color:#6E665C;text-align:left;letter-spacing:0em;">training loss does not tell the story</div><div id="g015-arm" style="position:absolute;left:532px;top:392px;width:220px;height:260px;transform:scale(0.42);transform-origin:top left"><svg style="position:absolute;left:0px;top:0px;overflow:visible" width="220" height="260" viewBox="0 0 220 260">
+    <rect x="40" y="216" width="100" height="26" rx="6" fill="#F7F5F1" stroke="#14110E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="72" y="186" width="36" height="32" rx="6" fill="#F7F5F1" stroke="#14110E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <g id="g015-arm-u"><rect x="80" y="86" width="22" height="104" rx="8" fill="#F7F5F1" stroke="#14110E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="91" cy="188" r="10" fill="#F7F5F1" stroke="#14110E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g id="g015-arm-f"><rect x="91" y="72" width="96" height="22" rx="8" fill="#F7F5F1" stroke="#14110E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="91" cy="84" r="10" fill="#F7F5F1" stroke="#14110E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M187,76 L206,66 M187,92 L206,100" fill="none" stroke="#14110E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g></g></svg></div><svg style="position:absolute;left:484px;top:318px;overflow:visible" width="150" height="90" viewBox="0 0 150 90">
+    <path class="dr" id="g015-arc" d="M10,80 C52,60 100,34 140,16" pathLength="1" fill="none" stroke="#14110E" stroke-width="5" stroke-linecap="round"/>
+  </svg></div></div></div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#g015",{clipPath:"inset(100% 0px 0px 0px)",opacity:0},{clipPath:"inset(100% 0px 0px 0px)",opacity:0,duration:0.016,immediateRender:true},0);
+tl.fromTo("#g015",{clipPath:"inset(100% 0px 0px 0px)",opacity:1},{clipPath:"inset(-90px -90px -110px -90px)",opacity:1,duration:0.35,ease:"power3.out",immediateRender:false},0.016000000000000014);tl.fromTo("#g015-a",{clipPath:"inset(0 100% 0 -8px)",opacity:1},{clipPath:"inset(0 -8px 0 -8px)",opacity:1,duration:0.35,ease:"power2.out",immediateRender:true},0.516);
+tl.fromTo("#g015-b",{clipPath:"inset(0 100% 0 -8px)",opacity:1},{clipPath:"inset(0 -8px 0 -8px)",opacity:1,duration:0.35,ease:"power2.out",immediateRender:true},1.116);
+tl.fromTo("#g015-arm",{clipPath:"inset(100% 0px 0px 0px)",opacity:0},{clipPath:"inset(100% 0px 0px 0px)",opacity:0,duration:2.352,immediateRender:true},0);
+tl.fromTo("#g015-arm",{clipPath:"inset(100% 0px 0px 0px)",opacity:1},{clipPath:"inset(-90px -90px -110px -90px)",opacity:1,duration:0.45,ease:"power3.out",immediateRender:false},2.352);tl.fromTo("#g015-arc",{strokeDashoffset:1,opacity:0},{strokeDashoffset:0,opacity:1,duration:0.5,ease:"power2.out",immediateRender:true},2.852);
+tl.fromTo("#g015-sub",{clipPath:"inset(0 100% 0 -8px)",opacity:1},{clipPath:"inset(0 -8px 0 -8px)",opacity:1,duration:0.4,ease:"power2.out",immediateRender:true},13.630);
+tl.fromTo("#g015-arc",{scale:1,transformOrigin:"50% 50%"},{scale:1.02,duration:16.648,ease:"power1.inOut",immediateRender:false},3.552);
+tl.fromTo("#g015",{clipPath:"inset(-90px -90px -110px -90px)",opacity:1},{clipPath:"inset(100% 0px 0px 0px)",opacity:1,duration:0.3,ease:"power2.in",immediateRender:false},20.367);
+tl.fromTo("#g015",{opacity:1},{opacity:0,duration:0.2,immediateRender:false},20.667);
+
+window.__timelines["g015"] = tl;
+</script>
+</body></html>

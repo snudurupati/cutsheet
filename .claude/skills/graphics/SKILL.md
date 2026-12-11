@@ -355,6 +355,41 @@ Four more in the same family: valid markup, clean lint, and the wrong picture.
   too. The linter catches this as `gsap_cold_seek_hidden_fromto_missing_reveal`, and
   it is worth reading rather than silencing.
 
+- **GSAP does not advance CSS tweens on SVG-attribute-backed properties under the
+  render seek.** `tl.to(path,{strokeDashoffset:...})` (style on an SVG path) sits at
+  the render-bound value for every seeked frame: the tween "runs" live in preview and
+  ships frozen. Measured 2026-12-11 on 2.6-first-act e01: a scan band that moved in
+  preview delivered MIN 1760 changed px/s. The pattern that works under seek is a
+  plain object + `onUpdate` writing the **attribute** (`path.setAttribute(...)`) as a
+  pure function of the timeline's position - same reason the counter pattern in
+  `lib.mjs` uses a proxy object with `onUpdate`. DOM transforms are fine; SVG attrs
+  are not. (2.6-first-act, four parts of dead idle motion traced to this.)
+
+- **Rotation on an SVG `<path>` with `svgOrigin` inside a SCALED viewBox corrupts
+  paired x/y.** The translate component lands at the wrong scale (probe: set −201,
+  measured +343) and the element is flung off-canvas while check passes. 2026-12-11
+  on 2.6-first-act G01: the garbage-out fly arcs vanished this way. Bake the rotation
+  into the path data at BUILD time and let GSAP do pure `x`/`y` translate; or rotate
+  an ancestor `<g>` whose viewBox is not scaled.
+
+- **Idle motion must be measured, not asserted.** An opacity shimmer between 0.88 and
+  0.94 on an already-lit element is invisible and measures as a dead frame. The gate:
+  for every pair of frames 1s apart in the part, >=8000 pixels must change at
+  threshold 30 at delivery resolution. Constant-velocity geometry (a travelling glow
+  band, a scrolling dash carrier, a breathing scale) clears it; sub-threshold opacity
+  tweens do not. Ship the per-part MIN number, not a screenshot.
+
+- **A clip-path wipe exit can leave a residue row on the final frame.** `inset(100%
+  0 0 0)` collapses to a sub-pixel bottom-border sliver that encodes as a stray line
+  (2.6-first-act e02/r01/m01, reviewers all flagged the grey line). If the last frame
+  must be clean, exit with a plain opacity fade ending at D instead of a wipe.
+
+- **Panel-foreground lookup takes the PART id, not the child element id.** A helper
+  that colors art via the panel's class (`fg(id)` / `panels.json` keyed by part id)
+  gets the WRONG color when called with a generated child id: every chip unit icon
+  came out ink-on-ink because `ic()` passed `chip1-r0-i216` to `F()`. Pass the part id
+  down (2.6-first-act, BLOCKER caught only by frame review).
+
 - **Never position text character by character.** Laying out per-character spans at a
   fixed advance width (`size * 0.615`) breaks the font's real metrics: Satoshi
   rendered "DATA ENGINEER" as "DATA ENGI NEER" because `I` is narrow. For a typing

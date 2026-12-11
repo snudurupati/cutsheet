@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=1920, height=1080"/>
+<title>g011</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Satoshi";src:url("fonts/Satoshi-Variable.ttf") format("truetype");
+  font-weight:300 900;font-style:normal;font-display:block}
+@font-face{font-family:"SatoshiBold";src:url("fonts/Satoshi-Bold.otf") format("opentype");
+  font-weight:700;font-style:normal;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+#root{position:relative;width:3840px;height:2160px;overflow:hidden;background:transparent}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;
+  transform:scale(2);transform-origin:top left}
+.clip{position:absolute;inset:0}
+.disp{font-family:"Satoshi",sans-serif;font-variation-settings:"wght" 900}
+.med{font-family:"Satoshi",sans-serif;font-variation-settings:"wght" 500}
+.capt{font-family:"SatoshiBold","Satoshi",sans-serif;font-weight:700}
+/* over the speaker: measured 138-145 luma, lightReinforced */
+/* Edge treatment, director 2026-09-09. The old 2px $rule border and .20 shadow
+   MEASURED as invisible: across the card's bottom edge the frame went 147 -> 142
+   luma over 140px, so the card read as a flat rectangle butted against the wall. */
+.sheet{background:#F7F5F1EB;border:6px solid #FFFFFF;
+  box-shadow:0 16px 52px rgba(0,0,0,.38);color:#14110E;border-radius:4px}
+.sheet .muted{color:#6E665C}
+/* over the screen recording: OPAQUE, not 92%. At 92% a terminal's text ghosts
+   through the card and the muted sub-line becomes the lowest-contrast element
+   in the video. */
+.opaque{background:#14110E;border:6px solid #F7F5F1;
+  box-shadow:0 16px 52px rgba(0,0,0,.50);color:#F7F5F1;border-radius:4px}
+.opaque .muted{color:#B9B2A8}
+.accentbar{background:#E8542F}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase}
+.dr{stroke-dasharray:1;stroke-dashoffset:1}
+.pl{stroke-dasharray:0.07 0.93;stroke-dashoffset:1}
+</style></head>
+<body>
+<div id="root" data-composition-id="g011" data-start="0" data-width="3840" data-height="2160"
+     data-duration="12.900000" data-fps="30">
+<div id="stage"><style>.dr{stroke-dasharray:1;stroke-dashoffset:1}
+.pl{stroke-dasharray:0.07 0.93;stroke-dashoffset:1}</style><div id="g011" class="opaque" style="position:absolute;left:96px;top:120px;width:620px;height:260px"><div id="g011-eyebrow" class="eyebrow" style="position:absolute;left:32px;top:20px;width:556px;font-family:Satoshi,sans-serif;font-variation-settings:'wght' 700;font-size:24px;line-height:1.12;color:#B9B2A8;text-align:left;letter-spacing:0.18em;text-transform:uppercase;">DATASET SIZE</div><div id="g011-r1" style="position:absolute;left:32px;top:60px;white-space:nowrap">
+      <span style="font-family:Satoshi;font-variation-settings:'wght' 500;font-size:26px;color:#B9B2A8">PUSH-T&nbsp;&nbsp;</span><span id="g011-r1-n" class="disp" style="font-size:48px;color:#E8542F">0</span>
+      <span style="font-family:Satoshi;font-variation-settings:'wght' 500;font-size:24px;color:#B9B2A8">&nbsp;samples</span>
+     </div><div id="g011-r2" style="position:absolute;left:32px;top:148px;white-space:nowrap">
+      <span style="font-family:Satoshi;font-variation-settings:'wght' 500;font-size:26px;color:#B9B2A8">SO-101&nbsp;&nbsp;</span><span id="g011-r2-n" class="disp" style="font-size:48px;color:#F7F5F1">0</span>
+      <span style="font-family:Satoshi;font-variation-settings:'wght' 500;font-size:24px;color:#B9B2A8">&nbsp;samples</span>
+     </div></div></div></div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+tl.fromTo("#g011",{clipPath:"inset(100% 0px 0px 0px)",opacity:0},{clipPath:"inset(100% 0px 0px 0px)",opacity:0,duration:0.271,immediateRender:true},0);
+tl.fromTo("#g011",{clipPath:"inset(100% 0px 0px 0px)",opacity:1},{clipPath:"inset(-90px -90px -110px -90px)",opacity:1,duration:0.35,ease:"power3.out",immediateRender:false},0.271);tl.fromTo("#g011-eyebrow",{opacity:0},{opacity:1,duration:0.3,ease:"power2.out"},0.371);
+tl.fromTo("#g011-r1",{opacity:0,y:14},{opacity:1,y:0,duration:0.3,ease:"power3.out"},0.671);
+
+(function(){ const el=document.querySelector("#g011-r1-n"); const o={v:0};
+  const f=v=>""+v.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,",")+"K";
+  el.textContent=f(0);
+  tl.fromTo(o,{v:0},{v:185,duration:0.6,ease:"power2.out",immediateRender:false,onUpdate:()=>{el.textContent=f(o.v);}},0.671);
+})();tl.fromTo("#g011-r2",{opacity:0,y:14},{opacity:1,y:0,duration:0.3,ease:"power3.out"},11.091);
+
+(function(){ const el=document.querySelector("#g011-r2-n"); const o={v:0};
+  const f=v=>""+v.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,",")+"K";
+  el.textContent=f(0);
+  tl.fromTo(o,{v:0},{v:80,duration:0.55,ease:"power2.out",immediateRender:false,onUpdate:()=>{el.textContent=f(o.v);}},11.091);
+})();tl.fromTo("#g011",{clipPath:"inset(-90px -90px -110px -90px)",opacity:1},{clipPath:"inset(100% 0px 0px 0px)",opacity:1,duration:0.3,ease:"power2.in",immediateRender:false},12.567);
+tl.fromTo("#g011",{opacity:1},{opacity:0,duration:0.2,immediateRender:false},12.867);
+
+window.__timelines["g011"] = tl;
+</script>
+</body></html>

@@ -1,0 +1,703 @@
+{
+ "parts": [
+  {
+   "id": "h01",
+   "start": 0.0,
+   "end": 12.65,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "HOOK (make-or-break). STRINGS concept: the series humanoid (hum.mjs, visor head) holds glowing puppet strings tied to the joints of a rigged so101.mjs arm at its side. Its free hand sketches a trajectory arc in the air; the strings lift the arm into the SAME arc, joints articulating, half a beat late. Closing beat on 'joint trajectories instead of text': the hand slips, the arc wobbles, the arm faithfully reproduces the wobble, the humanoid looks at its own hand. The wobble is the strain the hook contract demands and seeds the data-quality thesis. OPAQUE INVERTED PAPER PLATE (92% ink, 6px border, shadow) carrying the scene, in the plate box x1310-1888 y136-484, furniture-gated (clears wall-picture x1020-1292 by 18px, clears bulb-halo y504 by 20px, enough that the panel's own drop shadow stays inside the 4px gate margin). plate box x1310-1888 y136-484, furniture-gated (clears wall-picture x1020-1292 by 18px, clears bulb-halo y504 by 20px, enough that the panel's own drop shadow stays inside the 4px gate margin). Push in on the face from frame 1; object enters on 'and no'. No copy. Legibility floor: string strokes >=3px canvas, wobble amplitude readable at silhouette level (thumb-nail test), joint pivots visible at plate scale. h01 previews FIRST, before any other part builds.",
+   "cues": [
+    [
+     0.32,
+     1.82
+    ],
+    [
+     2.28,
+     2.6
+    ],
+    [
+     5.49,
+     7.13
+    ],
+    [
+     8.95,
+     11.45
+    ]
+   ]
+  },
+  {
+   "id": "f01",
+   "start": 15.7,
+   "end": 34.0,
+   "kind": "takeover",
+   "class": "segment",
+   "direction": "FLATLAND act 1, PAPER-PAGE TAKEOVER (standing rule 2026-10-17: drawn worlds go full screen, ~1600x900 paper with dust/grain/drift; hard cut in). A paper-flat world on a ground line: triangle/square/line folk, square houses. Narrator is a modest stick-2D being among flat neighbours. The wordless proof of 2D-ness: a citizen rotates and collapses to a line. Zero words. Escalated as plan decision D2 (face hidden 15.7-79.7).",
+   "cues": [
+    [
+     16.2,
+     17.22
+    ],
+    [
+     21.92,
+     23.02
+    ],
+    [
+     27.57,
+     29.71
+    ],
+    [
+     31.61,
+     32.73
+    ]
+   ],
+   "scene": "analogy",
+   "drift": "paper grain + dust, slow drift"
+  },
+  {
+   "id": "f02",
+   "start": 37.45,
+   "end": 44.9,
+   "kind": "takeover",
+   "class": "segment",
+   "direction": "THE MEETING, paper-page takeover continues. A circle touches down from above: point, grows to full circle, holds, shrinks to a point (sphere crossing the plane). The 2D being staggers back arms up; flat folk scatter. The video's money shot. Zero words.",
+   "cues": [
+    [
+     37.95,
+     40.31
+    ],
+    [
+     42.53,
+     43.7
+    ]
+   ],
+   "scene": "analogy",
+   "drift": "paper grain + dust, slow drift"
+  },
+  {
+   "id": "f03",
+   "start": 46.58,
+   "end": 65.02,
+   "kind": "takeover",
+   "class": "segment",
+   "direction": "THE EXPLANATION, takeover. The sphere rises out of the plane (shrinks, vanishes upward); 'up' drawn as the being's gaze lifting off the ground line. A wireframe cube slices through the plane: the flat being sees only the mutating cross-section (square, triangle, square). Zero words.",
+   "cues": [
+    [
+     47.08,
+     48.1
+    ],
+    [
+     53.29,
+     53.99
+    ],
+    [
+     55.31,
+     55.45
+    ],
+    [
+     60.83,
+     61.13
+    ],
+    [
+     62.99,
+     63.51
+    ]
+   ],
+   "scene": "analogy",
+   "drift": "paper grain + dust, slow drift"
+  },
+  {
+   "id": "f04",
+   "start": 65.02,
+   "end": 79.66,
+   "kind": "takeover",
+   "class": "segment",
+   "direction": "THE GOSPEL + REVEAL, takeover, abuts f03. The being kneels (accepts) with a confusion spiral overhead (can't comprehend). Pull-back: plane + sphere flatten into a node-graph that IS the transformer block diagram; the being is one node in it. Analogy closes on itself. Zero words.",
+   "cues": [
+    [
+     65.52,
+     66.38
+    ],
+    [
+     77.28,
+     78.46
+    ]
+   ],
+   "scene": "analogy",
+   "drift": "paper grain + 1.00->1.03 slow push over the beat (style takeoverDrift)"
+  },
+  {
+   "id": "b01",
+   "start": 112.01,
+   "end": 118.8,
+   "kind": "stat",
+   "class": "overlay",
+   "direction": "THE BLACK BOX, right zone. A matte-black box; parameter dots stream in; ONE counter spins 1B to 2B to 100B to 1T across the spoken list (compact numerals: the suffix is part of the number) and HOLDS 1T at least 4s (no flashing counters). Nothing legible comes out. The 2D being (f04 callback) peers at it: head tilt + comic question-curl (no clipboard, no words). The counter sits on its own inverted mini panel inside the plate; the box itself is bare line art in the x1310-1888 y136-484, furniture-gated (clears wall-picture x1020-1292 by 18px, clears bulb-halo y504 by 20px, enough that the panel's own drop shadow stays inside the 4px gate margin).",
+   "cues": [
+    [
+     112.51,
+     112.99
+    ],
+    [
+     114.43,
+     114.71
+    ],
+    [
+     115.49,
+     115.87
+    ]
+   ]
+  },
+  {
+   "id": "d01",
+   "start": 140.2,
+   "end": 159.05,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "GOOD vs RANDOM data. THE RECURRING MACHINE, introduced here: a drawn data-hopper (register as job recurringObject). STACKED, one hopper replayed twice (two ~289px side panels at plate scale read as clutter): top run, 1,000 grey dots pour through, output arm flails dashed arcs and misses the flag; bottom run, 50 gold dots pour through, the same arm traces ONE clean arc and the flag is reached. Same geometry both runs so the only variable is the dots. Digits '1,000' and '50' are static mini-panel labels that count up ONCE on their cues and hold (no re-flash). Plan decision D3: takeover (contrast rule) vs right-zone plates; default right-zone (face-preserving) unless human rules full-screen.",
+   "cues": [
+    [
+     140.75,
+     142.43
+    ],
+    [
+     150.09,
+     151.17
+    ],
+    [
+     153.81,
+     154.69
+    ],
+    [
+     154.85,
+     156.29
+    ],
+    [
+     156.59,
+     157.85
+    ]
+   ],
+   "scene": "contrast",
+   "declined": [
+    {
+     "conceptStart": 167.57,
+     "reason": "Enumeration is d01's own two-policies beat; a separate list card would re-add v1's sin."
+    }
+   ]
+  },
+  {
+   "id": "s01",
+   "start": 200.97,
+   "end": 206.24,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "STATE to ACTION, right zone clean box. The so101 arm reads its own pose (joint dials highlight = state), a thinking arc flows to ONE bold action arrow landing on a T-shape target. Zero words.",
+   "cues": [
+    [
+     201.47,
+     203.18
+    ],
+    [
+     203.94,
+     205.04
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 249.82,
+   "end": 261.85,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "NOT JUST A STRAIGHT LINE, right zone clean box. A scatter of dots + a straight slope line drawn through them (Y=AX+B); then a camera-frame bracket slides in and the dots densify into a pixel grid, the slope line shatters (image data defeats the line). Zero words.",
+   "cues": [
+    [
+     250.32,
+     260.65
+    ]
+   ]
+  },
+  {
+   "id": "m01",
+   "start": 279.7,
+   "end": 314.0,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "THE MODEL SHELF, right zone clean box, evolves on cues. Shelf: a ruler (linear) appears, dice+bell hill (naive Bayes), a node-web (ANN). The node-web is lifted down and slotted into the so101 silhouette (the plan's best wordless beat; protect its size). Zero words. Idle loop between cues: node web pulses along its edges, shelf items settle with micro motion.",
+   "cues": [
+    [
+     280.23,
+     281.25
+    ],
+    [
+     284.3,
+     284.9
+    ],
+    [
+     288.83,
+     289.89
+    ],
+    [
+     310.47,
+     312.79
+    ]
+   ]
+  },
+  {
+   "id": "a01",
+   "start": 335.6,
+   "end": 346.74,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "A C T lockup, right zone. All three letters stamp staggered on the spelled 'A-C-T' cue; the A block opens its icon (arc-arrow) on 'A stands', the C block bundles ten small arrows under a bracket on 'C stands'. No T block (he never says 'T stands'; it died at build time in v2). Only glyphs: A, C, T.",
+   "cues": [
+    [
+     336.09,
+     336.89
+    ],
+    [
+     338.15,
+     338.69
+    ],
+    [
+     344.46,
+     345.54
+    ]
+   ]
+  },
+  {
+   "id": "r01",
+   "start": 395.26,
+   "end": 410.27,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "DRIFT, right zone clean box. A ghost so101 traces a dashed path toward a flag; every predicted step nudges further off-line until the path wanders past the flag; the loop redraws. Zero words.",
+   "cues": [
+    [
+     395.76,
+     396.5
+    ],
+    [
+     402.87,
+     404.93
+    ],
+    [
+     407.89,
+     409.07
+    ]
+   ],
+   "scene": "loop"
+  },
+  {
+   "id": "r02",
+   "start": 413.29,
+   "end": 461.06,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "ONE ACTION vs CHUNK n, right zone clean box (flagged conflict: contrast rule prefers takeover; 48s pacing ceiling makes a takeover illegal here, so it stays an evolving overlay). LEFT: the arm takes one pebble-step and topples. RIGHT: a bracket scoops 100 arrows at once, the arm strides the burst to the flag. Drift-not-compounding beat: dashed ghost steps stay inside the bracket envelope. Zero words. Idle loop between cues: bracket envelope breathes, ghost steps drift a pixel, flag flutters.",
+   "cues": [
+    [
+     413.79,
+     415.33
+    ],
+    [
+     418.67,
+     421.13
+    ],
+    [
+     424.32,
+     425.32
+    ],
+    [
+     431.29,
+     432.45
+    ],
+    [
+     452.34,
+     454.7
+    ],
+    [
+     458.36,
+     459.86
+    ]
+   ],
+   "scene": "contrast"
+  },
+  {
+   "id": "p01",
+   "start": 493.23,
+   "end": 501.5,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "THREE PHASES pipeline, right zone clean box. Three blocks build left to right on cues: a camera (image backbone) to a bracket bundle (encoder) to a fan (decoder), connected by a spine; walks step by step. Zero words.",
+   "cues": [
+    [
+     493.73,
+     494.36
+    ],
+    [
+     494.92,
+     495.7
+    ],
+    [
+     496.78,
+     498.06
+    ]
+   ],
+   "declined": [
+    {
+     "conceptStart": 508.55,
+     "reason": "Chunking uncertainty is carried by r02's bracket envelope; a third action graphic inside 30s would decorate."
+    }
+   ]
+  },
+  {
+   "id": "v01",
+   "start": 538.36,
+   "end": 594.15,
+   "kind": "stat",
+   "class": "overlay",
+   "direction": "THE 49, right zone. Camera corner-brackets fill with a 7x7 dot grid lighting in scan order; counter 49 (mini panel) counts once and holds. Second frame slides in for two cameras. A joint-angle dial adds the state vector dot. Only glyph: 49 (512-dim vector drawn as a thin dimension tick, no number, since he does not say it in this window). Idle loop between cues: grid cells shimmer in scan order, joint dial needle micro-oscillates.",
+   "cues": [
+    [
+     538.86,
+     539.98
+    ],
+    [
+     541.07,
+     541.83
+    ],
+    [
+     556.6,
+     558.36
+    ],
+    [
+     569.12,
+     569.6
+    ],
+    [
+     591.47,
+     592.95
+    ]
+   ]
+  },
+  {
+   "id": "e01",
+   "start": 640.01,
+   "end": 729.39,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "CONTEXT to DECODER, right zone, evolves on cues. Token dots stack into a context bundle (attention threads); threads fan into the 100 decoder slots drawn as a 10x10 GRID of >=14px cells (a 1x100 row reads as a stripe), lighting in tens; counter 100 on '100 slots'; the grid brightens column by column as weights improve (the other 99 vectors line). Only glyph: 100. Idle loops between cues: token dots shimmer, attention threads breathe, slot cells flicker at low alpha so no 20s stretch freezes.",
+   "cues": [
+    [
+     640.51,
+     643.09
+    ],
+    [
+     662.93,
+     665.22
+    ],
+    [
+     667.1,
+     668.24
+    ],
+    [
+     682.22,
+     683.18
+    ],
+    [
+     686.63,
+     687.29
+    ],
+    [
+     704.86,
+     705.9
+    ],
+    [
+     727.07,
+     728.19
+    ]
+   ]
+  },
+  {
+   "id": "e02",
+   "start": 748.39,
+   "end": 776.31,
+   "kind": "stat",
+   "class": "overlay",
+   "direction": "STEPS and THE FIRST LOSS CURVE, right zone. A loss curve draws DOWN and keeps going (this object is the setup that l01 pays off flat: same curve object, deliberate callback); step counter climbs 50,000 then 21,000 on their cues and holds. Only glyphs: the two counters.",
+   "cues": [
+    [
+     748.89,
+     749.79
+    ],
+    [
+     752.36,
+     753.06
+    ],
+    [
+     773.91,
+     775.11
+    ]
+   ]
+  },
+  {
+   "id": "x01",
+   "start": 803.03,
+   "end": 809.41,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "FLATLAND CALLBACK seal. The f02 icon (sphere + staggered 2D being) stamps in small as a line-art seal while he says he feels like the narrator. Hook-object payoff per style. Zero words.",
+   "cues": [
+    [
+     803.53,
+     804.61
+    ],
+    [
+     806.13,
+     808.21
+    ]
+   ]
+  },
+  {
+   "id": "x02",
+   "start": 824.2,
+   "end": 834.48,
+   "kind": "stat",
+   "class": "overlay",
+   "direction": "DGX SWEAT TEST, right zone. Drawn DGX Spark box + a clock hand spinning 3 laps + clock-face icon + counter counting to 3 (numeral only, the clock carries 'hours'), counts once and holds + a cloth wiping a DRY brow. Three beats max: no fan, no second face (v2's four-gag pile-up killed). Zero other words.",
+   "cues": [
+    [
+     824.7,
+     825.26
+    ],
+    [
+     831.3,
+     832.08
+    ],
+    [
+     832.68,
+     833.28
+    ]
+   ]
+  },
+  {
+   "id": "chip1",
+   "start": 979.84,
+   "end": 992.65,
+   "kind": "stat",
+   "class": "overlay",
+   "direction": "DEMO CHIP 1, right-edge column over screen (side flipped from v1 top-left to match graphics-right convention; final side locked from frames of what the terminal covers before build). Rows land on cues, each row: robot name, numeral, unit ICON (clock face = minutes, gear = steps), no unit words: Push-T 15[clock]; SO101 90[clock]; 50,000[gear] / 21,000[gear]. Numbers count once and hold.",
+   "cues": [
+    [
+     980.34,
+     980.84
+    ],
+    [
+     984.72,
+     985.72
+    ],
+    [
+     988.25,
+     991.45
+    ]
+   ],
+   "builtBy": "demo_scene+hyperframes"
+  },
+  {
+   "id": "chip2",
+   "start": 1119.77,
+   "end": 1135.25,
+   "kind": "stat",
+   "class": "overlay",
+   "direction": "DEMO CHIP 2, right-edge column over screen. Push-T 185K[dataset stack] 15[clock]; SO101 6[dimension axes], ~80K[dataset stack], 21,000[gear]. Numerals + icons only. Count once, hold.",
+   "cues": [
+    [
+     1120.27,
+     1121.47
+    ],
+    [
+     1125.89,
+     1127.03
+    ],
+    [
+     1129.09,
+     1129.97
+    ],
+    [
+     1133.41,
+     1134.05
+    ]
+   ],
+   "builtBy": "demo_scene+hyperframes"
+  },
+  {
+   "id": "chip3",
+   "start": 1238.3,
+   "end": 1258.9,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "DATA QUALITY over screen tail: two unit-dot scores facing off, 68 grey vs 98 gold, same dot key as d01/G01 (recurring key). Opaque screen-backed panel treatment per panelContrast._screenBacked (measured for the demo parts at build). Digits count on cues.",
+   "cues": [
+    [
+     1239.39,
+     1240.83
+    ],
+    [
+     1256.24,
+     1257.7
+    ]
+   ],
+   "scene": "contrast",
+   "builtBy": "demo_scene+hyperframes"
+  },
+  {
+   "id": "l01",
+   "start": 1276.31,
+   "end": 1290.49,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "BITTER LESSON DISPROVED over screen (opaque treatment). The SAME loss curve object from e02 draws down-flat; SECOND run drawn in $accent on top overlapping perfectly flat while a step counter climbs and the curve refuses to bend; a drawn no-slash over a tiny book icon on the Sutton cue. Two curves read as one without the accent run + climbing counter.",
+   "cues": [
+    [
+     1276.81,
+     1279.06
+    ],
+    [
+     1283.06,
+     1284.6
+    ],
+    [
+     1287.44,
+     1289.29
+    ]
+   ],
+   "scene": "self-demonstrating",
+   "builtBy": "demo_scene+hyperframes",
+   "declined": [
+    {
+     "conceptStart": 1326.9,
+     "reason": "Reporting/scorecarding list is outro wind-down; the face carries it."
+    }
+   ]
+  },
+  {
+   "id": "t01",
+   "start": 1503.2,
+   "end": 1512.0,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "EVAL DELTA over screen tail to demo exit. OWNERSHIP by character (no text key): the humanoid hand draws one trajectory, the so101 gripper draws the other (same pairing as the hook); a delta bracket between the two shrinks to almost nothing on 'average difference was minimal'. demo_scene clips the marks at the 1512.0 exit; the zoom carries the last 0.7s (cue_gate hold waiver declared on this part).",
+   "cues": [
+    [
+     1503.7,
+     1505.19
+    ],
+    [
+     1509.65,
+     1511.53
+    ]
+   ],
+   "builtBy": "demo_scene+hyperframes",
+   "declined": [
+    {
+     "conceptStart": 1440.47,
+     "reason": "WWW Corp aside is a parenthetical; drawing a logo elevates a throwaway."
+    },
+    {
+     "conceptStart": 1500.0,
+     "reason": "The contrast is t01's twin-trajectory delta scene itself."
+    }
+   ],
+   "endClampedBy": "demo-exit"
+  },
+  {
+   "id": "G01",
+   "start": 1515.82,
+   "end": 1532.33,
+   "kind": "takeover",
+   "class": "segment",
+   "direction": "VERDICT: THE GIGO MACHINE. Full-frame paper takeover (hard cut in/out, dust, grain, slow drift; ~1600x900 on the paper page). The EXACT d01 hopper geometry at hero scale (recurring object payoff, registered in job recurringObjects): grey junk pours in the top, the output arm flings broken dashed scribbles; on 'curate your data set' the junk swaps to gold clean blocks and the arm paints one smooth arc onto the flag. Both states on page from the first frame (contrast rule: second state dimmed until its cue). Zero words: no GIGO label, the audio says it verbatim. Ruling D3: takeover, per the contrast-scene standing rule (2026-10-17).",
+   "cues": [
+    [
+     1516.32,
+     1517.58
+    ],
+    [
+     1519.91,
+     1520.81
+    ],
+    [
+     1525.72,
+     1527.06
+    ],
+    [
+     1529.59,
+     1531.13
+    ]
+   ],
+   "scene": "contrast",
+   "drift": "paper grain + dust + 1.00->1.03 slow drift over the beat"
+  },
+  {
+   "id": "n01",
+   "start": 1551.36,
+   "end": 1575.32,
+   "kind": "diagram",
+   "class": "overlay",
+   "direction": "NEXT WEEK LOOP, right zone clean box. A small self-demonstrating loop: curate (gold dots from a community icon + a tele-op puppet rig icon) to a train gear to the so101 arm reaching a flag, on a circuit that loops. The cliffhanger beat before the smile. Zero words.",
+   "cues": [
+    [
+     1551.86,
+     1552.86
+    ],
+    [
+     1565.0,
+     1565.84
+    ],
+    [
+     1570.14,
+     1571.12
+    ],
+    [
+     1573.27,
+     1574.12
+    ]
+   ],
+   "scene": "loop",
+   "declined": [
+    {
+     "conceptStart": 1545.85,
+     "reason": "The plan-for-next-week simile beat resolves into n01's curate/teleop/train/run loop."
+    },
+    {
+     "conceptStart": 1577.6,
+     "reason": "The last sentence belongs to the face and the smile, per the tail ruling."
+    }
+   ]
+  },
+  {
+   "id": "c01",
+   "start": 1587.82,
+   "end": 1592.68,
+   "kind": "card",
+   "class": "overlay",
+   "direction": "END CARD over the smile outro, right-zone inverted opaque panel (clean-box geometry, luma-measured). 'Powered by open source' + approved credits list: NVIDIA DGX Spark; Qwen3.8 Flash Next FP4 local; DeepSeek Harness; FFmpeg 9.0; HyperFrames 0.8.3; WhisperX 3.8.6; Node 26.5.0; Python + NumPy + Pillow. No lower third. Window shrunk with the smile trim.",
+   "cues": [
+    [
+     1588.32,
+     1588.7
+    ],
+    [
+     1589.64,
+     1590.1
+    ],
+    [
+     1590.82,
+     1591.48
+    ]
+   ]
+  }
+ ],
+ "_note": "PLAN v3 (2026-12-10). Right-zone discipline + measured cue-lock + recurring data-hopper + takeover escalations. Supersedes v2. Cues measured from outputs/transcript-cut-v5.json."
+}

@@ -1,0 +1,387 @@
+{
+  "video": "outputs/base-cut-v4.mp4",
+  "fps": 30,
+  "totalSeconds": 1594.733,
+  "style": "styles/editorial/style.json",
+  "cutTranscript": "outputs/transcript-cut-v4.json",
+  "editCutsheet": "transcript/cutsheet-v4-final.json",
+  "_zones": "graphics-build/zones.json (heroTypeZone null; hero copy to measured left column x96-760)",
+  "screenOcr": "screen-ocr.json",
+  "demoSpec": "demo-spec.json",
+  "meta": {
+    "job": "2.6-first-act",
+    "baseCut": "outputs/base-cut-v4.mp4",
+    "cutsheet": "transcript/cutsheet-v4-final.json (47842 frames, 1594.733s, signed off)",
+    "transcriptAuthority": "outputs/transcript-cut-v4.json",
+    "canvas": [
+      1920,
+      1080
+    ],
+    "delivery": [
+      3840,
+      2160
+    ],
+    "style": "styles/editorial/style.json",
+    "zones": "graphics-build/zones.json (authoritative; heroTypeZone null, hero copy goes to measured left column)",
+    "demoSpanPlay": [
+      845.133,
+      1512.0
+    ],
+    "_demoWhy": "screen full frame from 'All right, here's the notebook' (s129) to the demo section end (s204); face inset enters once 0.5s after the demo cut, leaves once at the demo end",
+    "status": "PLAN - awaiting human sign-off (hard rule 13). No composition built yet."
+  },
+  "parts": [
+    {
+      "id": "g001",
+      "start": 0.0,
+      "end": 14.5,
+      "kind": "card",
+      "scene": "contrast",
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        664,
+        640
+      ],
+      "builtBy": "hyperframes",
+      "direction": "HOOK CARD, left column x96-760 (measured clean wall, detail 11.3), over the face beat. Verbatim hook line, two stages. Stage 1 enters on firstClauseBreak (after 'transformer', 1.5s) opens on motion: line-art robot arm draws on via dashoffset over 0.5s at left of card, eyebrow 'WEEK 4 \u00b7 FIRST TRANSFORMER' 28px 0.18em $muted, then the verbatim line lands by 2.6s: 'I just trained my first transformer and no, not an LLM, a transformer for a physical robot policy, which predicts joint trajectories instead of text.' display 700 46px $ink, max 4 lines inside box. Stage 2 on 'joint trajectories' (8.9s): a text-token strip (4 word blocks) clip-masks out right while a $accent joint-trajectory arc draws along the arm to the gripper; the last joint strains with a 2px tremor, the strain is the only accent motion. Continuous motion across the 14.5s hold: trajectory arc keeps a slow seeded breathing sweep, never a frozen frame. One $accent element: the trajectory arc. Human picks the drawn object: A recommended, SO-101 line-art arm straining at the wrist while text tokens fall away; B, 100-slot action bar filling from a collapsing token grid; C, arm + ball with a hairline crack at the gripper under load.",
+      "notes": "hook.mustBeDrawnObject satisfied (drawn object under strain, not type-only). graphicEntersOn firstClauseBreak. Verbatim from s001. Candidate 0.16 (contrast) resolves here.",
+      "declined": [
+        {
+          "conceptStart": 81.64,
+          "reason": "containment beat (LeRobot makes things easy): assets/logos is empty and fabricating brand marks is forbidden; a type chip adds nothing the face does not already carry"
+        }
+      ],
+      "startFrame": 0,
+      "endFrame": 435
+    },
+    {
+      "id": "g002",
+      "start": 140.2,
+      "end": 167.1,
+      "kind": "card",
+      "scene": "strike-list",
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        664,
+        520
+      ],
+      "builtBy": "hyperframes",
+      "direction": "STRIKE-LIST in the left column, builds as spoken. Row 1 enters on 'two different policies' (140.7): 'PUSH-T \u00b7 random policy' caption 500 30px $ink with sub '50 good + 1,000 random clips' 24px $muted. Row 2 on 'one community source data set' (159.2): 'SO-101 \u00b7 community dataset'. On 'would never accomplish the task' (156.8) a $accent strike draws left-to-right through row 1 in 0.35s power2.out and the row dims to $muted; on 'curated and pretty good' (165.6) a $ink check sparks in beside row 2 (grid of dots filling, 0.3s). Strike edges must land inside the text ink within 3px via struck(). Panel $bg 92% + 1px $rule. One accent element: the strike.",
+      "notes": "Candidate 167.57 (enumeration) resolves to drawn strike-list. Tail margin 0.5s past last cue word 166.07.",
+      "startFrame": 4206,
+      "endFrame": 5013
+    },
+    {
+      "id": "g003",
+      "start": 395.2,
+      "end": 409.6667,
+      "kind": "diagram",
+      "scene": "loop",
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        664,
+        620
+      ],
+      "builtBy": "hyperframes",
+      "direction": "LOOP scene, left column. On 'there could be drift' (395.9) a drawn loop arrow circle opens (dashoffset 0.5s) around a minimal arm-to-cup diagram: arm icon left, target cup right. Cycle 1 on 'we asked the robot to do something' (397.5): dashed trajectory arrow draws to the cup, lands 6px high of centre. Cycle 2 on 'it keeps drifting' (402.3): arrow redraws, lands 14px high; a small offset tick stacks. Cycle 3 on 'might never accomplish the task' (406.4): third arrow draws wide of the cup entirely, the cup outline stays unlit. Each cycle's error tick accumulates in a column between cycles. Between cycles the loop arrow keeps rotating at a fixed seeded cadence (continuous motion across the 14.4s hold). The missed third arrow is the only $accent element.",
+      "notes": "Candidate 395.28 (causal-chain) resolves to drawn loop. This is the problem ACT exists to solve; it pays off in g004. | end +2f to clear the 1.2s card-hold floor (style learned 2026-10-17), gap still 1.033s",
+      "startFrame": 11856,
+      "endFrame": 12290
+    },
+    {
+      "id": "g004",
+      "start": 413.6667,
+      "end": 426.6,
+      "kind": "card",
+      "scene": "contrast",
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        664,
+        560
+      ],
+      "builtBy": "hyperframes",
+      "direction": "CONTRAST split, left column, abutting the loop beat with a 1.1s gap. Left half on 'predicting one action' (413.7): a single stub tick under label 'PREDICT 1', 26px caption $muted. Right half on 'predict n actions' (421.0): a chunk bar of 100 tick columns fills left-to-right over 0.6s under 'PREDICT N', and on 'the n actions is 100' (424.1) 'n = 100' counts up 0 to 100 over 0.8s in display 900 64px $ink above the bar. The chunk bar is the only $accent element. Hard exit opacity 0 at 426.6.",
+      "notes": "Candidates 410.09 (contrast) and 422.20 (quotation) both resolve to this one drawn contrast beat.",
+      "startFrame": 12410,
+      "endFrame": 12798
+    },
+    {
+      "id": "g005",
+      "start": 545.3,
+      "end": 549.4,
+      "kind": "stat",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        604,
+        480
+      ],
+      "builtBy": "hyperframes",
+      "direction": "STAT with drawn unit dots, left column. On '49' (543.9) the number counts up 0-49 over 0.7s in display 900 130px $ink; a 7x7 dot grid draws in beside it (one dot per vector, 0.012s stagger seeded, not random at render), caption 'vectors per camera frame' 28px $muted wipes up 0.35s after settle. Panel $bg 92%. Accent: the final dot of the grid only.",
+      "notes": "Candidate 547.89 (magnitude) resolves here. Count-up never appear. | window trimmed to 0.4s before the resolved cue word (545.3); card never sits dead (check_parts gate)",
+      "startFrame": 16359,
+      "endFrame": 16482
+    },
+    {
+      "id": "g006",
+      "start": 582.5,
+      "end": 593.5,
+      "kind": "stat",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        320,
+        604,
+        420
+      ],
+      "builtBy": "hyperframes",
+      "direction": "FORMULA build, left column, over the repeat of the 49 beat. On '49 vectors per camera frame' (583.0-586.0) '49 \u00d7 frames' sets in display 700 56px; on 'and then one vector' (586.8) '+ 1' clips in after a 0.25s beat; on 'end of the stage one' (589.1) '= stage-one vectors' caption 26px $muted wipes up. Each clause lands on its word, minStagger 0.4s. One accent element: the plus sign.",
+      "notes": "Candidate 585.65 (magnitude) resolves here. | window trimmed to 0.5s before the first cue 582.5 (check_parts no-dead-half gate)",
+      "declined": [
+        {
+          "conceptStart": 508.55,
+          "reason": "aside (more or less the same, right) is connective tissue; the face carries it"
+        }
+      ],
+      "startFrame": 17475,
+      "endFrame": 17805
+    },
+    {
+      "id": "g007",
+      "start": 645.9,
+      "end": 666.0,
+      "kind": "stat",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        604,
+        460
+      ],
+      "builtBy": "hyperframes",
+      "direction": "CONTEXT stat pair, left column. Header 'CONTEXT = 49 \u00d7 cameras + 1' 30px caption $muted enters at 645.9 (on 'the encoder step' tail). Row 'PUSH-T' count-up to 50 on 'it is 50' (656.0s area, cue-locked) display 900 96px $ink; row 'SO-101' count-up to 99 on 'it is 99' (660.5) same size; on 'call this the context' (662.9-663.7) a $rule underline draws under both and the word CONTEXT letter-fades (0.045s per letter stagger). One accent element: the SO-101 number only (the payoff arm).",
+      "notes": "Candidate 644.05 (magnitude) resolves here.",
+      "startFrame": 19377,
+      "endFrame": 19980
+    },
+    {
+      "id": "g008",
+      "start": 686.1,
+      "end": 692.5,
+      "kind": "stat",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        604,
+        480
+      ],
+      "builtBy": "hyperframes",
+      "direction": "DECODER stat, left column, small numbers beside big number to make the point (100 slots, one layer, one head). On '100 slots' (686.6) '100' counts up 0-100 over 0.9s display 900 130px $ink, caption 'slots, random weights' 26px $muted follows (on 'random weight' 688.5); on 'one layer and one head' (690.6-691.7) '1 layer \u00b7 1 head' clips in at 40px below, deliberately small. The point is the size gap. One accent element: the 100.",
+      "notes": "Candidate 673.13 (contrast) resolves as stat-with-typographic-contrast: the size gap IS the emphasis. Declining to draw a second contrast scene here keeps the count of heavy scenes sane. | window trimmed to 0.5s before the first cue 686.1 (check_parts no-dead-half gate)",
+      "startFrame": 20583,
+      "endFrame": 20775,
+      "declined": [
+        {
+          "conceptStart": 673.13,
+          "scene": "contrast",
+          "why": "the contrast is the 100 vs 1 layer / 1 head size gap inside g008; the card now starts on '100 slots', a full graphic at the same beat"
+        }
+      ]
+    },
+    {
+      "id": "g009",
+      "start": 824.2,
+      "end": 831.2,
+      "kind": "stat",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        664,
+        460
+      ],
+      "builtBy": "hyperframes",
+      "direction": "TRAINING COST stat, left column, last face beat before the demo. On 'three hours' (824.7) '3 h' counts up display 900 120px $ink; on 'DGX Spark' (827.7) a small chip wipes up (caption 500 26px $muted on $bg panel + 1px $rule); on '6,000 plus CUDA cores' (829.8) '6,000+' counts up 54px beside the chip. One accent element: the 3 h.",
+      "notes": "Candidate 823.00 (duration) resolves here. | window trimmed to 0.5s before the first cue 824.2 (check_parts no-dead-half gate)",
+      "startFrame": 24726,
+      "endFrame": 24936
+    },
+    {
+      "id": "g010",
+      "start": 979.5,
+      "end": 993.5,
+      "kind": "stat",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        120,
+        620,
+        340
+      ],
+      "builtBy": "hyperframes",
+      "direction": "DEMO CHIP 1 of 3, top-left over the screen (screen-backed, so the panel is OPAQUE $bg, not 92%: a dark notebook ghosts through translucent panels). Two rows land on cues: 'PUSH-T  15 min' on '15 minutes' (980.6) then 'SO-101  90 min' on '90 minutes' (985.5), numbers count up display 700 52px $ink, labels caption 500 26px $muted; on '50,000 steps and 21,000 steps' (988.2-990.1) step counts append 28px $muted per row. Exit fades 0.3s at 993.2, hard kill at 993.5. One accent element: the 90 min (the number that matters).",
+      "notes": "Candidate 979.66 (magnitude) resolves here. Chip count in demo: g010, g011, g012, g013 = 4 windows but only ever one on screen at a time and the style says chips are 2-3 max on screen simultaneously. See PLAN open question 4.",
+      "startFrame": 29385,
+      "endFrame": 29805
+    },
+    {
+      "id": "g011",
+      "start": 1119.6,
+      "end": 1132.5,
+      "kind": "stat",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        120,
+        620,
+        260
+      ],
+      "builtBy": "hyperframes",
+      "direction": "DEMO CHIP 2, same top-left slot. Rows land on cues: 'PUSH-T  185K samples' on '185K samples' (1120.3), 'SO-101  80K samples' on '80K samples' (1130.7). Numbers count up display 700 48px $ink. Only the new facts appear (15/90 min already ran at 980s, repeating them reads as filler). One accent element: the 185K.",
+      "notes": "Candidate 1122.53 (magnitude) resolves here.",
+      "startFrame": 33588,
+      "endFrame": 33975
+    },
+    {
+      "id": "g012",
+      "start": 1238.3,
+      "end": 1260.0,
+      "kind": "stat",
+      "scene": "contrast",
+      "class": "overlay",
+      "box": [
+        96,
+        120,
+        640,
+        340
+      ],
+      "builtBy": "hyperframes",
+      "direction": "DEMO CHIP 3 as drawn contrast (the thesis number pair). Two unit-dot score bars, 10 dots each. 'PUSH-T' row on 'scored about 68 percent' (1239.4): dots light 0-68 percent over 0.8s in $rule-to-$ink fill steps, number counts up 0-68% display 700 56px. 'SO-101' row on 'scored a 98 percent' (1256.2): dots light to 98% and the number counts up in $accent, 10-of-10 dots nearly lit versus 7-of-10. The vertical gap between the two bar tips is the story; the SO-101 number is the only accent element. Opaque screen-backed panel.",
+      "notes": "Candidates 1236.33 and 1254.02 (magnitude) resolve to this drawn contrast. | window trimmed to 0.5s before the first cue 1238.3 (check_parts no-dead-half gate)",
+      "startFrame": 37149,
+      "endFrame": 37800
+    },
+    {
+      "id": "g013",
+      "start": 1274.0,
+      "end": 1301.0,
+      "kind": "diagram",
+      "scene": "self-demonstrating",
+      "class": "overlay",
+      "box": [
+        96,
+        120,
+        680,
+        460
+      ],
+      "builtBy": "hyperframes",
+      "direction": "SELF-DEMONSTRATING loss curve, the bitter-lesson rebuttal, over the screen (opaque panel). Stage 1 on 'did not get a good loss curve' (1274.0-1276.8): small axes draw on (0.4s dashoffset), a loss curve draws from top-left, decaying then flattening early. Stage 2 on 'trained it for 70,000 more steps' (1277.5-1279.4): the x-axis EXTENDS with a $accent bracket labelled '+70,000 steps' sliding right, time visibly doubles while the curve continues, flat, as a dashed continuation. Stage 3 on 'the loss did not improve at all' (1282.3-1283.7): a flat $rule reference line stamps over the tail and the caption 'same checkpoint \u00b7 loss did not move' 26px $muted wipes up. On 'Robert Sutton' (1291.9) a struck-through caption 'scale compute, get accuracy' fades in low and the strike draws through it (0.35s), tie to the bitter-lesson paraphrase. Continuous motion during the 27s hold: a 1px seeded shimmer travels the flat tail (the line refuses to move). One accent element: the +70,000 bracket.",
+      "notes": "Candidate 1277.49 (deixis) resolves to drawn self-demonstrating.",
+      "declined": [
+        {
+          "conceptStart": 1326.9,
+          "reason": "the reporting/scorecarding aside restates the data-engineering point the verdict card lands at 1516; a second restatement dilutes it"
+        }
+      ],
+      "startFrame": 38220,
+      "endFrame": 39030
+    },
+    {
+      "id": "g014",
+      "start": 1502.5,
+      "end": 1510.5,
+      "kind": "diagram",
+      "scene": "contrast",
+      "class": "overlay",
+      "box": [
+        96,
+        120,
+        640,
+        400
+      ],
+      "builtBy": "hyperframes",
+      "direction": "EVALUATION contrast over the screen tail (still demo span). Two trajectory polylines draw left-to-right over 1.1s on 'the action that I predicted versus the action that a human performed' (1500.2-1504.8): a solid $ink line and a dashed $rule line that land within ~2px of each other across the whole span. On 'almost close to each other' (1507.5) a vertical delta caliper drops between the lines with label '\u0394 minimal' 28px $muted. On 'the average difference was minimal' (1508.9-1510.4) the caliper shrinks visibly. The caliper is the only $accent element.",
+      "notes": "Candidate 1500.00 (contrast) resolves to drawn contrast. | window trimmed to 0.4s before the resolved cue word (1502.5); card never sits dead (check_parts gate)",
+      "startFrame": 45075,
+      "endFrame": 45315,
+      "declined": [
+        {
+          "conceptStart": 1500.0,
+          "scene": "contrast",
+          "why": "the contrast IS g014: the solid predicted-vs-recorded polyline pair lands 2.5s into the card on the 'versus' clause; trimming the dead head moved the window past the raw candidate beat, the graphic covers the same beat on its word"
+        }
+      ]
+    },
+    {
+      "id": "g015",
+      "start": 1515.8,
+      "end": 1536.5,
+      "kind": "card",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        320,
+        664,
+        580
+      ],
+      "builtBy": "hyperframes",
+      "direction": "VERDICT CARD, biggest type in the video, left column (heroTypeZone is null this job, so hero copy goes to the measured left column x96-760, detail 11.3; never the lower band, it runs under the chin). On 'garbage in, garbage out' (1516.3-1517.6): 'GARBAGE IN,' line 1 then 'GARBAGE OUT.' line 2 land as spoken, display 900 92px $ink, line 2 offset 40px, panel $bg 92% + 1px $rule with 12px inner padding. Hook callback: the g001 drawn arm reprises at 90px bottom-right of the card, this time its trajectory arc completes clean and locks (the strain is gone). On 'the training loss function itself does not tell you the full story' (1529.7-1531.1) the sub-line clip-masks in per-clause: 'training loss does not tell you the full story' caption 500 34px $muted. Hold to 1536.0, hard kill at 1536.5. One accent element: the period after OUT.",
+      "notes": "declined: [{'conceptStart': 1440.47, 'reason': 'the worldwide-web-corpus aside restates the same verdict; the card lands it once'}, {'conceptStart': 1577.6, 'reason': 'the closer callback is carried by the g015 verdict card hook callback, a second callback card would dilute the ending'}]",
+      "declined": [
+        {
+          "conceptStart": 1440.47,
+          "reason": "the worldwide-web-corpus aside restates the same verdict; the card lands it once"
+        },
+        {
+          "conceptStart": 1577.6,
+          "reason": "the closer callback is carried by the g015 verdict card hook callback; a second callback card would dilute the ending"
+        }
+      ],
+      "startFrame": 45474,
+      "endFrame": 46095
+    },
+    {
+      "id": "g016",
+      "start": 1588.0,
+      "end": 1594.73,
+      "kind": "card",
+      "scene": null,
+      "class": "overlay",
+      "box": [
+        96,
+        300,
+        664,
+        600
+      ],
+      "builtBy": "hyperframes",
+      "direction": "POWERED BY OPEN SOURCE credit card, left column over the outro face beat. Human ruling (2026-12-09): card only, NO full-screen takeover; spell the hardware and the software; refer to the 2.5 ending for the content idea (credits-directive.json: header + hardware + the editing stack + connect). Panel $bg 92% + 1px $rule, 12px inner padding, enters 1588.0 wipe-up 0.35s power3.out. Eyebrow 'THE STACK' caption 500 26px $muted 0.18em (an eyebrow repeating the headline is dead type), then headline 'Powered by open source' display 700 44px $ink lands 0.3s later. Rows wipe up 0.25s stagger 0.25s apart, caption 500 28px $ink with 2px $rule separators: row 1 hardware 'NVIDIA DGX Spark'; row 2 'Qwen3.8 Flash Next FP4 (local)'; row 3 'DeepSeek Harness'; row 4 'FFmpeg 9.0 \u00b7 HyperFrames 0.8.3'; row 5 'WhisperX 3.8.6 \u00b7 Node 26.5.0'; row 6 'Python + NumPy + Pillow' (six 46px rows fit the 600px box; the widest row is width-checked before build). Connect footer wipes up last at 0.3s: '@snudurupati  -  in/snudurupati' caption 500 26px $muted (brand.md values, never hardcoded). Rows hold to the last frame 1594.73. Exactly ONE $accent element: the rule under the headline. Widest row (row 4) width-measured against the 640px inner column before build; if it overflows, wrap at the hyphens, do not shrink below 20px. Hard opacity 0 at the last frame.",
+      "notes": "Human ruling 2026-12-09 replaces the cue-driven link card: no spoken channel cues existed anyway. End-card anatomy (label caption 500 28px $muted, value display 700 36px $ink, right 40% clear for YouTube end screens) honored inside a card. Rows split to six for the 46px rhythm on the human ruling 2026-12-09.",
+      "declined": [
+        {
+          "conceptStart": 1545.85,
+          "reason": "camera-angles logistics aside, plain face beat"
+        }
+      ],
+      "startFrame": 47640,
+      "endFrame": 47842
+    }
+  ]
+}
