@@ -241,6 +241,13 @@ join keeps a pause of **0.6 to 0.9s**, taken from the recording's own silence af
 (never invented with padding). Mid-sentence joins stay tight. On 01-robotics-as-de "and hear me
 out why I think so." ran straight into "Modern robotics is..." with 0.43s and read as clipped.
 
+**When a join is borderline, keep the air.** On 2.6-first-act (2026-12-11) every join passed the
+energy pass and the per-join re-transcription, yet the human still heard "glitches here and there,
+where the join still cuts a few things abruptly" on the approved final. Tightness has no upside the
+viewer can hear; an abrupt join is a permanent defect in a file nobody re-renders for one word. On a
+join the adjudication calls PASS-but-marginal, extend it by 2 to 4 frames into the recording's own
+silence before shipping; do not ship the tightest legal cut.
+
 ## WhisperX drops what a cut most needs to see
 
 It drops repeated words and false starts: "and not, not as much" comes back as "and not as much".

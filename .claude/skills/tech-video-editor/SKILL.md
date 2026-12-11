@@ -507,6 +507,25 @@ builder and adapt it). Judge them at 360px: that is the size a thumbnail is chos
   pixels to keep the card's negative space). Never mirror it, never re-time it, never substitute a
   "better" frame: on 2.2 a mirrored plate read as "you changed the entire frame with a different
   one". Re-timing the face is allowed only as its own flagged decision.
+- **When the brief is an interaction (a high-five, a handshake, a point), search the pre-roll for
+  the matching gesture, not just a good face.** On 2.6-first-act the first frame (t=14.6s) passed
+  every face rule and the whole batch was rejected: "the frame you choose is not the right one".
+  The exhaustive method that found the keeper: every second of every candidate window as labeled
+  contact sheets read by a watch sub-agent, then a full-fps sweep of the two best windows (on 2.6
+  that was 181 frames at 5fps, then 30fps over 29.8-30.9 + 5.2-6.0s, keeper t=5.2666 with the fully
+  open palm). Skin-tone auto-ranking is useless against a warm wall: it scored every frame alike.
+- **Contact between a drawn character and a real body part is measured geometry with a rendered
+  verification, never eyeballed.** Define the drawn hand's contact point as a constant in the
+  character's local units, paste so that constant lands on the measured real landmark (grid over a
+  native crop), watch every scale factor in the composite chain (a 2x supersample applied to the
+  canvas but not the contact term put the mitten 65px off on 2.6 and read as a botched high-five).
+  Before presenting, draw a crosshair at the claimed landmark onto the render and read the image.
+- **Drawn-character contrast follows the plate, not the brand.** On a dark shirt and dark frame
+  edges a brand-ink robot is invisible (2.6 rejection: "my shirt and other things in the background
+  are dark, so use a white humanoid"). Paper fill, ink outline, accent details, soft drop shadow.
+- **"Bust" means large, cropped by the frame edge, with every visible limb complete.** A torso
+  running through the bottom edge is the crop; a hand or arm ending mid-part is an amputation and
+  reads as a defect (2.6: "dont abruptly chop the humaniods body parts").
 
 **Titles and description** go to `outputs/youtube-titles-and-description.txt`: three or four
 titles, a recommended A/B pairing, the description, chapters on the final cut's times, and tags.

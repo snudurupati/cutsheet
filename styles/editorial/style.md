@@ -519,6 +519,17 @@ headline word. Never both.
 Corrections that should apply to every future video get appended here (and to `learned` in
 `style.json`) before a job is closed out. One-off notes are applied and forgotten.
 
+- **2026-12-11 (2.6-first-act, human verdict): once a takeover goes full frame it holds until its
+  own end. The face never returns mid-takeover, and a takeover is never used as a cutaway that
+  cuts back to the head for the next line.** On 2.6-first-act the Flatland sequence was cut as
+  full-frame graphic, face, full-frame graphic, face across one continuous thought, and the human
+  ruled it a huge mistake that destroys continuation ("the style guide specifies that once the
+  graphic goes full screen it shouldn't switch to face at all until the end... I am going to let it
+  pass this time"). The plan-time gate: for every `takeover` part, the words it covers are one
+  uninterrupted span of speech; if the cutsheet puts a `head` part between two `takeover` parts
+  whose words belong to the same argument, they are one takeover, or the middle is a `panel`, not
+  the face. The 6-20s takeover length ceiling yields to this rule the way `demo` already does: a
+  continuous graphic argument runs as long as the words need.
 - **2026-11-13 (2.2-learning-chaos): graphics go on the side the face is NOT on, measured per
   job, never hardcoded left.** The whole zone system above assumes speaker-right / wall-left
   because the camera historically sat left of the desk. On 2.2 the presenter sat left of frame

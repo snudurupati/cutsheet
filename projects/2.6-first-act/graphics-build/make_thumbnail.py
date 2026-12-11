@@ -157,7 +157,7 @@ def main():
     # spark ON TOP at the contact: short accent rays fanning up-left onto his
     # palm skin (left of the mitten edge) plus a paper flash dot
     d = ImageDraw.Draw(plate)
-    sx, sy = 2 * (palm[0] - 50 * k), 2 * (palm[1] - 6 * k)
+    sx, sy = 2 * (palm[0] - 32 * k), 2 * (palm[1] - 6 * k)   # hug the mitten edge: reviewer nit, spark read detached ~40px left of contact
     for ang, ln in [(150, 56), (178, 70), (206, 58), (124, 42), (232, 46)]:
         d.line([(sx, sy), (sx + ln * math.cos(math.radians(ang)), sy - ln * math.sin(math.radians(ang)))],
                fill=(232, 84, 47, 245), width=9)

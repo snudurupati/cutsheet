@@ -86,6 +86,14 @@ in `styles/<style>/style.md`, and `scan_concepts.py` proposes where they go:
 cards almost every time. Reserve `card` for the hook and the punchlines, and even then give it motion
 and a visual element rather than a wall of type.
 
+**A takeover is planned as one unbroken span, never as cutaways.** Once a `takeover` goes full frame
+it holds until its own end: the face never returns mid-takeover, and two takeovers whose words belong
+to one continuous argument are one part with cues inside, not two parts with a `head` beat between
+them. At plan time, for every takeover, write the span of words it covers and assert no `head` part
+splits it (style `learned` 2026-12-11; on 2.6-first-act the Flatland sequence cut face back in twice
+mid-sequence and the human ruled it a huge mistake that destroys continuation). The length ceiling on
+takeovers yields to a continuous argument the way `demo` does.
+
 ### Where?
 
 | Format | Placement |
