@@ -272,10 +272,16 @@ The sequence, with its two human checkpoints before anything expensive runs:
    gate"): acoustic audit, independent re-transcription, judging agent, then the human listens to
    the join reel and signs off. **Nothing graphics-related starts before that sign-off**, and an
    unattended run stops here and pings the human.
-1b. Then the graphics plan. **The human approves the plan.**
+1b. Then the graphics plan. **The human approves the plan.** The plan reaches the human as a short
+   decision list (parts table + numbered decisions with recommendations) with `PLAN.md` attached,
+   after `cue_gate.py` + `validate_cutsheet.py` pass and an independent craft review rules SEND
+   (`graphics` skill, "The plan gate"). A plan the human cannot read has not passed the gate.
 2. Build every graphic. Then the **graphics checkpoint** (CLAUDE.md hard rule 13; `graphics` skill,
    "The graphics checkpoint"): preview reel, copy table, measured checks, composition review on
    the reel. **The human signs off.** Animation is iterated in single-part previews (hard rule 14).
+   When the human explicitly waives the checkpoint for one video, it relocates internally rather
+   than vanishing: every part is still built, gated, measured and composition-reviewed before the
+   final render. The waiver is for that video only; rule 13 resumes with the next job.
 3. The full chain, once: demo scene, composite, gates, mix.
 4. Finishing review of the full cut. Fixes go through the incremental chain: one part, its
    window, its gates.
@@ -491,6 +497,53 @@ builder and adapt it). Judge them at 360px: that is the size a thumbnail is chos
 - **The infographic is the video's own drawing,** lifted from a render (the team art from g03 on
   05, the g19 card on 04), on a `$bg` panel, plus one short heavy phrase ("Works.", "They talk.",
   "SPLIT THE WORK.") and an `$accent` rule. Not a new illustration.
+- **Concepts before pixels.** Each thumbnail's infographic half is a concept, and concept rejections
+  are cheap only before the card is built. Put two or three one-line concept briefs per variant in
+  front of the human first ("card left: grey T spinning at 0/100, arrow down, snapped T in the goal
+  outline at 36 of 50"), let them pick or write their own, then build. On 2.2-learning-chaos B burned
+  three built rounds this way; the round that shipped was the one where the human wrote the brief.
+- **The approved face plate is that exact frame.** Once a frame time is approved, later rounds move
+  it on the canvas (crop to head-to-shoulders, paste with a blurred extension of the frame's own
+  pixels to keep the card's negative space). Never mirror it, never re-time it, never substitute a
+  "better" frame: on 2.2 a mirrored plate read as "you changed the entire frame with a different
+  one". Re-timing the face is allowed only as its own flagged decision.
+- **When the brief is an interaction (a high-five, a handshake, a point), search the pre-roll for
+  the matching gesture, not just a good face.** On 2.6-first-act the first frame (t=14.6s) passed
+  every face rule and the whole batch was rejected: "the frame you choose is not the right one".
+  The exhaustive method that found the keeper: every second of every candidate window as labeled
+  contact sheets read by a watch sub-agent, then a full-fps sweep of the two best windows (on 2.6
+  that was 181 frames at 5fps, then 30fps over 29.8-30.9 + 5.2-6.0s, keeper t=5.2666 with the fully
+  open palm). Skin-tone auto-ranking is useless against a warm wall: it scored every frame alike.
+- **Contact between a drawn character and a real body part is measured geometry with a rendered
+  verification, never eyeballed.** Define the drawn hand's contact point as a constant in the
+  character's local units, paste so that constant lands on the measured real landmark (grid over a
+  native crop), watch every scale factor in the composite chain (a 2x supersample applied to the
+  canvas but not the contact term put the mitten 65px off on 2.6 and read as a botched high-five).
+  Before presenting, draw a crosshair at the claimed landmark onto the render and read the image.
+  Draw contact effects (spark, burst) UNDER the drawn character: a spark over a small hand fuses
+  the fingers into one dark blob and the verifier reads it as a paw (2.6 rejection round 3).
+- **Drawn-character contrast follows the plate, not the brand.** On a dark shirt and dark frame
+  edges a brand-ink robot is invisible (2.6 rejection: "my shirt and other things in the background
+  are dark, so use a white humanoid"). Paper fill, ink outline, accent details, soft drop shadow.
+- **"Bust" means large, cropped by the frame edge, with every visible limb complete.** A torso
+  running through the bottom edge is the crop; a hand or arm ending mid-part is an amputation and
+  reads as a defect (2.6: "dont abruptly chop the humaniods body parts").
+- **A recurring drawn character must be PORTED from the series component, never redrawn from
+  memory.** On 2.6 the thumbnail robot was improvised twice and rejected twice ("looks like a drum
+  and its arms like a spatula", "humanoid isnt to spec"); the spec was the existing hum.mjs series
+  humanoid used in the final cut's hook graphic. Copy the component's geometry verbatim (joints,
+  head, visor, torso, tube limbs, hub joints, two-finger grippers, feet) and only pick its colors
+  per the plate-contrast rule. If a component exists in the codebase, using it is not optional.
+- **Default to the full-length figure when the canvas and the reach allow it** (2.6 human: "use full
+  length if it fits and can reach arm for hi5"). Bust is the fallback, not the first try.
+- **A frame the human names is final.** "raw clip at 0:20 is the right frame" ends the search: no
+  re-searching, no "better" candidate, later rounds only move the approved frame on the canvas.
+- **Reach contact is IK, not placement guesswork.** Pose the drawn arm with the component's own IK
+  (humReach-style brute solve against the real shoulder-to-target distance in the composite's true
+  units, tolerance a few units, refuse to render if unsolved), then choose the figure's scale and
+  position so the solve is nearly fully extended: that reads as a real high-five and puts the feet
+  on the bottom edge in one step (2.6: three eyeballed placements failed; one kinematics pass,
+  shoulder-to-palm over max reach, landed exact).
 
 **Titles and description** go to `outputs/youtube-titles-and-description.txt`: three or four
 titles, a recommended A/B pairing, the description, chapters on the final cut's times, and tags.

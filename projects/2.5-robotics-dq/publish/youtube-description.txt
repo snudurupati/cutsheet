@@ -1,0 +1,21 @@
+Program testing can be an effective way of showing bugs, but hopelessly inadequate for showing their absence. So this week, I spent some time building some quality metrics to identify if I could rate a dataset to see how conducive it can be for a policy training. So I take these six metrics and then I calculate these three parameters to calculate a final score. So instead of just doing garbage and garbage out, I have some way of running a pipeline and a relative set of good data sets that I can use for my training.
+
+Chapters
+00:00 Program testing can be an effective way of showing bugs
+00:18 You can run every test imaginable
+00:47 So I built a profiler
+01:14 So this week, I spent some time building some quality metrics
+04:04 The six metrics are idle fraction
+05:52 So I take these six metrics
+07:49 So with that said, let me open up the code
+09:42 So let me start the Spark process
+11:01 The Push-T has 1050 episodes
+13:11 So I get the final score for the entire data set
+14:31 So 36 of the episodes come in the top 50
+16:29 So these are the three things I took
+17:21 So the weights are constant
+18:52 I'll see you next week
+
+Code and datasets: https://github.com/snudurupati (physical-ai-data-architect, week-05)
+Quality scoring: weeks/week-05/notebooks/01_quality_scores.ipynb
+The profiler runs on any LeRobot dataset: weeks/week-05/notebooks/01_profiler.ipynb

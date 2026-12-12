@@ -1,0 +1,409 @@
+{
+  "source": "projects/2.6-first-act/outputs/transcript-cut-v4.json",
+  "fps": 30.0,
+  "totalSeconds": 1594.733,
+  "candidates": [
+    {
+      "start": 0.16,
+      "end": 11.45,
+      "cue": "contrast",
+      "scene": "contrast",
+      "marker": "instead of",
+      "draw": "Split frame. Two states side by side, both visible at the end.",
+      "section": null,
+      "text": "I just trained my first transformer and no, not an LLM, a transformer for a physical robot policy, which predicts joint trajectories instead of text."
+    },
+    {
+      "start": 81.64,
+      "end": 103.6,
+      "cue": "containment",
+      "scene": "analogy",
+      "marker": "inside of it",
+      "draw": "Nested boxes or a cross-section. Depth is the point.",
+      "section": null,
+      "text": "library from Hugging Face makes things easy for you so you know how to deal with the whole multi-dimensional drama that's going inside of it. You just create a LeRobot data set, you make sure everything's in there, the format matters, you but invoke the training. You do have to understand a few things and then the complexity is taken care of for you."
+    },
+    {
+      "start": 167.57,
+      "end": 173.05,
+      "cue": "enumeration",
+      "scene": "strike-list",
+      "marker": "two things",
+      "draw": "Counted build. Rows land on their own cues, never all at once.",
+      "section": null,
+      "text": "I trained my model on those two things, and I'll take you through the journey. But before I"
+    },
+    {
+      "start": 395.28,
+      "end": 401.68,
+      "cue": "causal-chain",
+      "scene": "loop",
+      "marker": "which means",
+      "draw": "Flow with drawn connectors. The arrow is the content.",
+      "section": null,
+      "text": "which means there could be drift. We asked the robot to do something, it did slightly something different, and if we keep predicting"
+    },
+    {
+      "start": 410.09,
+      "end": 421.48,
+      "cue": "contrast",
+      "scene": "contrast",
+      "marker": "instead of",
+      "draw": "Split frame. Two states side by side, both visible at the end.",
+      "section": null,
+      "text": "So how do we solve it? Again, AI researchers decided instead of predicting one action for a given state, it's better to, you know, chunk those actions and predict n actions,"
+    },
+    {
+      "start": 422.2,
+      "end": 438.49,
+      "cue": "quotation",
+      "scene": "card",
+      "marker": "i read",
+      "draw": "Quote card, tweet mock or the real screenshot. Attribute it.",
+      "section": null,
+      "text": "So for the ACT model, the n actions is 100. So at a given step, I read the robot's current state and the model predicts the next 100 actions that the robot should take in sequence. Just to simplify things, so this average is the error out."
+    },
+    {
+      "start": 508.55,
+      "end": 516.66,
+      "cue": "uncertainty",
+      "scene": "stat",
+      "marker": "more or less",
+      "draw": "Fuzzy range or error bar. Do not draw a precise number.",
+      "section": null,
+      "text": "you know, works more or less the same, right? So let's talk about an inference uh, point of view. I have a robot. It's in a certain angle. That's its current state."
+    },
+    {
+      "start": 547.89,
+      "end": 558.36,
+      "cue": "magnitude",
+      "scene": "stat",
+      "marker": "49 times",
+      "draw": "Count-up or proportion bar. Lands ON the number being said.",
+      "section": null,
+      "text": "So in case of Push-T, I have one camera, so I'll get 49 vectors. In case of SO-101 Arm, I have two cameras, so I get 49 times two vectors."
+    },
+    {
+      "start": 585.65,
+      "end": 630.8,
+      "cue": "magnitude",
+      "scene": "stat",
+      "marker": "49 times, 49 times, 49 times",
+      "draw": "Count-up or proportion bar. Lands ON the number being said.",
+      "section": null,
+      "text": "camera frame and then one vector. Again, the CNN doesn't do it, but the end of the stage one is, you know, 49 times camera frame vectors plus one vector for the observation state. All right, so I have 49 times n vectors plus one state vector. And in this case, we want to uh, So we can do it using CNN, but it's time taking process where it can do one vector at a time. But instead, if we use the attention mechanism and use a transformer, we can encode all 49 times and vectors plus the one state vector in one go. and then uh,"
+    },
+    {
+      "start": 644.05,
+      "end": 653.55,
+      "cue": "magnitude",
+      "scene": "stat",
+      "marker": "49 times",
+      "draw": "Count-up or proportion bar. Lands ON the number being said.",
+      "section": null,
+      "text": "all these vectors, and this happens in the encoded step. So at the end of the encoder step, I have uh, 49 times number of camera frames plus one"
+    },
+    {
+      "start": 673.13,
+      "end": 678.81,
+      "cue": "contrast",
+      "scene": "contrast",
+      "marker": "not get too deep into what it does, but",
+      "draw": "Split frame. Two states side by side, both visible at the end.",
+      "section": null,
+      "text": "where it does a bunch of things, and I'll not get too deep into what it does, but to give"
+    },
+    {
+      "start": 823.0,
+      "end": 830.42,
+      "cue": "duration",
+      "scene": "stat",
+      "marker": "took me",
+      "draw": "Timeline bar or clock. Compare against the alternative duration.",
+      "section": null,
+      "text": "the training took me upwards of three hours using my trusty DGX Spark with 6,000 plus CUDA cores."
+    },
+    {
+      "start": 979.66,
+      "end": 1000.09,
+      "cue": "magnitude",
+      "scene": "stat",
+      "marker": "15 minutes",
+      "draw": "Count-up or proportion bar. Lands ON the number being said.",
+      "section": null,
+      "text": "uh the push t took about 15 minutes end to end uh and then the so101 took about 90 minutes uh for 50 000 steps and 21 000 steps each respectively all right uh so i already talked about what primaries gave you my cardboard version of it uh so let me just show you"
+    },
+    {
+      "start": 1122.53,
+      "end": 1136.69,
+      "cue": "magnitude",
+      "scene": "stat",
+      "marker": "15 minutes, 90 minutes",
+      "draw": "Count-up or proportion bar. Lands ON the number being said.",
+      "section": null,
+      "text": "and then 50,000 steps, and it took about 15 minutes wall time. And the SO101 ran it for 21,000 steps and took about 90 minutes wall time."
+    },
+    {
+      "start": 1236.33,
+      "end": 1244.84,
+      "cue": "magnitude",
+      "scene": "stat",
+      "marker": "68 percent, 50 percent",
+      "draw": "Count-up or proportion bar. Lands ON the number being said.",
+      "section": null,
+      "text": "uh, last week, the push data set that I use scored about 68 percent. So it was, you know, only 50 percent as good and did not have a lot of"
+    },
+    {
+      "start": 1254.02,
+      "end": 1258.3,
+      "cue": "magnitude",
+      "scene": "stat",
+      "marker": "98 percent",
+      "draw": "Count-up or proportion bar. Lands ON the number being said.",
+      "section": null,
+      "text": "101 which i got from the community uh scored a 98 percent uh"
+    },
+    {
+      "start": 1277.49,
+      "end": 1290.45,
+      "cue": "deixis",
+      "scene": "self-demonstrating",
+      "marker": "this one",
+      "draw": "Annotation anchored to the real thing. Measure the point.",
+      "section": null,
+      "text": "trained it for 70,000 more steps, starting from the same checkpoint as this one, and the loss function, the loss did not improve at all. So this kind of disproves Robert Sutton, who says"
+    },
+    {
+      "start": 1326.9,
+      "end": 1373.79,
+      "cue": "deixis",
+      "scene": "self-demonstrating",
+      "marker": "this here",
+      "draw": "Annotation anchored to the real thing. Measure the point.",
+      "section": null,
+      "text": "right? Whether you're doing uh, reporting, scorecarding, operational reporting, you have to have accurate data. Data accuracy is important. But even for machine learning or any kind of statistical or probabilistic training, the higher the quality of your sample, the better the model will be. And then this here, a my training is proof. before And then if you look at my SO101, you know, I scored the data quality as 98%. And then you saw that my loss function from random, you know, after the 21,000 step training went down all the way to 0.144, which is excellent. And in the eval habits, you can see that the model, in spite of throwing all the compute at it, the push t uh you know doesn't perform well. And I'll show you that"
+    },
+    {
+      "start": 1440.47,
+      "end": 1452.46,
+      "cue": "branch",
+      "scene": "loop",
+      "marker": "unless",
+      "draw": "Fork. Two paths from one node, the taken one in accent.",
+      "section": null,
+      "text": "worldwide web corp at it. It won't give me a good data set unless I've curated my data set and made the sample indicative of the task I'm trying to accomplish. So that still stands."
+    },
+    {
+      "start": 1500.0,
+      "end": 1507.69,
+      "cue": "contrast",
+      "scene": "contrast",
+      "marker": "versus",
+      "draw": "Split frame. Two states side by side, both visible at the end.",
+      "section": null,
+      "text": "minimal, basically saying that the label that the action that I predicted versus the action that a human performed in the data set"
+    },
+    {
+      "start": 1545.85,
+      "end": 1561.18,
+      "cue": "simile",
+      "scene": "analogy",
+      "marker": "was like a",
+      "draw": "The compared object, drawn. The comparison is the frame.",
+      "section": null,
+      "text": "there were a few things I needed to have and I had to align the camera angles and everything before I fed them. So that's my plan for next week. where I'm going to... So this was like a baseline data set that I took, which I scored, which was good enough. Next week, I'm going to try to curate my data sets even more,"
+    },
+    {
+      "start": 1577.6,
+      "end": 1581.7,
+      "cue": "constraint",
+      "scene": "analogy",
+      "marker": "within the",
+      "draw": "Boundary box or fence. Draw the edge, not the rule text.",
+      "section": null,
+      "text": "I try to make sense of, you know, what happens within the ACT model itself,"
+    }
+  ],
+  "signals": [
+    {
+      "kind": "long-pause",
+      "at": 845.76,
+      "seconds": 1.52,
+      "why": "1.52s of silence before 'All'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 905.87,
+      "seconds": 2.12,
+      "why": "2.12s of silence before 'Yeah.'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 993.57,
+      "seconds": 1.56,
+      "why": "1.56s of silence before 'all'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 1176.25,
+      "seconds": 2.06,
+      "why": "2.06s of silence before 'lead'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 1464.64,
+      "seconds": 1.57,
+      "why": "1.57s of silence before 'MuJoCo'. He is landing something."
+    },
+    {
+      "kind": "long-beat",
+      "at": 15.56,
+      "seconds": 33.0,
+      "why": "33.0s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "long-beat",
+      "at": 50.09,
+      "seconds": 28.45,
+      "why": "28.4s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 50.09,
+      "seconds": 28.45,
+      "why": "'being' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 81.64,
+      "seconds": 21.95,
+      "why": "22.0s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 110.21,
+      "seconds": 7.46,
+      "why": "'billion' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 148.43,
+      "seconds": 17.65,
+      "why": "'random' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 148.43,
+      "seconds": 17.65,
+      "why": "'data' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 221.28,
+      "seconds": 22.34,
+      "why": "22.3s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 344.3,
+      "seconds": 8.75,
+      "why": "'chunking' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 707.75,
+      "seconds": 22.41,
+      "why": "22.4s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 707.75,
+      "seconds": 22.41,
+      "why": "'weights' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 875.32,
+      "seconds": 36.6,
+      "why": "36.6s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 875.32,
+      "seconds": 36.6,
+      "why": "'cuda' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 933.01,
+      "seconds": 30.84,
+      "why": "30.8s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "long-beat",
+      "at": 979.66,
+      "seconds": 20.43,
+      "why": "20.4s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1086.39,
+      "seconds": 17.66,
+      "why": "'model' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1086.39,
+      "seconds": 17.66,
+      "why": "'it's' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 1184.29,
+      "seconds": 51.73,
+      "why": "51.7s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1184.29,
+      "seconds": 51.73,
+      "why": "'model' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1184.29,
+      "seconds": 51.73,
+      "why": "'different' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1184.29,
+      "seconds": 51.73,
+      "why": "'data' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1258.38,
+      "seconds": 18.71,
+      "why": "'data' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "long-beat",
+      "at": 1326.9,
+      "seconds": 46.88,
+      "why": "46.9s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1326.9,
+      "seconds": 46.88,
+      "why": "'data' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 1326.9,
+      "seconds": 46.88,
+      "why": "'training' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    }
+  ]
+}

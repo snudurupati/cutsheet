@@ -1,0 +1,22 @@
+{
+ "screen": "../raw/Screen-2026-12-08 12-34-56.mov",
+ "enters": {
+  "cutSeconds": 845.133,
+  "frame": null
+ },
+ "leaves": {
+  "cutSeconds": 1512.0,
+  "frame": null
+ },
+ "inset": {
+  "corner": "bottom-right",
+  "w": 480,
+  "h": 480,
+  "left": 1368,
+  "top": 528,
+  "radius": 24,
+  "entersOnce": true,
+  "note": "style.json graphics.pip.demoInset default corner"
+ },
+ "_derive": "re-derived from transcript/cutsheet-v4-final.json demo section (make_demo_spec.py)"
+}

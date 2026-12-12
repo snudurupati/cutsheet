@@ -1,0 +1,146 @@
+{
+ "g001": {
+  "min": 96.0,
+  "max": 99.0,
+  "mean": 97.4,
+  "meanTreatment": "light",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "light"
+ },
+ "g002": {
+  "min": 108.7,
+  "max": 114.8,
+  "mean": 112.1,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": true,
+  "overScreen": false,
+  "treatment": "lightReinforced"
+ },
+ "g003": {
+  "min": 100.8,
+  "max": 104.7,
+  "mean": 103.5,
+  "meanTreatment": "light",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "light"
+ },
+ "g004": {
+  "min": 114.2,
+  "max": 116.7,
+  "mean": 115.0,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "lightReinforced"
+ },
+ "g005": {
+  "min": 115.3,
+  "max": 120.3,
+  "mean": 117.4,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "lightReinforced"
+ },
+ "g006": {
+  "min": 122.8,
+  "max": 125.7,
+  "mean": 124.0,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "lightReinforced"
+ },
+ "g007": {
+  "min": 121.0,
+  "max": 127.3,
+  "mean": 123.5,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "lightReinforced"
+ },
+ "g008": {
+  "min": 119.4,
+  "max": 123.4,
+  "mean": 121.8,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "lightReinforced"
+ },
+ "g009": {
+  "min": 109.6,
+  "max": 122.0,
+  "mean": 117.5,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": true,
+  "overScreen": false,
+  "treatment": "lightReinforced"
+ },
+ "g010": {
+  "min": 116.5,
+  "max": 123.3,
+  "mean": 120.0,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": true,
+  "treatment": "opaque"
+ },
+ "g011": {
+  "min": 121.6,
+  "max": 128.8,
+  "mean": 124.5,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": true,
+  "treatment": "opaque"
+ },
+ "g012": {
+  "min": 121.3,
+  "max": 127.7,
+  "mean": 123.9,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": true,
+  "treatment": "opaque"
+ },
+ "g013": {
+  "min": 122.4,
+  "max": 132.7,
+  "mean": 126.4,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": true,
+  "treatment": "opaque"
+ },
+ "g014": {
+  "min": 121.4,
+  "max": 132.2,
+  "mean": 126.5,
+  "meanTreatment": "lightReinforced",
+  "spansThreshold": false,
+  "overScreen": true,
+  "treatment": "opaque"
+ },
+ "g015": {
+  "min": 103.0,
+  "max": 106.6,
+  "mean": 104.8,
+  "meanTreatment": "light",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "light"
+ },
+ "g016": {
+  "min": 103.5,
+  "max": 105.6,
+  "mean": 104.6,
+  "meanTreatment": "light",
+  "spansThreshold": false,
+  "overScreen": false,
+  "treatment": "light"
+ }
+}

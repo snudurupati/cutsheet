@@ -1,0 +1,10 @@
+This week: my first transformer, not an LLM. An ACT policy for physical robots that predicts joint trajectories instead of text. Trained two of them on my DGX Spark (6,000 plus CUDA cores, named Verinci): Push-T, 185K samples, 50,000 steps, about 15 minutes wall time; SO-101 community dataset, about 80K samples, 21,000 steps, about 90 minutes. The SO-101 data scored 98% quality, and the loss came down from random to 0.144. The eval came back beautiful.
+
+The takeaway the whole week beat into me: no matter how much compute you throw at your training, if your training samples are not of high quality, your resultant model will not be of resilient quality. Garbage in, garbage out. Curate your dataset, use datasets with a high quality score, and eval after the fact, because the training loss function itself does not tell you the full story.
+
+The notebook is in the repo, public:
+https://github.com/snudurupati/physical-ai-data-architect
+
+Next week: curating the datasets harder, then putting the trained policy on the physical robots on my desk, once the camera angles are aligned.
+
+If you have run ACT on your own robot, what did your quality score to eval agreement look like? Did the loss curve lie to you?

@@ -1,0 +1,25 @@
+{
+  "_doc": "Human directive 2026-12-01 (pre-signoff capture, graphics work itself is rule-15 gated): Powered-by + connect card at the end of the video. General idea, not verbatim copy. Placement and exact treatment are the graphics pass's call.",
+  "askedFor": [
+    "Powered by Open Source header",
+    "Edited using: NVIDIA DGX Spark",
+    "Qwen3.8 Flash Next FP4 Local (the editing model)",
+    "DeepSeek Harness (the agent harness this pipeline runs in)",
+    "ffmpeg, HyperFrames, whatever other OSS software was actually used",
+    "anything else important that was used and might be missed",
+    "connect on LinkedIn / social card element (same card or adjacent, graphics pass decides)"
+  ],
+  "tools_actually_used_verified": {
+    "ffmpeg": "9.0.2 (cut, splice, delogo flake erase, gates)",
+    "HyperFrames": "0.8.3 (graphics pass, stage 2)",
+    "WhisperX": "3.8.6 (transcription + independent re-listen)",
+    "Python": "NumPy + Pillow (frame gates, tracker, audit)",
+    "Node": "26.5.0 (HyperFrames runtime)"
+  },
+  "brand": "brand.md lower third: Sreeram Nudurupati / AI for the Working Data Engineer / @snudurupati; LinkedIn handle to be confirmed from brand.md at plan time",
+  "notes": [
+    "user wrote hyperplanes, meant HyperFrames",
+    "card copy: no em-dashes (house style)",
+    "cards may overlay books and lamps on the right side, never the speaker (user ruling, conflicts with measured NO-CLEAR-ZONE: report in plan)"
+  ]
+}

@@ -1,0 +1,119 @@
+{
+ "video": "projects/2.6-first-act/raw/Camera-2026-12-08 12-34-56.mov",
+ "measuredFrames": [
+  130.1,
+  260.2,
+  390.3,
+  520.4,
+  650.5,
+  780.6,
+  910.7,
+  1040.8,
+  1170.9,
+  1301.0,
+  1431.1,
+  1561.2,
+  1691.3,
+  1821.4
+ ],
+ "canvas": [
+  1920,
+  1080
+ ],
+ "thresholds": {
+  "detailMax": 18.0,
+  "motionMax": 4.5,
+  "driftWarn": 2.0
+ },
+ "globalExposureDrift": {
+  "frameMeanMin": 112.5,
+  "frameMeanMax": 117.0,
+  "range": 4.5,
+  "stdev": 1.11
+ },
+ "motionExposureNormalised": true,
+ "zones": {
+  "primary": {
+   "x": [
+    0,
+    300
+   ],
+   "y": [
+    0,
+    720
+   ],
+   "detail": 1.0,
+   "motion": 1.5,
+   "luma": 149.4,
+   "panelTreatment": "lightReinforced"
+  },
+  "secondary": {
+   "x": [
+    1020,
+    1920
+   ],
+   "y": [
+    480,
+    720
+   ],
+   "detail": 4.4,
+   "motion": 1.23,
+   "luma": 188.9,
+   "panelTreatment": "inverted"
+  },
+  "tertiary": {
+   "x": [
+    1740,
+    1920
+   ],
+   "y": [
+    0,
+    480
+   ],
+   "detail": 2.3,
+   "motion": 1.16,
+   "luma": 131.2,
+   "panelTreatment": "lightReinforced"
+  }
+ },
+ "heroTypeZone": null,
+ "heroTypeZoneMinimum": {
+  "widthPx": 500,
+  "heightPx": 260
+ },
+ "heroTypeAsOverlayPossible": false,
+ "_note": "Authoritative for this job. style.json zones are a fallback and a shape reference only. Re-run if the cut changes. furniture boxes: check_parts.py --furniture furniture.json fails any overlay ink crossing them (2026-12-10).",
+ "furniture": {
+  "_measured": "native 3840x2160 frames of base-cut-v5 (t=30), canvas coords /2. picture dark bbox, bulb warm-glow bbox (core x1292-1812 y560-980), shelf books bbox.",
+  "wall-picture": {
+   "x": [
+    1020,
+    1292
+   ],
+   "y": [
+    0,
+    432
+   ]
+  },
+  "bulb-halo": {
+   "x": [
+    1220,
+    1876
+   ],
+   "y": [
+    504,
+    1000
+   ]
+  },
+  "shelf-books": {
+   "x": [
+    1228,
+    1904
+   ],
+   "y": [
+    804,
+    1076
+   ]
+  }
+ }
+}

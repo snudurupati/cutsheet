@@ -86,6 +86,14 @@ in `styles/<style>/style.md`, and `scan_concepts.py` proposes where they go:
 cards almost every time. Reserve `card` for the hook and the punchlines, and even then give it motion
 and a visual element rather than a wall of type.
 
+**A takeover is planned as one unbroken span, never as cutaways.** Once a `takeover` goes full frame
+it holds until its own end: the face never returns mid-takeover, and two takeovers whose words belong
+to one continuous argument are one part with cues inside, not two parts with a `head` beat between
+them. At plan time, for every takeover, write the span of words it covers and assert no `head` part
+splits it (style `learned` 2026-12-11; on 2.6-first-act the Flatland sequence cut face back in twice
+mid-sequence and the human ruled it a huge mistake that destroys continuation). The length ceiling on
+takeovers yields to a continuous argument the way `demo` does.
+
 ### Where?
 
 | Format | Placement |
@@ -111,12 +119,48 @@ no graphic simply are not in the list.
 { "parts": [
   { "id": "g001", "start": 0.000, "end": 6.500, "kind": "card",
     "class": "overlay",
+    "cues": [[0.32, 1.82], [2.28, 2.6]],
     "direction": "Hook card. Eyebrow 'THE PIPELINE' ...",
     "notes": "script comment L14: 'start zoomed in, rapid zoom out'" }
 ] }
 ```
 
+`cues` is mandatory on every part (measured word windows from `outputs/transcript-cut.json`) and is
+what `scripts/cue_gate.py` fails the plan on at plan time. A plan with unmeasured cue windows is an
+unvalidated plan.
+
 Plus a human-readable table in `graphics-build/PLAN.md` for review.
+
+## The plan gate: the human signs the PLAN itself, before any build (rule 13)
+
+Answering concept questions is **not** plan approval. The pipeline must put the finished `PLAN.md`
+in front of the human, as a message they can read in one pass (every part: window, kind, placement
+against the measured zones, what animates, the exact copy), plus the validated cutsheet, and
+**stop and wait for an explicit yes on the plan as a whole**. No composition file is opened before
+that yes. If questions came back first (hook objects, chip counts), those are inputs to the plan,
+not the gate. 2026-12-10 (2.6-first-act): four concept rulings were collected, the plan was then
+written and built without ever being shown; the result was rejected wholesale and a full build
+round was wasted. The gate item that catches "the card covers the face" is a measured check (ink
+bbox vs `zones.json` subject columns), not a reviewer's impression.
+
+Three obligations on the plan itself, all from the 2.6-first-act rejections:
+
+1. **The plan message is a decision list, not the work.** What the human reads is a short message:
+   the parts table (id, window, placement, one line each) and the numbered decisions with a
+   recommendation per decision. `PLAN.md` rides as an attachment for depth. A 140-line wall is
+   working material; a human who cannot read the plan cannot decide, and an unreadable gate is no
+   gate. If the human says "I can't comprehend this", the failure is the format, not the human.
+2. **The plan passes an independent craft review before the human sees it.** A fresh reviewer agent
+   reads `PLAN.md` + the cutsheet and rules SEND / DO NOT SEND against: does each part convey its
+   meaning without words; does the hook strain; is the narrator unobstructed (measured zone, not
+   layout intuition); does every cue sit inside its own part (`cue_gate.py`); does every anchor
+   clear furniture (`zones.json` furniture boxes). Fix or re-review before sending. On 2.6 v2 the
+   internal review ran after drafting and its verdict (13 findings) was applied before the human
+   ever saw the document; v1 went to the human with none of this.
+3. **The plan validates mechanically first**: `cue_gate.py` (cues real, inside their windows) and
+   `validate_cutsheet.py` must both exit 0 before the plan message is sent. A plan whose part
+   misses its spoken cue renders nothing and errors nowhere; catching it at sign-off is the whole
+   point of cue-locked parts.
 
 ## Validate the plan with a script before the build step ever sees it
 
@@ -205,6 +249,14 @@ over everything. Lock the parts one at a time.
    chip in the upper third and the style file says chips sit under the chin, that is a conflict to
    **flag**, not a decision to make quietly. Following the more recent instruction is recency bias,
    not judgment.
+9. **The narrator's face is not a canvas.** An overlay's ink is gated on its own render against the
+   subject columns of its footage window AND the measured furniture boxes
+   (`check_parts.py --base --furniture`; 2026-12-10, 2.6-first-act: two review passes checked card
+   internals and never asked what the cards covered). Panel drop shadows count as ink: keep the
+   bottom margin.
+10. **Zero words by default.** On-screen text budget is `style.json graphics.textBudget`: spoken
+    digits plus human-approved card copy, nothing else; units are icons. A part that needs a word
+    label to convey its meaning gets its picture rebuilt (2.6-first-act v1).
 
 ## Generating assets mid-edit
 
@@ -310,6 +362,55 @@ Four more in the same family: valid markup, clean lint, and the wrong picture.
   restore the authored hidden state on every seek. Put `opacity:1` in the destination
   too. The linter catches this as `gsap_cold_seek_hidden_fromto_missing_reveal`, and
   it is worth reading rather than silencing.
+
+- **GSAP does not advance CSS tweens on SVG-attribute-backed properties under the
+  render seek.** `tl.to(path,{strokeDashoffset:...})` (style on an SVG path) sits at
+  the render-bound value for every seeked frame: the tween "runs" live in preview and
+  ships frozen. Measured 2026-12-11 on 2.6-first-act e01: a scan band that moved in
+  preview delivered MIN 1760 changed px/s. The pattern that works under seek is a
+  plain object + `onUpdate` writing the **attribute** (`path.setAttribute(...)`) as a
+  pure function of the timeline's position - same reason the counter pattern in
+  `lib.mjs` uses a proxy object with `onUpdate`. DOM transforms are fine; SVG attrs
+  are not. (2.6-first-act, four parts of dead idle motion traced to this.)
+
+- **Rotation on an SVG `<path>` with `svgOrigin` inside a SCALED viewBox corrupts
+  paired x/y.** The translate component lands at the wrong scale (probe: set −201,
+  measured +343) and the element is flung off-canvas while check passes. 2026-12-11
+  on 2.6-first-act G01: the garbage-out fly arcs vanished this way. Bake the rotation
+  into the path data at BUILD time and let GSAP do pure `x`/`y` translate; or rotate
+  an ancestor `<g>` whose viewBox is not scaled.
+
+- **Idle motion must be measured, not asserted.** An opacity shimmer between 0.88 and
+  0.94 on an already-lit element is invisible and measures as a dead frame. The gate:
+  for every pair of frames 1s apart in the part, >=8000 pixels must change at
+  threshold 30 at delivery resolution. Constant-velocity geometry (a travelling glow
+  band, a scrolling dash carrier, a breathing scale) clears it; sub-threshold opacity
+  tweens do not. Ship the per-part MIN number, not a screenshot.
+
+- **A clip-path wipe exit can leave a residue row on the final frame.** `inset(100%
+  0 0 0)` collapses to a sub-pixel bottom-border sliver that encodes as a stray line
+  (2.6-first-act e02/r01/m01, reviewers all flagged the grey line). If the last frame
+  must be clean, exit with a plain opacity fade ending at D instead of a wipe.
+
+- **Panel-foreground lookup takes the PART id, not the child element id.** A helper
+  that colors art via the panel's class (`fg(id)` / `panels.json` keyed by part id)
+  gets the WRONG color when called with a generated child id: every chip unit icon
+  came out ink-on-ink because `ic()` passed `chip1-r0-i216` to `F()`. Pass the part id
+  down (2.6-first-act, BLOCKER caught only by frame review).
+
+- **A count-up slot that omits its target silently renders 0.** Counters driven by a
+  `{v: undefined}` proxy with the number taken from a per-slot object: pushing
+  `{count: item}` where the build meant `{count: item.count}` leaves the slot at 0
+  for the whole part, lint-clean, and the card reads "0 / 0K". Every count slot must
+  carry `count: <number>` plus prefix/suffix/sep at the ITEM level, and the end frame
+  must be frame-pulled and read once ("50,000 / 21,000", not "0 / 0K").
+  2.6-first-act shipped two chips at zero this way.
+
+- **Shared art helpers that stamp `id` into a root `<svg id=...>` must never be
+  called with the PART id.** `lossCurve(id)` bakes the argument into the svg id;
+  calling it with the part id collides with the composition root and the timeline
+  binds to the wrong element. Pass a unique sub-id (`"l01-lc"`), same discipline as
+  every generated child id.
 
 - **Never position text character by character.** Laying out per-character spans at a
   fixed advance width (`size * 0.615`) breaks the font's real metrics: Satoshi
@@ -732,6 +833,10 @@ was work whose inputs had not changed:
   identity, script hash) and are skipped when the key matches and the frame count is right.
 - **The review proxy is optional** and encodes alongside the audio step. The two composite
   gates run in parallel.
+- **Fire independent steps and keep working.** Part renders, the demo scene, the OCR pass, the
+  panel measurement and the screen splice share no inputs: start them together and author the next
+  artifact while they run. Interleaving think-render-think serializes work that was never
+  dependent. (2.2-learning-chaos retrospective, 2026-11-14.)
 
 What remains every time is the real work: the composite (~10 min at 4K), the gates and the mix.
 When the demo spec changes, the demo scene (~7 min) as well.
@@ -768,9 +873,108 @@ path. Every round re-ran the rest in full:
 Target: a one-graphic fix in 5-8 minutes. **Measured on 01-robotics-as-de (2026-10-17): 2 min 7 s**
 for one part (g21): render 16s, windowed composite + stream-copy splice (30,082 untouched frames
 packet-identical) 81s, windowed gates 2s, audio re-mux + verify_cut 29s. The chain is
-`graphics-build/rebuild.sh` + `assemble.py` on that job; `FULL=1` forces a whole pass (~15 min of
-composite and gates after the renders). Keyframes are forced at every layer boundary with no
-B-frames, which is what makes the stream-copy splice exact.
+`rebuild.sh` + `assemble.py` (canonical copies in `.claude/skills/graphics/scripts/`); `FULL=1`
+forces a whole pass (~15 min of composite and gates after the renders). Keyframes are forced at
+every layer boundary with no B-frames, which is what makes the stream-copy splice exact. A full
+chain run (all 26 parts stale, from scratch) measured 191s on 2.5-robotics-dq (2026-12-02): the
+numbers above are for the *stale one part* path the chain exists to serve.
+
+**Copy `rebuild.sh` + `assemble.py` + `render.sh` + `verify_composite.py` + `make_previews.py` +
+`check_parts.py` + `copy_table.py` from `.claude/skills/graphics/scripts/` at graphics setup,
+before the first build, and put every fix after the first through it.** Do not copy them from a
+previous job: jobs drift (2.5's `verify_composite.py` grew a frame-grid seek fix that 2.1's copy
+never got; a sibling copied forward would have re-imported the false-FAIL gate). The skill folder
+is the single canonical home; a fix that survives a job gets written back there. On
+2.2-learning-chaos (2026-11-14) the chain was rebuilt mid-job on day three; the fix rounds before
+it paid full-chain prices, and most of the job's excess wall time was those rounds. The chain is a
+starting condition now, not an optimization to reach for when rounds start hurting.
+
+### Layer freeze after the graphics sign-off (2.2-learning-chaos retrospective)
+
+The screen inset was added after the graphics were built, on the next-to-last day, and re-touched
+composition work across the timeline. **The set of composited layers is decided at the graphics
+sign-off and frozen there.** Any later addition (an inset, a new overlay track, a B-roll layer) is
+a change request: state its cost in affected windows and re-runs, and get the human's go before
+building it. A quiet layer is how a signed-off pass stops being signed off.
+
+### 2.5-robotics-dq: the chain delivered; SETTING IT UP was the cost (2026-12-03 postmortem, branch `speedups-2p2-retro`)
+
+The 2.2 retro told the next video to copy the chain at setup and use it for every fix. On
+2.5-robotics-dq that was done and the chain worked as designed. The measured record:
+
+- **Post-sign-off full chain (rule 13, ran once): 191s**, EXIT 0. Demo key match reused the
+  14442f scene (a ~15 min render, skipped every single chain run all job); all 24 renders
+  fresh; step 3 "no layer changed" (the layer freeze held); gates carried; audio planned,
+  mixed (two-pass loudnorm, -14.2 LUFS), verify_cut PASS. Pre-branch baseline for this step
+  was ~38 min (05-agent-swarm: 17 rounds x 38 min).
+- **The failed first run cost 487s** and died on the *gate*, not the pipeline:
+  `verify_composite.py`'s off-grid `-ss` seek grabbed the neighbouring frame and false-FAILed
+  a perfect composite (475.50 vs layer 1.560; frame-number recheck said 0.158 all along).
+  The fix (seek one quarter frame before the grid instant) is in the canonical copy.
+- **Where the session's time actually went: chain setup, not chain runs.** Two runs died on
+  files that existed only inside some previous job's folder (`push.py`, `plan_audio.py`,
+  `mix_audio.py`), one on the PATH `python3` having no PIL (step 4), one on the cold `~/.npm`
+  stalling `npx hyperframes`. The 2.2 retro's own tool-shelf rule was followed, but the shelf
+  had no address: "copy from a past job" meant a search-and-guess round per file per job.
+  **This commit moves every canonical script to `.claude/skills/<stage>/scripts/` and the
+  recurring art (humanoid, SO-101 arm, brain-in-jar LLM/agent) to
+  `.claude/skills/graphics/components/`.** New jobs copy from the skill folder only. Never
+  copy scripts from a sibling job: the two `verify_composite.py` copies had already drifted
+  (the fixed one in 2.5, the buggy one in 2.1), which is how a fix gets un-fixed.
+- What is left in the chain is honest work: two-pass loudnorm on 19 minutes of audio,
+  verify_cut's rule-11 re-transcription, and the composite itself when a layer actually
+  changed. Do not optimize those away; gate them so they run only when their inputs change,
+  which rebuild.sh now does (step 5 is keyed on the plan inputs + style + sfx files).
+
+## The tool shelf: never rebuild what a past job already wrote
+
+Past jobs leave reusable, rule-12 tools. The canonical copies live in this skill's `scripts/`
+folder; copy them into the new job's `graphics-build/` at setup, adapt in place, do not rewrite:
+
+| Need | Tool, and where it lives |
+|---|---|
+| Face position for framing/crops | `scripts/face_position.py` |
+| Panel luma under each card box | `scripts/measure_panels.py` |
+| OCR the screen for punch-in timing | `scripts/screen_ocr.py` |
+| Cut screen clips on the base segments | `scripts/splice_screen.py` |
+| Checkpoint preview clips | `scripts/make_previews.py` |
+| Copy table for the checkpoint | `scripts/copy_table.py` |
+| Incremental chain | `scripts/rebuild.sh` + `scripts/assemble.py` (see above) |
+| Composite gate | `scripts/verify_composite.py` (frame-grid seek: never re-add an off-grid `-ss`) |
+| Final-cut gate | `scripts/verify_cut.py` |
+| Demo scene + tracked inset | `scripts/demo_scene.py` + `scripts/make_demo_spec.py` (never hand-type crops) |
+| Part self-check | `scripts/check_parts.py` (with `--base` for the subject-occlusion gate and `--furniture furniture.json` for wall furniture; run both on every face-time build) |
+| Plan-time cue lock | `scripts/cue_gate.py` (every part carries measured `cues`; the plan fails if a cue has no word or misses its window) |
+| Push/copy verification | `scripts/push.py` |
+| Audio plan + mix | `.claude/skills/finishing/scripts/plan_audio.py` + `mix_audio.py` |
+| Zone measurement | `styles/measure_zones.py` |
+| Concept scan | `styles/scan_concepts.py` |
+
+Every tool takes its inputs as arguments and asserts what it read (hard rule 12). A tool worth
+keeping after a job gets copied into the owning skill's `scripts/` folder or `styles/`, with the
+table above updated, **and the copy in the skill is the one later jobs copy from, so write the fix
+back there, not just into the job that found it**. Ad hoc one-off probes (`hum.mjs`,
+`cues-probe.mjs` on 2.2) stay disposable; the moment one proves reusable it joins this shelf.
+Mid-job tool authoring is a hidden round: it costs a writing round plus a debug round, on top of
+the work it was meant to speed.
+
+## The component library: recurring art lives in one place
+
+`.claude/skills/graphics/components/` holds the shared build modules. Copy the folder into
+`graphics-build/` at setup and import from it; a component that gets better on a job gets written
+back here (same write-back discipline as the scripts):
+
+| Module | What it gives you |
+|---|---|
+| `lib.mjs` | colours **read from `brand.md`** (never hardcode hex, colour-tokens contract), head/tail/emit, wipeUp/wipeDown, cueIn/cue, ZONE/PANELS, textBox, assertClear/assertCentred, zoomItem, `robot` rig family, `brainInJar(id,l,t,scale,limbs)` (jar brain: `limbs=false` is the LLM analogy, `true` bolts on arms and legs for the agent analogy), `BRAIN_SIMPLE` |
+| `art.mjs` | high-fidelity SVG line art with `pathLength="1"` draw-on (brain, jar, limbs, circuits, docs) |
+| `hum.mjs` | the series ROBOT humanoid (`humanoid`, `HUM` pivots for rigging, `humIdle`). Animate with `svgOrigin`, never `transformOrigin`; idle intervals must not overlap gesture tweens |
+| `so101.mjs` | the SO-101 arm in line art, two variants: `so101` (full rigged `<svg>`, rotate `#id-u` about [91,188] and `#id-f` about [91,84]) and `so101Glyph` (compact `<g>` fragment for cards and chips) |
+
+The humanoid, both brains and the SO-101 shipped on multiple jobs from per-job copies that drifted;
+they are exactly the art a new video will want again. New jobs import them, and the moment a job
+improves one (a better visor, a new limb pose), the improvement is written back to the component
+folder as part of closing out the job (hard rule 9 applies to art as much as to styles).
 
 ## Linter and workflow notes
 
@@ -795,6 +999,16 @@ caught once is a fix. Caught at the end it is a rebuild.
 After the plan is approved and every part is built, **stop before the full chain** (demo scene,
 composite, gates, mix). Put all of the following in front of the human in one message, and wait for
 their sign-off. Human decision, 2026-09-30 (05-agent-swarm retrospective).
+
+**When the human explicitly waives this checkpoint** (2026-12-10, 2.6-first-act: "no more previews
+and no more gates for me to check, just race to the end ... but make sure you do thorough quality
+checks"): the checkpoint is **relocated, not deleted**. Every item below still runs, internally, and
+nothing ships until it passes: parts are built and gated (`check_parts.py --base --furniture`), the
+copy table is produced and audited against `graphics.textBudget`, measured checks run with numbers
+on record, and the composition review runs on preview clips rendered anyway, in a sub-agent per
+rule 6, with every finding fixed or escalated before the final render. The waiver is for that one
+video, never carried forward as a default: rule 13 resumes with the next job unless a fresh
+instruction waives it again. A race to the end that skips its own review is how 2.6 v1 shipped.
 
 1. **The preview clips, one file per part.** Every part rendered over its real footage window at
    1080p, as its own clip (`previews/<part>.mp4`), never one long reel:
@@ -831,6 +1045,14 @@ their sign-off. Human decision, 2026-09-30 (05-agent-swarm retrospective).
    Every finding is fixed or escalated before the human sees the clips.
 5. **Fix, re-render the affected parts, repeat** until the human signs off. Iterate on a part in
    a single-part preview, never through the chain (hard rule 14).
+
+   **One round means one complete ledger.** When review feedback arrives, write every finding into
+   `checkpoints/fix-round-<n>.md` first: each item, its severity, its fix, its cost. Fix the whole
+   ledger, then re-present once. Partial fixes answered by new reactions are how one review becomes
+   three rounds: on 2.2-learning-chaos the thumbnail card burned three rounds because each rejection
+   answered one complaint and surfaced the next. A rejected concept does not get polished, it gets a
+   new brief: ask for it with two or three cheap candidate compositions to pick from, never a
+   finished card to react to.
 
 Only then run the full chain, once. What remains for the full-cut review is what only shows in
 context: hold lengths, pacing against speech, the audio. Those fixes go through the incremental

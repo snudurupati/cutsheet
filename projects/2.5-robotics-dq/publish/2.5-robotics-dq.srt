@@ -1,0 +1,1841 @@
+1
+00:00:00,145 --> 00:00:03,286
+Program testing can be an effective way of
+showing bugs,
+
+2
+00:00:04,686 --> 00:00:06,147
+but hopelessly inadequate
+
+3
+00:00:06,727 --> 00:00:07,947
+for showing their absence.
+
+4
+00:00:08,947 --> 00:00:09,647
+Dijkstra
+
+5
+00:00:10,127 --> 00:00:13,668
+said this in his 1972 Turing Award
+lecture.
+
+6
+00:00:14,410 --> 00:00:15,991
+Let's mull it over for a second.
+
+7
+00:00:16,732 --> 00:00:17,432
+What does it mean?
+
+8
+00:00:18,159 --> 00:00:20,281
+You can run every test imaginable
+
+9
+00:00:20,921 --> 00:00:22,602
+and identify bugs in your program,
+
+10
+00:00:23,363 --> 00:00:25,424
+but there is no one single test
+
+11
+00:00:26,044 --> 00:00:26,845
+that can tell you
+
+12
+00:00:27,586 --> 00:00:30,087
+that your program is 100% accurate.
+
+13
+00:00:30,860 --> 00:00:32,122
+A green testing suite
+
+14
+00:00:32,682 --> 00:00:37,029
+just means that nothing failed, but
+doesn't really tell you if your code is
+
+15
+00:00:37,089 --> 00:00:37,789
+really safe.
+
+16
+00:00:39,206 --> 00:00:41,248
+And that's exactly what I was trying to
+solve
+
+17
+00:00:41,949 --> 00:00:42,689
+over last week
+
+18
+00:00:43,370 --> 00:00:46,653
+in my physical data AI architect journey.
+
+19
+00:00:47,353 --> 00:00:48,053
+So
+
+20
+00:00:48,334 --> 00:00:49,215
+I built a profiler.
+
+21
+00:00:49,695 --> 00:00:50,836
+I downloaded a bunch of
+
+22
+00:00:51,396 --> 00:00:55,360
+community data sets and also generated my
+own simulated data sets.
+
+23
+00:00:55,501 --> 00:00:58,984
+And I wrote a profiler which tells me if
+the data set is accurate enough.
+
+24
+00:01:00,245 --> 00:01:03,207
+But that doesn't tell me if the data set
+is conducive
+
+25
+00:01:04,262 --> 00:01:06,824
+for training a new robot policy because
+
+26
+00:01:07,565 --> 00:01:10,347
+a policy hones in on noise and a noisy
+data set
+
+27
+00:01:11,608 --> 00:01:13,510
+will generate a noisy policy.
+
+28
+00:01:14,341 --> 00:01:15,041
+So
+
+29
+00:01:15,301 --> 00:01:16,001
+this week,
+
+30
+00:01:16,321 --> 00:01:19,802
+I spent some time building some quality
+metrics
+
+31
+00:01:20,622 --> 00:01:22,503
+to identify if I could
+
+32
+00:01:23,363 --> 00:01:25,443
+rate a dataset to see how conducive
+
+33
+00:01:26,104 --> 00:01:28,391
+it can be for a policy training.
+
+34
+00:01:28,451 --> 00:01:32,032
+You might ask, hey, you know, datasets
+usually ship with success metrics.
+
+35
+00:01:32,752 --> 00:01:34,013
+Why not just use them?
+
+36
+00:01:34,153 --> 00:01:37,213
+My experience in all the community
+datasets that I've used,
+
+37
+00:01:37,773 --> 00:01:41,662
+that either the success labels are not
+reliable they're completely absent.
+
+38
+00:01:42,382 --> 00:01:47,044
+Even in some of the datasets I simulated,
+I inadvertently forgot to include the
+
+39
+00:01:47,084 --> 00:01:47,784
+success labels
+
+40
+00:01:48,824 --> 00:01:50,105
+or I didn't label them manually.
+
+41
+00:01:50,545 --> 00:01:51,245
+So
+
+42
+00:01:51,385 --> 00:01:53,826
+in conclusion, success labels are not
+reliable.
+
+43
+00:01:54,026 --> 00:01:56,067
+They may or may not exist all the time.
+
+44
+00:01:56,807 --> 00:01:59,128
+And that's why I try to devise
+
+45
+00:02:00,529 --> 00:02:05,071
+some metrics that could tell me the
+quality, give me a score for how good a
+
+46
+00:02:05,111 --> 00:02:05,931
+given dataset is.
+
+47
+00:02:06,747 --> 00:02:08,008
+So how did I do it?
+
+48
+00:02:08,448 --> 00:02:12,175
+So if you look at my last week's or the
+previous week's demos,
+
+49
+00:02:12,778 --> 00:02:16,215
+I ran a few things, calculated IQR
+variants,
+
+50
+00:02:17,156 --> 00:02:18,417
+and then identified outliers.
+
+51
+00:02:18,737 --> 00:02:20,658
+And once I went and opened
+
+52
+00:02:21,259 --> 00:02:22,039
+those episodes
+
+53
+00:02:22,900 --> 00:02:23,600
+in Rerun,
+
+54
+00:02:24,672 --> 00:02:26,294
+you could use foxglove for that too
+
+55
+00:02:27,049 --> 00:02:31,014
+what i identified is some data sets were
+really defective they were either frozen
+
+56
+00:02:31,134 --> 00:02:33,277
+or didn't do anything and some were not
+really
+
+57
+00:02:33,357 --> 00:02:34,057
+outliers
+
+58
+00:02:34,619 --> 00:02:38,311
+so my point being that whether whether
+data set is good or not
+
+59
+00:02:39,212 --> 00:02:41,453
+in spite of even having success labels,
+
+60
+00:02:42,693 --> 00:02:43,834
+the data is already in there.
+
+61
+00:02:43,914 --> 00:02:47,921
+So if you look at the action column, all
+the timestamps that gives you a lot of
+
+62
+00:02:47,961 --> 00:02:50,417
+info that can help you identify if
+
+63
+00:02:50,457 --> 00:02:51,457
+a dataset is good or not.
+
+64
+00:02:51,617 --> 00:02:56,039
+But I can't always eyeball all the 10,000
+episodes in my dataset.
+
+65
+00:02:56,499 --> 00:02:58,259
+And that's why I designed this process.
+
+66
+00:02:59,074 --> 00:03:04,157
+to run it through a program so it can tell
+me or give me a rating or a score on the
+
+67
+00:03:04,177 --> 00:03:04,877
+dataset.
+
+68
+00:03:05,331 --> 00:03:09,588
+So what did I noticed in the Rerun
+actually, Three things stood out when the
+
+69
+00:03:09,628 --> 00:03:10,448
+datasets were bad.
+
+70
+00:03:11,509 --> 00:03:16,032
+First thing, the robot freezes or sends
+the same action over and over again.
+
+71
+00:03:16,412 --> 00:03:19,528
+That means a frozen demo has higher idle
+time.
+
+72
+00:03:19,548 --> 00:03:23,397
+So idle time could be an indicator of the
+quality of the dataset.
+
+73
+00:03:24,187 --> 00:03:28,950
+Also, if the robot is sending a new action
+in the action space every time and the
+
+74
+00:03:28,990 --> 00:03:30,371
+robot keeps jumping from
+
+75
+00:03:30,979 --> 00:03:31,679
+point to point,
+
+76
+00:03:32,340 --> 00:03:33,260
+let's call it jitter,
+
+77
+00:03:33,895 --> 00:03:34,861
+that also indicates
+
+78
+00:03:35,575 --> 00:03:38,397
+set or that particular episode is no good.
+
+79
+00:03:38,857 --> 00:03:39,557
+So
+
+80
+00:03:39,758 --> 00:03:43,861
+looking at idle times, I can also identify
+if you know, the data set is bad.
+
+81
+00:03:44,581 --> 00:03:48,544
+And finally, any timing mismatches, any
+dropped frames also gives us insights
+
+82
+00:03:49,427 --> 00:03:51,906
+into, you know, an episode being bad.
+
+83
+00:03:52,626 --> 00:03:54,206
+So I use these three things
+
+84
+00:03:55,247 --> 00:03:57,634
+to devise six metrics which
+
+85
+00:03:58,475 --> 00:04:01,595
+tell me an indication of, you know, what's
+going on with the data sets.
+
+86
+00:04:01,835 --> 00:04:03,316
+So what are those six metrics?
+
+87
+00:04:04,136 --> 00:04:06,257
+The six metrics are idle fraction.
+
+88
+00:04:07,071 --> 00:04:11,892
+How often does a robot take the same
+action over and over again or whether if
+
+89
+00:04:11,932 --> 00:04:12,632
+it's frozen?
+
+90
+00:04:13,280 --> 00:04:13,980
+Jerk.
+
+91
+00:04:14,441 --> 00:04:16,722
+Again, you know, jerkiness, let's call it.
+
+92
+00:04:17,283 --> 00:04:21,786
+However, a command jumps from one frame to
+another frame.
+
+93
+00:04:22,186 --> 00:04:26,876
+This I saw in the random policy where, you
+know, each action was jumping from frame
+
+94
+00:04:26,916 --> 00:04:27,616
+to frame.
+
+95
+00:04:28,125 --> 00:04:29,045
+Jerk normalized.
+
+96
+00:04:29,666 --> 00:04:34,357
+So we need to take the jerk column and
+normalize it because an action is not seen
+
+97
+00:04:34,417 --> 00:04:35,117
+given the task.
+
+98
+00:04:35,177 --> 00:04:40,408
+Like in Push-T the action gives you
+coordinates in the coordinate space, x and
+
+99
+00:04:40,488 --> 00:04:41,079
+y values.
+
+100
+00:04:41,129 --> 00:04:41,820
+But
+
+101
+00:04:41,870 --> 00:04:47,728
+in a SO-101, the same action is, is, you
+know, degrees of movement for a joint in
+
+102
+00:04:47,788 --> 00:04:48,488
+radiance,
+
+103
+00:04:49,080 --> 00:04:50,431
+So I can't use the same
+
+104
+00:04:51,004 --> 00:04:52,486
+value for different tasks.
+
+105
+00:04:52,506 --> 00:04:53,727
+So it needs to be normalized.
+
+106
+00:04:53,927 --> 00:04:56,810
+And that's why I have a column, a metric
+called jerk normalized.
+
+107
+00:04:57,439 --> 00:04:58,500
+Finally, I have path length.
+
+108
+00:04:59,242 --> 00:05:03,733
+which tells me how far the, you know,
+robot traveled or the arm or
+
+109
+00:05:04,334 --> 00:05:06,196
+whatever you have in consideration
+traveled
+
+110
+00:05:07,097 --> 00:05:07,958
+for a given command.
+
+111
+00:05:08,725 --> 00:05:12,113
+And finally, the penultimate metric is
+timestamp mismatch.
+
+112
+00:05:13,173 --> 00:05:14,128
+So frames which
+
+113
+00:05:14,788 --> 00:05:20,123
+have mismatches in their frame number,
+timestamp mismatches between the video and
+
+114
+00:05:20,143 --> 00:05:20,904
+the actual frame,
+
+115
+00:05:21,237 --> 00:05:24,985
+then that tells me something, that
+something is frozen with the robot.
+
+116
+00:05:25,005 --> 00:05:26,346
+And finally, any dropped frames
+
+117
+00:05:27,073 --> 00:05:29,154
+in the frame sequence also gives us
+information.
+
+118
+00:05:29,214 --> 00:05:30,195
+So these six metrics
+
+119
+00:05:31,436 --> 00:05:32,136
+I took them
+
+120
+00:05:32,597 --> 00:05:35,118
+and then I built three parameters out of
+them.
+
+121
+00:05:35,978 --> 00:05:36,678
+Because
+
+122
+00:05:36,959 --> 00:05:39,160
+earlier, if you notice, I observed three
+things, right?
+
+123
+00:05:39,603 --> 00:05:40,303
+Whether
+
+124
+00:05:40,860 --> 00:05:44,042
+the robot is frozen, how jittery or jerky
+the motion is,
+
+125
+00:05:44,882 --> 00:05:47,383
+and then timestamp mismatches and dropped
+frame.
+
+126
+00:05:47,403 --> 00:05:51,785
+So I designed three parameters called idle
+parameter, smoothness, and integrity.
+
+127
+00:05:52,506 --> 00:05:56,207
+So I take these six metrics and then I
+calculate these three parameters to
+
+128
+00:05:56,247 --> 00:05:57,228
+calculate a final score.
+
+129
+00:05:57,985 --> 00:06:02,728
+But again, like in classic ML, not all
+parameters carry equal weight.
+
+130
+00:06:02,949 --> 00:06:04,810
+That means they don't carry equal
+importance.
+
+131
+00:06:04,850 --> 00:06:09,569
+Like in this case, if, if a robot is is
+frozen, sometimes it's okay because maybe
+
+132
+00:06:09,589 --> 00:06:11,070
+the robot is sitting there and
+
+133
+00:06:11,090 --> 00:06:12,211
+calculating the next best
+
+134
+00:06:13,137 --> 00:06:14,779
+value, or maybe there is some network
+delay.
+
+135
+00:06:14,799 --> 00:06:16,560
+So that's fine sometimes from time to
+time.
+
+136
+00:06:17,302 --> 00:06:19,309
+But smoothness is a bigger integrator.
+
+137
+00:06:19,389 --> 00:06:22,671
+If the motion is very jerky, that means,
+you know, the robot is not performing the
+
+138
+00:06:22,711 --> 00:06:25,613
+task properly, So in this case, I
+
+139
+00:06:25,793 --> 00:06:30,149
+took these parameters and gave them a
+weight in, in, in order of importance or
+
+140
+00:06:30,189 --> 00:06:31,850
+priority as to, you know, how much
+
+141
+00:06:31,890 --> 00:06:32,910
+does it affect my training.
+
+142
+00:06:33,711 --> 00:06:38,915
+And in the final step, I take these
+weighted sums for each parameter, sum it
+
+143
+00:06:38,995 --> 00:06:39,956
+up, and then finally
+
+144
+00:06:39,976 --> 00:06:40,676
+calculate
+
+145
+00:06:41,103 --> 00:06:41,964
+a final sum.
+
+146
+00:06:42,762 --> 00:06:44,823
+Right, so why not just do an average?
+
+147
+00:06:44,883 --> 00:06:45,783
+Why do I weight it some?
+
+148
+00:06:46,303 --> 00:06:50,885
+I actually, you know, answered that
+because some parameters carry more weight.
+
+149
+00:06:50,925 --> 00:06:54,500
+Like earlier I mentioned, a robot policy
+learns from noise.
+
+150
+00:06:54,900 --> 00:06:56,281
+And then if I have a jittery
+
+151
+00:06:57,081 --> 00:07:01,730
+data set, and that's going to influence a
+lot more than having idle times or drop
+
+152
+00:07:01,770 --> 00:07:02,470
+frames.
+
+153
+00:07:02,663 --> 00:07:06,092
+So for that reason, I weighted these
+parameters to calculate a final score.
+
+154
+00:07:06,860 --> 00:07:12,665
+But again, I did these things, calculated
+some score, weighted my datasets, and then
+
+155
+00:07:12,837 --> 00:07:13,095
+know,
+
+156
+00:07:13,145 --> 00:07:14,126
+looked at how things are.
+
+157
+00:07:14,166 --> 00:07:15,427
+And I'll show that to you in a demo.
+
+158
+00:07:15,647 --> 00:07:20,334
+But again, still, at the end of the day,
+Dijkstra still wins because a high score
+
+159
+00:07:20,394 --> 00:07:21,715
+for dataset means that nothing
+
+160
+00:07:21,775 --> 00:07:25,599
+is grossly wrong, but it does not entirely
+rule out that there is nothing wrong with
+
+161
+00:07:25,639 --> 00:07:26,339
+my dataset.
+
+162
+00:07:26,940 --> 00:07:30,264
+So in spite of having the score, let's say
+if I have
+
+163
+00:07:30,949 --> 00:07:35,531
+10,000 data sets that I'm trying to use
+for my training, I can rule out maybe 60%
+
+164
+00:07:35,571 --> 00:07:36,952
+of them as being bad
+
+165
+00:07:36,992 --> 00:07:39,973
+data set, but even the rest of them which
+have gotten higher score,
+
+166
+00:07:40,633 --> 00:07:44,495
+I need to still go look at a few things to
+make sure from a human point of view, do a
+
+167
+00:07:44,555 --> 00:07:46,636
+human review to make sure the data set
+
+168
+00:07:46,836 --> 00:07:47,576
+is still good.
+
+169
+00:07:48,317 --> 00:07:52,919
+So with that said, let me open up the code
+and show you how exactly I went about
+
+170
+00:07:53,119 --> 00:07:54,040
+scoring my data sets.
+
+171
+00:07:55,598 --> 00:07:57,600
+So here I have my trusty VS Code.
+
+172
+00:07:59,501 --> 00:08:01,723
+I'm assuming you guys can see my screen
+now.
+
+173
+00:08:03,364 --> 00:08:08,568
+So here I have my trusty VS Code, which
+I've been working on for over the past few
+
+174
+00:08:08,588 --> 00:08:09,019
+weeks.
+
+175
+00:08:09,069 --> 00:08:10,930
+I'll have this code available on GitHub.
+
+176
+00:08:10,990 --> 00:08:12,851
+And if you're looking for this particular
+episode,
+
+177
+00:08:13,592 --> 00:08:15,393
+just go look for the Week 5 notebooks.
+
+178
+00:08:16,094 --> 00:08:17,255
+I call it Quality Scores.
+
+179
+00:08:18,328 --> 00:08:21,389
+And I mentioned earlier, right, I
+calculated six metrics
+
+180
+00:08:22,169 --> 00:08:23,569
+and then three parameters out of it
+
+181
+00:08:24,169 --> 00:08:25,330
+and pro given them weights.
+
+182
+00:08:25,610 --> 00:08:27,110
+And that's how I calculate the final
+score.
+
+183
+00:08:27,843 --> 00:08:29,858
+So these are written helper functions.
+
+184
+00:08:29,938 --> 00:08:30,718
+If I go to
+
+185
+00:08:31,478 --> 00:08:33,638
+this folder called paida,
+
+186
+00:08:34,459 --> 00:08:39,346
+which means physical AI data architect,
+and there is metrics.py, which has all
+
+187
+00:08:39,366 --> 00:08:40,626
+these metrics that I mentioned,
+
+188
+00:08:40,686 --> 00:08:44,407
+which are calculated from the data set,
+essentially from the action and
+
+189
+00:08:44,487 --> 00:08:45,187
+timestamps.
+
+190
+00:08:46,188 --> 00:08:46,888
+So I
+
+191
+00:08:46,971 --> 00:08:48,372
+action path length,
+
+192
+00:08:49,793 --> 00:08:54,336
+timestamp mismatches, dropped frames,
+success flag, action scale,
+
+193
+00:08:55,157 --> 00:08:55,687
+right?
+
+194
+00:08:55,737 --> 00:08:56,478
+So these metrics,
+
+195
+00:08:57,199 --> 00:09:00,146
+and I use these metrics to calculate my
+parameters,
+
+196
+00:09:00,847 --> 00:09:01,547
+which are
+
+197
+00:09:02,182 --> 00:09:02,882
+idle score,
+
+198
+00:09:03,363 --> 00:09:05,225
+smoothness score, and integrity score.
+
+199
+00:09:05,865 --> 00:09:10,709
+And finally, I do weighted some of these
+things to give a final score for the
+
+200
+00:09:10,749 --> 00:09:11,810
+entire dataset.
+
+201
+00:09:13,929 --> 00:09:16,890
+So let me make sure I'm connected to my
+local
+
+202
+00:09:17,670 --> 00:09:19,151
+virtual environment, which I am.
+
+203
+00:09:19,431 --> 00:09:24,440
+And then the first step is to just, you
+know, I'm still using PySpark works well.
+
+204
+00:09:24,860 --> 00:09:28,121
+I don't need any low latency for this
+particular use case.
+
+205
+00:09:28,201 --> 00:09:29,982
+I don't need to fall back on folders or
+
+206
+00:09:30,582 --> 00:09:31,282
+DuckDB.
+
+207
+00:09:31,342 --> 00:09:35,843
+PySpark is fine enough running on my
+MacBook Pro, and I've allotted 16 GB of
+
+208
+00:09:35,863 --> 00:09:36,563
+memory
+
+209
+00:09:37,164 --> 00:09:38,404
+for this job, though
+
+210
+00:09:38,964 --> 00:09:40,845
+I may not necessarily need all 16 gigs.
+
+211
+00:09:42,836 --> 00:09:45,157
+So let me start the Spark process.
+
+212
+00:09:46,577 --> 00:09:47,298
+Everything looks good.
+
+213
+00:09:47,698 --> 00:09:49,518
+And then here I'm using three data sets,
+right?
+
+214
+00:09:49,538 --> 00:09:53,027
+So I have two community data sets for the
+SO-101 arm.
+
+215
+00:09:54,703 --> 00:09:59,105
+So these are from the community from
+Hugging Face datasets and the one which is
+
+216
+00:09:59,205 --> 00:10:00,305
+Push-T underscore sim.
+
+217
+00:10:00,325 --> 00:10:06,648
+This was the one I calculated in week 3,
+which has like 100 random episodes and 50
+
+218
+00:10:07,128 --> 00:10:11,858
+episodes, you know, which I simulated
+using the, you know, community diffusion
+
+219
+00:10:11,898 --> 00:10:12,268
+policy.
+
+220
+00:10:12,318 --> 00:10:15,079
+So these are the simulated ones and the
+other two are community ones.
+
+221
+00:10:15,999 --> 00:10:17,320
+So I'm using all three of them.
+
+222
+00:10:18,700 --> 00:10:23,049
+And then I already talked about the
+metrics idle, frac, jerk, jerk norm, path
+
+223
+00:10:23,069 --> 00:10:23,769
+length,
+
+224
+00:10:23,969 --> 00:10:28,071
+timestamp, mismatch, dropped frames, and
+finally the success metric, which is
+
+225
+00:10:28,151 --> 00:10:29,432
+coming from the dataset itself.
+
+226
+00:10:29,892 --> 00:10:30,632
+I have it handy
+
+227
+00:10:31,418 --> 00:10:36,181
+to do some kind of testing where for a
+dataset for which I have known success, I
+
+228
+00:10:36,221 --> 00:10:37,001
+can compare
+
+229
+00:10:37,561 --> 00:10:39,962
+my quality score and see how it matches,
+right?
+
+230
+00:10:40,657 --> 00:10:43,057
+So here I'm calculating in this code,
+
+231
+00:10:43,905 --> 00:10:47,656
+the helper function I wrote to calculate
+the metrics and calculating it for the
+
+232
+00:10:47,736 --> 00:10:49,977
+entire dataset, a combination
+
+233
+00:10:49,997 --> 00:10:51,639
+of PySpark and pandas.
+
+234
+00:10:53,052 --> 00:10:54,733
+takes a few seconds doesn't take too long
+
+235
+00:10:55,893 --> 00:10:58,234
+because going through a bunch of episodes
+
+236
+00:10:58,955 --> 00:11:03,497
+and then finally this is done so it tells
+me that the Push-T has 1050 episodes
+
+237
+00:11:04,737 --> 00:11:08,799
+the hbseong has 188 and the
+
+238
+00:11:09,539 --> 00:11:12,080
+jackvial has data 120 episodes
+
+239
+00:11:13,241 --> 00:11:17,423
+and then you can see it has action dims 2
+action dims 6 so this has like two
+
+240
+00:11:18,643 --> 00:11:19,463
+degrees of freedom.
+
+241
+00:11:20,063 --> 00:11:23,064
+These two have the six degrees of freedom
+because they're different robots,
+
+242
+00:11:23,845 --> 00:11:24,545
+different tasks.
+
+243
+00:11:25,145 --> 00:11:28,026
+But again, the most important thing I
+wanted to show you is the metrics, right?
+
+244
+00:11:28,046 --> 00:11:29,186
+So I calculated the metrics
+
+245
+00:11:29,807 --> 00:11:33,008
+for all the three data sets and I just
+want to show you a sample of what it looks
+
+246
+00:11:33,048 --> 00:11:33,748
+like.
+
+247
+00:11:34,708 --> 00:11:37,809
+So here I have the idle fraction, jerk,
+norm, path_len,
+
+248
+00:11:38,449 --> 00:11:39,430
+everything normalized.
+
+249
+00:11:41,420 --> 00:11:43,582
+you know here right here so these are all
+here
+
+250
+00:11:45,023 --> 00:11:48,987
+so now that have my six quality metrics i
+want to calculate the three parameters
+
+251
+00:11:49,007 --> 00:11:51,409
+which i mentioned earlier the idle
+parameter
+
+252
+00:11:52,149 --> 00:11:52,849
+you know
+
+253
+00:11:53,350 --> 00:11:54,158
+so the way i
+
+254
+00:11:55,099 --> 00:11:57,601
+weight this you know normalize this is
+
+255
+00:11:59,402 --> 00:12:02,265
+it gets you know full score if at least
+
+256
+00:12:03,542 --> 00:12:04,322
+I mean, if
+
+257
+00:12:05,163 --> 00:12:06,083
+it gets a full score
+
+258
+00:12:06,804 --> 00:12:07,504
+until
+
+259
+00:12:07,684 --> 00:12:10,665
+more than half of your frames are
+repeating, so 50% of my frames are
+
+260
+00:12:10,705 --> 00:12:11,786
+repeating, it gets a zero,
+
+261
+00:12:12,833 --> 00:12:13,533
+you know,
+
+262
+00:12:13,753 --> 00:12:15,219
+anything else gets the score,
+
+263
+00:12:16,520 --> 00:12:19,216
+Smoothness calculated from jerk
+normalized.
+
+264
+00:12:19,970 --> 00:12:23,773
+So it gets full marks if the jerkiness is
+zero, because it's full smoothness.
+
+265
+00:12:25,214 --> 00:12:25,914
+If the
+
+266
+00:12:26,255 --> 00:12:30,858
+jitter hits more than 5% of the action
+range, then I give it a zero score.
+
+267
+00:12:31,479 --> 00:12:33,740
+And again, noise is what the policy runs
+from.
+
+268
+00:12:33,780 --> 00:12:35,789
+So is kind of an important parameter.
+
+269
+00:12:35,809 --> 00:12:40,653
+And finally, integrity score, I calculate
+based on the timing, timestamp mismatches
+
+270
+00:12:40,693 --> 00:12:41,394
+and drop frames.
+
+271
+00:12:43,080 --> 00:12:47,442
+So once I have my quality metrics, I
+calculate the final score based on
+
+272
+00:12:47,689 --> 00:12:48,389
+weightage.
+
+273
+00:12:48,509 --> 00:12:51,304
+So the calculation would be, you know,
+
+274
+00:12:51,884 --> 00:12:54,225
+again, coming from classic ML, XA plus
+
+275
+00:12:55,826 --> 00:12:56,786
+AX plus BY
+
+276
+00:12:57,566 --> 00:12:58,767
+plus CZ.
+
+277
+00:12:59,487 --> 00:13:00,187
+So it would be
+
+278
+00:13:00,728 --> 00:13:01,648
+idle weight
+
+279
+00:13:02,728 --> 00:13:04,009
+into idle score plus
+
+280
+00:13:04,669 --> 00:13:08,331
+smoothness weight into smoothness score,
+integrity weight plus integrity score.
+
+281
+00:13:08,351 --> 00:13:09,772
+So this is how I calculate the weighted
+sum.
+
+282
+00:13:10,765 --> 00:13:13,226
+So I get the final score for the entire
+data set.
+
+283
+00:13:13,246 --> 00:13:14,527
+So let me run this.
+
+284
+00:13:15,335 --> 00:13:16,189
+And here you can see,
+
+285
+00:13:16,888 --> 00:13:17,708
+so for the
+
+286
+00:13:18,581 --> 00:13:22,850
+sim, which has 1000 random and 50
+diffusion-generated episodes, you know,
+
+287
+00:13:22,930 --> 00:13:24,691
+the idle fraction is 0.0, which is
+
+288
+00:13:24,731 --> 00:13:25,421
+good.
+
+289
+00:13:25,471 --> 00:13:26,872
+Nothing is idle.
+
+290
+00:13:27,172 --> 00:13:29,413
+The jerk, the normalized jerk is 0.8.
+
+291
+00:13:30,033 --> 00:13:31,754
+path_len is pretty good.
+
+292
+00:13:33,235 --> 00:13:37,017
+But it gets a score of 60, which makes
+sense because thousands of the episodes
+
+293
+00:13:37,057 --> 00:13:39,358
+are random, which means the data set has a
+lot of random
+
+294
+00:13:39,398 --> 00:13:41,519
+episodes, a lot of jitter, a lot of noise.
+
+295
+00:13:41,579 --> 00:13:42,279
+So
+
+296
+00:13:42,400 --> 00:13:45,522
+obviously that's not a good data set and
+the score is low.
+
+297
+00:13:45,722 --> 00:13:48,443
+So it looks like, you know, my score is
+working as designed.
+
+298
+00:13:49,404 --> 00:13:54,047
+If I look at the hbseong on one, a score
+of 98, pretty good.
+
+299
+00:13:54,427 --> 00:13:56,848
+And for the other Jack Whale one, I have a
+score of 97.
+
+300
+00:13:57,088 --> 00:14:00,297
+And these ones, like I showed you in the
+previous episode where
+
+301
+00:14:01,019 --> 00:14:05,585
+I ran them through a Rerun and did my
+parameter, my profile
+
+302
+00:14:06,860 --> 00:14:10,183
+Even though they did not have success
+metrics, those were curated data sets.
+
+303
+00:14:10,223 --> 00:14:12,245
+So they have a bunch of very good
+episodes.
+
+304
+00:14:12,305 --> 00:14:13,566
+So these data sets are good.
+
+305
+00:14:13,726 --> 00:14:15,268
+We knew them from last week.
+
+306
+00:14:15,508 --> 00:14:18,680
+And this time my tells us that the data
+sets are good.
+
+307
+00:14:19,454 --> 00:14:20,154
+So
+
+308
+00:14:21,054 --> 00:14:25,455
+out of these, let's kind of rank them and
+see which episode show, which specific
+
+309
+00:14:25,495 --> 00:14:26,715
+episodes show up on the top.
+
+310
+00:14:26,975 --> 00:14:30,956
+And I'm doing this for the one which has
+success metrics, the simulated ones.
+
+311
+00:14:31,016 --> 00:14:31,896
+So 36
+
+312
+00:14:32,596 --> 00:14:37,390
+of the episodes come in the top 50, and
+which makes sense because 50 of them are
+
+313
+00:14:37,751 --> 00:14:38,811
+generated by diffusion
+
+314
+00:14:38,831 --> 00:14:39,221
+policy.
+
+315
+00:14:39,271 --> 00:14:39,991
+So they should be good.
+
+316
+00:14:40,031 --> 00:14:41,051
+And those episodes show up
+
+317
+00:14:41,611 --> 00:14:44,932
+as the ones having the best quality score,
+which is great.
+
+318
+00:14:46,386 --> 00:14:51,105
+And then let's see, you know, the idle
+episodes, Let's see which ones come at the
+
+319
+00:14:51,165 --> 00:14:52,226
+bottom.
+
+320
+00:14:52,306 --> 00:14:53,006
+Oops.
+
+321
+00:14:53,277 --> 00:14:56,139
+And then we have a bunch of random
+episodes, you know, things which do not do
+
+322
+00:14:56,159 --> 00:14:57,240
+anything, just sit right there.
+
+323
+00:14:57,260 --> 00:15:01,743
+And those come down at the bottom, which
+also makes sense in the episodes 5, 6, 9,
+
+324
+00:15:01,783 --> 00:15:02,294
+10, 55.
+
+325
+00:15:02,344 --> 00:15:03,665
+We identified them in week 3.
+
+326
+00:15:03,785 --> 00:15:06,067
+If you haven't seen them, go back and
+check my week 3 video.
+
+327
+00:15:06,828 --> 00:15:11,319
+And then finally, you know, the timestamp
+mismatches, These are all clean data sets,
+
+328
+00:15:11,766 --> 00:15:13,347
+And then the ones which I generated
+
+329
+00:15:13,367 --> 00:15:15,209
+also should not have any dropped frames.
+
+330
+00:15:15,249 --> 00:15:16,670
+So this should come out to be zero.
+
+331
+00:15:17,330 --> 00:15:20,072
+And it looks like, you know, all the
+timing checks come back fine.
+
+332
+00:15:20,733 --> 00:15:23,456
+So let me just run a summary here for all
+datasets.
+
+333
+00:15:24,139 --> 00:15:27,520
+And then, you know, the first one with the
+90 score, the summary is generated, I can
+
+334
+00:15:27,560 --> 00:15:28,260
+save it.
+
+335
+00:15:28,600 --> 00:15:31,821
+And if I'm working through a bunch of data
+sets, I can store them.
+
+336
+00:15:32,021 --> 00:15:32,721
+And then
+
+337
+00:15:33,461 --> 00:15:36,682
+after the fact, I can pick up the ones
+which have a cutoff threshold, like I can
+
+338
+00:15:36,702 --> 00:15:37,402
+say 98
+
+339
+00:15:37,826 --> 00:15:40,223
+eight score or more and use them for
+training.
+
+340
+00:15:41,303 --> 00:15:44,323
+And finally, let's compare the three data
+sets and see what they look like.
+
+341
+00:15:44,924 --> 00:15:46,344
+And the comparison is right here.
+
+342
+00:15:47,493 --> 00:15:49,056
+Right, so that's an easy demo.
+
+343
+00:15:49,216 --> 00:15:50,759
+Again, just to summarize what I've did,
+
+344
+00:15:51,881 --> 00:15:55,186
+you know, I'm trying to identify which
+datasets are higher quality and I can use
+
+345
+00:15:55,206 --> 00:15:55,906
+them for training.
+
+346
+00:15:57,290 --> 00:15:58,920
+And what I observed is that
+
+347
+00:15:59,641 --> 00:16:00,341
+if your
+
+348
+00:16:00,742 --> 00:16:02,945
+robot stalls a lot,
+
+349
+00:16:03,646 --> 00:16:04,346
+it's frozen,
+
+350
+00:16:04,908 --> 00:16:06,991
+you know, probably the episodes are bad.
+
+351
+00:16:07,211 --> 00:16:11,210
+And the more number you have, you know,
+books like this, it will be know, equally
+
+352
+00:16:11,250 --> 00:16:11,950
+bad.
+
+353
+00:16:12,472 --> 00:16:17,338
+If a dataset is noisy, jittery, like it's
+jumping to different actions from frame to
+
+354
+00:16:17,398 --> 00:16:18,819
+frame, that also indicates
+
+355
+00:16:18,860 --> 00:16:24,100
+the dataset is not good because you know,
+the steps are not performing the final
+
+356
+00:16:24,140 --> 00:16:24,840
+goal.
+
+357
+00:16:25,102 --> 00:16:27,444
+And finally, timing mismatches and
+dropped.
+
+358
+00:16:28,493 --> 00:16:29,634
+frames are also indicated.
+
+359
+00:16:29,894 --> 00:16:31,695
+So these are the three things I took.
+
+360
+00:16:31,976 --> 00:16:34,498
+Designed six metrics, three parameters,
+weighted them
+
+361
+00:16:35,198 --> 00:16:37,420
+in the order of importance based on what
+I've seen.
+
+362
+00:16:37,891 --> 00:16:41,403
+If you disagree, let me know if I should
+weight them a different way or if I should
+
+363
+00:16:41,443 --> 00:16:43,525
+consider more parameters for my final
+score.
+
+364
+00:16:44,565 --> 00:16:45,646
+And based on these tests,
+
+365
+00:16:46,206 --> 00:16:50,148
+I calculated the scores for three known
+data sets, which I have run a profile
+
+366
+00:16:50,188 --> 00:16:52,449
+around in the previous weeks, which I've
+
+367
+00:16:52,489 --> 00:16:56,291
+kind of, you know, took them apart, looked
+what was inside, verified
+
+368
+00:16:56,877 --> 00:16:59,358
+frame to frame, if not every frame, you
+know, at least few
+
+369
+00:17:00,739 --> 00:17:01,839
+key outlier frames.
+
+370
+00:17:02,700 --> 00:17:04,841
+And then my test withstood.
+
+371
+00:17:05,816 --> 00:17:08,238
+you know, my score which did the test
+
+372
+00:17:08,799 --> 00:17:10,841
+where it kind of correlated
+
+373
+00:17:11,401 --> 00:17:12,302
+to what I've observed.
+
+374
+00:17:13,056 --> 00:17:16,839
+So next week, I'm going to run this on a
+few more datasets and finally use the
+
+375
+00:17:16,859 --> 00:17:19,101
+datasets to actually train and act policy.
+
+376
+00:17:19,857 --> 00:17:21,437
+So what this is not right.
+
+377
+00:17:21,477 --> 00:17:23,018
+So the weights are constant.
+
+378
+00:17:23,338 --> 00:17:24,298
+I pick them by hand
+
+379
+00:17:24,989 --> 00:17:27,860
+and the score is data set relative, So,
+you know,
+
+380
+00:17:28,540 --> 00:17:31,041
+again, you know, if I just take a score,
+it's not absolute.
+
+381
+00:17:31,161 --> 00:17:33,641
+It tells me if it's better than a
+different data set.
+
+382
+00:17:33,681 --> 00:17:33,831
+Right.
+
+383
+00:17:33,881 --> 00:17:35,042
+It just gives me a relative score.
+
+384
+00:17:35,805 --> 00:17:37,202
+But again, in working Dijkstra,
+
+385
+00:17:37,770 --> 00:17:38,470
+this tells me.
+
+386
+00:17:39,310 --> 00:17:43,957
+if my dataset is buggy, if it's bad, but
+it doesn't tell me if my dataset is 100%
+
+387
+00:17:43,977 --> 00:17:45,780
+pristine, right?
+
+388
+00:17:46,100 --> 00:17:47,142
+The score doesn't tell you.
+
+389
+00:17:47,282 --> 00:17:51,268
+98 does not mean that, you know, it's a
+clean dataset that I can use.
+
+390
+00:17:51,368 --> 00:17:52,970
+I still have to do some level of human
+
+391
+00:17:54,252 --> 00:17:54,952
+you know,
+
+392
+00:17:55,159 --> 00:17:55,859
+testing
+
+393
+00:17:56,400 --> 00:17:57,100
+human
+
+394
+00:17:57,420 --> 00:18:00,822
+EDA, for the lack of a better word, to
+make sure the data set is really good.
+
+395
+00:18:00,903 --> 00:18:01,603
+And also,
+
+396
+00:18:02,043 --> 00:18:03,324
+I am not a roboticist, right?
+
+397
+00:18:03,364 --> 00:18:04,225
+I'm a data engineer.
+
+398
+00:18:04,305 --> 00:18:07,787
+So I devise these tests or these scores
+based on what I've observed in the data
+
+399
+00:18:07,809 --> 00:18:08,509
+set,
+
+400
+00:18:08,975 --> 00:18:10,876
+given my data engineering pedigree.
+
+401
+00:18:11,516 --> 00:18:13,157
+So if you are from robotics, maybe,
+
+402
+00:18:13,738 --> 00:18:16,880
+or maybe eventually I'll realize when I've
+trained my policy and the policy fails
+
+403
+00:18:16,920 --> 00:18:17,620
+miserably.
+
+404
+00:18:18,621 --> 00:18:20,102
+that the score has some flaws.
+
+405
+00:18:20,370 --> 00:18:22,552
+But again, it's a good baseline for me to
+get started.
+
+406
+00:18:22,592 --> 00:18:26,642
+So instead of just doing garbage and
+garbage out, I have some way of running a
+
+407
+00:18:26,702 --> 00:18:28,713
+pipeline and a relative set of good
+
+408
+00:18:28,773 --> 00:18:30,676
+data sets that I can use for my training,
+
+409
+00:18:31,756 --> 00:18:33,597
+So like I mentioned, next week, I'll
+actually...
+
+410
+00:18:34,741 --> 00:18:35,441
+you know,
+
+411
+00:18:35,882 --> 00:18:41,144
+get some community datasets, run my
+profiler as well as my score on this
+
+412
+00:18:41,224 --> 00:18:42,344
+datasets, get
+
+413
+00:18:42,364 --> 00:18:45,006
+the ones which maybe, you know, meet a
+certain threshold
+
+414
+00:18:46,046 --> 00:18:49,147
+and then run an act policy on it and then
+see how well it performs.
+
+415
+00:18:49,427 --> 00:18:52,049
+So I'll keep you posted, keep following me
+
+416
+00:18:52,729 --> 00:18:53,609
+and I'll see you
+
+417
+00:18:54,169 --> 00:18:54,869
+next week.
+
+418
+00:18:55,010 --> 00:18:55,710
+Thank you.
+

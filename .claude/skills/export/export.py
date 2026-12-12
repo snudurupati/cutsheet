@@ -203,6 +203,18 @@ def probe_codecs(path):
     return v, a
 
 
+def probe_height(path):
+    """The delivery height of the master, for the final's name (rule 12/4): a name is a
+    claim about the file. `2160p` was hardcoded for years and would have named a 1080p
+    deliverable 2160p on any job whose source was 1080."""
+    out = _ff('ffprobe', '-v', 'error', '-select_streams', 'v:0',
+              '-show_entries', 'stream=height', '-of', 'csv=p=0', path).stdout.decode()
+    try:
+        return int(out.strip())
+    except ValueError:
+        raise SystemExit(f"cannot probe the video height of {path}; refusing to name the final")
+
+
 def verify_promoted(src, final):
     """A remux is only correct if the picture survived it untouched and the sound
     is still there. Size cannot tell you that once the container changed."""
@@ -240,6 +252,16 @@ def pick_deliverable(job, outdir, jobname, plan_path):
     A denylist of stems cannot fix this class of bug. Gating on what the plan knows can.
     """
     existing = [f for f in sorted(os.listdir(outdir)) if f.startswith(f'{jobname}-final')]
+    if not existing:
+        # A job folder renamed after it shipped (01-robotics-as-de became
+        # 2.1-robotics-as-de) leaves the deliverable record as the only true
+        # name. The prefix test alone misreads the shipped file as absent, and
+        # with the plan's output retired too, reclaim refuses to run at all.
+        dj0 = os.path.join(outdir, 'deliverable.json')
+        if os.path.exists(dj0):
+            shipped_name = json.load(open(dj0)).get('name', '')
+            if shipped_name and os.path.exists(os.path.join(outdir, shipped_name)):
+                existing = [shipped_name]
     plan = {}
     if os.path.exists(plan_path):
         plan = json.load(open(plan_path))
@@ -273,11 +295,13 @@ def pick_deliverable(job, outdir, jobname, plan_path):
             'GUESSED by mtime. audio-plan.json records no "output". Check this is right.')
 
 
-def do_reclaim(job, deliverable_mtime, apply_):
+def do_reclaim(job, deliverable_mtime, apply_, skip=()):
     """Caches, reclaimable renders and run logs. Guarded: never anything newer than the
-    deliverable, never build source. Runs on an already-promoted job too."""
+    deliverable, never build source. Runs on an already-promoted job too.
+    skip: paths main() already lists as RETIRE, so a dry run does not count them twice."""
     print("\nRECLAIM")
-    total, seen = 0, set()
+    outdir = os.path.join(job, 'outputs')
+    total, seen = 0, set(skip)
     for rel in RECLAIMABLE_DIRS + RECLAIMABLE_FILES:
         p = os.path.join(job, rel)
         if rel in seen or not os.path.exists(p):
@@ -341,6 +365,97 @@ def do_reclaim(job, deliverable_mtime, apply_):
                 print(f"      {d}/{f}")
                 if apply_:
                     os.remove(fp)
+    # ---- generic sweep: outputs/ is scratch unless the record or a keep family says otherwise ----
+    # The named lists above match by convention, and the convention drifts. Closing out
+    # 2.5-robotics-dq (2026-12-03) left 15GB behind that no list named: work-base/ (the
+    # splice cache under a name the CACHE_DIRS list never saw), _inspect/_speck-*/
+    # _box-montage*/judge-pngs-* scratch dirs, base-audio-v2..v7.wav (.wav is not a draft
+    # suffix, so even the draft sweep cannot see old audio versions), and
+    # demo-scene-oldinset.mp4.bak (.bak hides a render from DRAFT_SUFFIXES). The skill
+    # contract says --reclaim "leaves nothing behind but the record", so implement that
+    # literally: KEEP is the whitelist (resolve shipped through deliverable.json, never a
+    # prefix), everything else in outputs/ goes. Same guards as everywhere else: never a
+    # symlink (d8a6fa2), never newer than the deliverable, never a dir with authored files.
+    dj2 = os.path.join(outdir, 'deliverable.json')
+    jobname = os.path.basename(job)
+    if not os.path.exists(dj2):
+        print("      SKIP generic sweep: no deliverable.json. Refusing to sweep outputs/ "
+              "without a record of what shipped.")
+    else:
+        rec = json.load(open(dj2))
+        entries = sorted(os.listdir(outdir))
+        shipped = set()
+        for f in entries:
+            fp = os.path.join(outdir, f)
+            if os.path.isfile(fp) and not os.path.islink(fp) and (
+                    f == rec['name'] or
+                    (os.path.getsize(fp) == rec['bytes']
+                     and abs(os.path.getmtime(fp) - rec['mtime']) < 2)):
+                shipped.add(f)
+        for o in rec.get('alsoShipped', []):
+            if o.get('name') in entries:
+                shipped.add(o['name'])
+
+        # keep families: the durable records, versioned or not. A versioned name is kept
+        # only while it is current (highest -vN) or a kept symlink points at it; the
+        # superseded versions are drafts the draft sweep could never see (wrong suffix).
+        FAMILY = re.compile(r'^(base-cut|base-audio|base-screen|transcript-cut|audio-plan'
+                            r'|sections|deliverable)(?:-v(\d+))?(\.[^.]+)$')
+        fam_of = {f: FAMILY.match(f) for f in entries}
+        maxv = {}
+        for f in entries:
+            m = fam_of[f]
+            if m and not os.path.islink(os.path.join(outdir, f)) \
+                    and os.path.isfile(os.path.join(outdir, f)):
+                k = (m.group(1), m.group(3))
+                maxv[k] = max(maxv.get(k, -1), int(m.group(2) or -1))
+        link_targets = {os.path.basename(os.path.realpath(os.path.join(outdir, f)))
+                        for f in entries if os.path.islink(os.path.join(outdir, f))}
+        # symlink targets are always kept here too: a stem-kept pointer (base-cut.mov)
+        # must never dangle (rule 8: the job always reopens from the base cut).
+
+        for f in entries:
+            rel = f'outputs/{f}'
+            p = os.path.join(outdir, f)
+            if rel in seen or f == '.DS_Store' or os.path.islink(p):
+                continue
+            if f in shipped or f in ('transcript-readable.txt',):
+                continue
+            if f.endswith('.srt') or f.startswith('youtube-'):
+                continue   # publish sidecar (the skill's keep list). 2026-12-11: the
+                           # generic sweep retired 02-data-profiling.srt from outputs/,
+                           # where publishing kept it before jobs grew a publish/ folder
+            if f.startswith(f'{jobname}-final') or '-final-' in f:
+                continue      # belt and braces: a final is never scratch
+            m = fam_of[f]
+            if m and (f in link_targets or
+                      int(m.group(2) or -1) == maxv[(m.group(1), m.group(3))]):
+                continue
+            if os.path.getmtime(p) > deliverable_mtime:
+                print(f"      SKIP {rel}: newer than the deliverable, never deleted")
+                continue
+            if os.path.isdir(p):
+                if holds_authored(p):
+                    print(f"      SKIP {rel}: holds authored files, not a cache")
+                    continue
+                # harder than the named RECLAIMABLE_DIRS guard: a dir whose own mtime is
+                # old can still hold a file pulled yesterday (a frame pull for the
+                # thumbnails lives here between runs). One recent file saves the dir.
+                if any(os.path.getmtime(os.path.join(r, fn)) > deliverable_mtime
+                       for r, _, fs in os.walk(p) for fn in fs):
+                    print(f"      SKIP {rel}: holds a file newer than the deliverable")
+                    continue
+                sz = tree_size(p)
+                total += sz
+                print(f"      {rel}/  ({human(sz)})  scratch dir")
+                if apply_:
+                    shutil.rmtree(p)
+            else:
+                sz = os.path.getsize(p)
+                total += sz
+                print(f"      {rel}  ({human(sz)})  scratch")
+                if apply_:
+                    os.remove(p)
     print(f"      total reclaimable: {human(total)}")
 
 
@@ -378,7 +493,7 @@ def main():
             return 0
         print(how)
         return 1
-    final = os.path.join(outdir, f'{jobname}-final-longform-2160p.mp4')
+    final = os.path.join(outdir, f'{jobname}-final-longform-{probe_height(src)}p.mp4')
 
     print(f"{'APPLY' if apply_ else 'DRY RUN, nothing will change'}")
     print(f"\nPROMOTE  {newest}  ({human(os.path.getsize(src))})")
@@ -471,6 +586,16 @@ def main():
                       f"mtime.\n      It was renamed outside this pipeline. Treating it as "
                       f"the deliverable and keeping it.")
 
+    # Symlinks decide retirement too. On 2.5-robotics-dq the kept base-cut.mov is a
+    # symlink to base-cut-v8.mov: stem-keeping the .mov while retiring the -v8 target
+    # would have left a dangling link and destroyed the durable base cut, which the
+    # contract says a job must always reopen from.
+    link_targets = {}
+    for f in os.listdir(outdir):
+        fp = os.path.join(outdir, f)
+        if os.path.islink(fp):
+            link_targets.setdefault(os.path.basename(os.path.realpath(fp)), []).append(f)
+
     drafts = []
     for f in sorted(os.listdir(outdir)):
         if f in shipped:
@@ -479,6 +604,16 @@ def main():
         if not f.endswith(DRAFT_SUFFIXES) or f in KEEP_ALWAYS:
             continue
         if f == os.path.basename(final):
+            continue
+        if f in link_targets:
+            print(f"\nKEEP  {f}: a kept symlink ({', '.join(link_targets[f])}) points at it")
+            continue
+        if os.path.islink(os.path.join(outdir, f)):
+            # A symlink is a contract pointer, not a heavy render. rebuild.sh keys on
+            # outputs/base-screen.mp4; the first --apply retired that symlink even though
+            # its -v8 target was kept (2.5-robotics-dq, 2026-12-03), breaking the demo
+            # scene key path until it was recreated by hand. Pointer costs 0 bytes, so
+            # it is never worth retiring; only its (real) target is a draft.
             continue
         # The file we promoted FROM is the lossless master. It is retired only under
         # --reclaim, and on --apply only after the final has verified against it; a plain
@@ -514,7 +649,7 @@ def main():
                     os.remove(p + '.key')
 
     if reclaim:
-        do_reclaim(job, deliverable_mtime, apply_)
+        do_reclaim(job, deliverable_mtime, apply_, skip=drafts)
     print("\napplied" if apply_ else
           "\nnothing changed. re-run with --apply after reading the plan.")
     return 0
