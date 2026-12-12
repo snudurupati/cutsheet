@@ -12,3 +12,9 @@ https://github.com/snudurupati/physical-ai-data-architect
 If the score disagrees with what you see on your own robot, open an issue and tell me how you would weight it.
 
 Next week: community datasets, the score as the threshold, and an ACT policy trained on what survives.
+
+LN Comment:
+Everything is in the repo:
+https://github.com/snudurupati/physical-ai-data-architect
+If the score disagrees with what you see on your own robot, open an issue and tell me how you would weight it.
+
