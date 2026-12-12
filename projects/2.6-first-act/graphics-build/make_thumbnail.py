@@ -1,34 +1,46 @@
 #!/usr/bin/env python3
-r"""The 2.6-first-act thumbnail (1280x720). Brief 2026-12-11, revision 3.
+r"""The 2.6-first-act thumbnail (1280x720). Brief 2026-12-11, revision 4.
 
-  - The KEEPER FRAME IS HUMAN-CHOSEN: raw t=20.0 ("raw clip at 0:20 ts is the
-    right frame"). Do not search for another one.
+  v4 (2026-12-11): "i made Gemini build the thumbnail for me, but i want my
+  local sovereign AI to build it, so see if you can mimic the attached" +
+  "here's the raw frame for you to work on". The human-supplied still
+  refs/handoff-frame.webp IS the keeper plate (default --plate mode): no
+  frame search, no re-grade beyond the light sharpen. Mimic targets, measured
+  on refs/gemini-thumb-reference.jpg: robot on the RIGHT reaching LEFT, its
+  open gripper meeting the PALM SIDE of his raised pinky edge in open air
+  (v3 was rejected: robot at his ear read as "drilling into my ear"), white
+  wedge ticks around the contact (not accent orange), robot style = white
+  outline + near-transparent fill + dark visor + drop shadow (contrast from
+  the plate), legs crop at the bottom edge like the reference, ONE-LINE
+  "FIRST ACT" title with yellow->ACCENT gradient, black outer stroke, white
+  inner hairline. The v3 keeper (raw t=20.0, paper-fill spec robot, two-line
+  copy) is reproducible with --mode v3 --raw; kept for reference, not shipped.
+
   - THE HUMANOID IS THE SERIES ROBOT ITSELF: this file ports the geometry of
     graphics-build/hum.mjs (the same paths the hook graphic h01 renders), not
     an improvised drawing. Revision 2 was rejected: "looks like a drum and its
     arms like a spatula". Faceless rounded visor head, neck, segmented torso
     with chest lines, pelvis, arms that bend at shoulder and elbow with
     two-finger grippers, hips, knees, two feet. Joints are outlined hubs.
-  - FULL LENGTH, NOT A BUST (human, 2026-12-11: "bust doesnt need to be
-    cropped, use full length if it fits and can reach arm for hi5"). Both feet
-    are planted on the bottom edge. The right arm (viewer-right, toward the
-    man) reaches his raised palm with a real IK solve (humReach ported from
-    hum.mjs): shoulder and elbow rotations chosen by search so the open
-    gripper's fingertips land on the measured palm point. The spark draws
-    UNDER the robot so the spec C-fingers stay visible on top of it.
-  - Colours follow the plate (brand rule): paper #F7F5F1 fill, ink outlines,
-    ink visor with the paper glint, exactly the hook's fill/visor swap
-    inverted for a light plate. Accent lives in the copy and the spark.
-  - Contact geometry: TIP is the fingertip target in thumb px, measured on a
-    50px grid over the native frame (the CENTER of his raised palm, the
-    palm-to-palm contact point). The robot is placed so the SLOVED fingertip
-    (not a guess) lands on TIP; a crosshair render verifies it before delivery.
-  - Compositing: plate -> text -> drop shadow -> spark -> robot (spark under
-    the robot so the C-fingers stay visible over it).
-  - Copy: FIRST / ACT, Satoshi 900, right-aligned in the top band.
+    v4 mirrors the whole rig scale(-1,1) about its symmetry axis x=120 and
+    restyles it (style="outline"): tubes become true capsule OUTLINES because
+    the v3 double-stroke trick (solid outer + paper inner) renders as solid
+    white bars when the "fill" must be translucent (v4 self-review).
+  - Contact is IK-solved, never eyeballed: hum_reach (hum.mjs port, tol 3,
+    refuses to render on miss) solves the pose from TARGET4; main() then
+    anchors the SLOVED fingertip onto TIP. The --mark crosshair render is the
+    verification artifact; a verifier pass on the marked + clean + feed-size
+    renders precedes delivery (a v3 verifier PASS still failed the human's
+    gestalt check, so show the human the image too).
+  - Compositing: plate -> title -> drop shadow (the robot ALPHA as a black
+    silhouette; v3 blurred the robot's own white pixels and glowed on the
+    bright wall) -> spark UNDER the robot -> robot. Spark over the hand fused
+    the C-fingers into a paw blob (verifier FAIL 2026-12-11); under the robot
+    they stay visible.
 
-  python3 make_thumbnail.py --raw ../raw/Camera-2026-12-08\ 12-34-56.mov \
+  python3 make_thumbnail.py --plate ../assets/thumbnail/refs/handoff-frame.webp \
       --fonts ../../../assets/fonts/satoshi/Satoshi-Variable.ttf --out ../assets/thumbnail
+  (v3: --mode v3 --raw ../raw/Camera-2026-12-08\ 12-34-56.mov)
 """
 import argparse, math, os, subprocess, tempfile
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -63,6 +75,30 @@ K = 2.3                   # CANVAS px per hum user unit (thumb px per unit = K/2
 VIEW = (-40, -20, 320, 545)
 RASTER = 3
 
+# --- v4 (2026-12-11, "mimic the Gemini comp"): human-supplied plate, robot on
+# the RIGHT reaching LEFT to his extended open palm, one-line gradient title.
+# Plate measurements (skin mask on the 16:9 center crop, thumb px at 1280x720):
+# raised hand fingertips ~(815, 268), palm right (pinky) edge ~(844, 345);
+# lamp bulb ~(1096, 396). TIP is the palm's right edge: the gripper meets the
+# palm face in open air right of his face (human: contact must not read as
+# "drilling into my ear", so nothing sits near the ear).
+# v4 solves a natural pose directly in hum user units (source space, then the
+# rig renders scale(-1,1) about x=120, so the source-right reach reads as the
+# robot's LEFT arm reaching to the viewer's left); main() anchors the SLOVED
+# fingertip onto TIP, so TARGET4 controls the pose and TIP the placement.
+# reference contact (measured on refs/gemini-thumb-reference.jpg): the robot
+# hand overlaps the PALM SIDE of his pinky edge (ref x~1700/2630 -> 828 thumb),
+# not the pinky tip: hand meeting palm, ticks fanning up and left of contact.
+TIP4 = (824, 352)         # contact point, thumb px
+TARGET4 = (326, 159)      # hand target, hum user units: 158 of max 175 units
+                          # from the shoulder, out to the side at shoulder
+                          # height, like the reference
+K4 = 2.25                 # canvas px per hum unit -> robot ~620 thumb px tall:
+                          # head top y~161 (22%, reference ~17%), feet ~715,
+                          # cropped below the bottom edge like the reference
+VIEW4 = (-115, -15, 335, 545)   # rendered coords: solved fingertip -86 to
+                                # hanging-arm fingers ~194; head 6 to feet 504
+
 
 def _rot(p, o, deg):
     r = deg * math.pi / 180
@@ -95,32 +131,60 @@ def hum_reach(k, target, prefer=(0, 0), tol=3):
     return best[1], best[2]
 
 
-def robot_svg(target_local):
+def robot_svg(target_local, mirror=False, style="spec"):
     """The hum.mjs humanoid, static h01-family pose: feet planted, head tilted
-    toward the raised hand, left arm solved by hum_reach onto the palm, right
-    arm resting. target_local is the fingertip target in hum user units.
-    Returns (svg, fingertip_local) so the caller can align it."""
-    sw = 6.0
-    P = f'fill="{PAPER}" stroke="{INK}" stroke-width="{sw}" stroke-linejoin="round"'
+    toward the raised hand, one arm solved by hum_reach onto the palm, the
+    other resting. target_local is the fingertip target in hum user units
+    (SOURCE space when mirror=True: the rig renders scale(-1,1) about x=120,
+    so the source-right arm reads as reaching to the viewer's left).
+    style="spec" is the v3 paper-fill/ink-outline robot; style="outline" is
+    the v4 mimic of the human-approved Gemini comp: white outline, near-
+    transparent fill so the lamp glow shows through, dark visor.
+    Returns (svg, fingertip_local in SOURCE space) so the caller can align it."""
+    if style == "outline":
+        FILL = "rgba(247,245,241,0.16)"
+        HUBF = "rgba(247,245,241,0.95)"   # reference: hubs read as solid discs
+        STROKE, VISOR = "#F7F5F1", "rgba(20,17,14,0.72)"
+        sw = 8.0
+    else:
+        FILL = HUBF = PAPER
+        STROKE, VISOR = INK, INK
+        sw = 6.0
+    P = f'fill="{FILL}" stroke="{STROKE}" stroke-width="{sw}" stroke-linejoin="round"'
     def s(w=sw):
-        return (f'fill="none" stroke="{INK}" stroke-width="{w}" '
+        return (f'fill="none" stroke="{STROKE}" stroke-width="{w}" '
                 f'stroke-linecap="round" stroke-linejoin="round"')
+    OUTLINE = style == "outline"
     def tube(p1, p2, outer, inner):
         line = f'M{p1[0]:.1f},{p1[1]:.1f} L{p2[0]:.1f},{p2[1]:.1f}'
-        return (f'<path d="{line}" {s(outer)} stroke="{INK}"/>'
-                f'<path d="{line}" fill="none" stroke="{PAPER}" stroke-width="{inner}" stroke-linecap="round"/>')
+        if OUTLINE:
+            # true capsule OUTLINE (translucent body + opaque rim). The v3
+            # double stroke (solid outer + wash inner) renders the arm and leg
+            # tubes as solid white bars over a bright plate: the inner wash
+            # cannot erase the opaque outer stroke (v4 review 2026-12-11).
+            dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+            L = math.hypot(dx, dy)
+            r = outer / 2
+            nx, ny = -dy / L * r, dx / L * r
+            return (f'<path d="M{p1[0]+nx:.2f},{p1[1]+ny:.2f} L{p2[0]+nx:.2f},{p2[1]+ny:.2f} '
+                    f'A{r:.2f},{r:.2f} 0 0 1 {p2[0]-nx:.2f},{p2[1]-ny:.2f} '
+                    f'L{p1[0]-nx:.2f},{p1[1]-ny:.2f} '
+                    f'A{r:.2f},{r:.2f} 0 0 1 {p1[0]+nx:.2f},{p1[1]+ny:.2f} Z" '
+                    f'fill="{FILL}" stroke="{STROKE}" stroke-width="{sw}" stroke-linejoin="round"/>')
+        return (f'<path d="{line}" {s(outer)} stroke="{STROKE}"/>'
+                f'<path d="{line}" fill="none" stroke="{FILL}" stroke-width="{inner}" stroke-linecap="round"/>')
     def hub(c, r):
-        return f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{r}" fill="{PAPER}" stroke="{INK}" stroke-width="{sw}"/>'
+        return f'<circle cx="{c[0]:.1f}" cy="{c[1]:.1f}" r="{r}" fill="{HUBF}" stroke="{STROKE}" stroke-width="{sw}"/>'
     def finger(W0, dx1, dx2, dx3):
         # verbatim hum.mjs gripper finger: open C curve, no fill
         return (f'<path d="M{W0[0]},{W0[1]} C{W0[0]+dx1},{W0[1]+6} '
                 f'{W0[0]+dx2},{W0[1]+16} {W0[0]+dx3},{W0[1]+22}" {s()}/>')
 
-    # RIGHT arm reaches (the palm sits on the robot's right side: a natural open
-    # reach, not across the chest), left arm hangs relaxed. Head tilts toward him.
-    aR, bR = hum_reach("R", target_local, prefer=(60, -80))
-    S_, E_, W_ = HUM["shoulder"]["R"], HUM["elbow"]["R"], HUM["wrist"]["R"]
-    tip_local = hum_hand("R", aR, bR)
+    # The reaching arm is always the SOURCE right arm (it extends to +x in
+    # source space); under mirror=True it reads as the robot's left arm
+    # reaching to the viewer's left. The other arm hangs relaxed.
+    aX, bX = hum_reach("R", target_local, prefer=(60, -80))
+    tip_local = hum_hand("R", aX, bX)
 
     # arms posed with the same two nested rotations GSAP applies in humArm
     def arm(kk, a, b, grip=True):
@@ -134,8 +198,7 @@ def robot_svg(target_local):
                    + '</g>' if grip else '')
                 + '</g></g>')
     SL_, EL_, WL_ = HUM["shoulder"]["L"], HUM["elbow"]["L"], HUM["wrist"]["L"]
-    armL = arm("L", -4, 10)
-    armR = arm("R", aR, bR)
+    armL, armR = arm("L", -4, 10), arm("R", aX, bX)
 
     def leg(kk):
         Hp, Kn, An = HUM["hip"][kk], HUM["knee"][kk], HUM["ankle"][kk]
@@ -144,7 +207,7 @@ def robot_svg(target_local):
                 + tube(Kn, An, sw * 3.2, sw * 1.6) + hub(Kn, sw * 2.2)
                 + f'<path d="M{An[0]-12+toe*4},{An[1]+4} L{An[0]+12+toe*10},{An[1]+4} '
                   f'C{An[0]+16+toe*10},{An[1]+4} {An[0]+16+toe*10},{An[1]+16} {An[0]+10+toe*10},{An[1]+16} '
-                  f'L{An[0]-12+toe*4},{An[1]+16} Z" fill="{PAPER}" stroke="{INK}" stroke-width="{sw}" stroke-linejoin="round"/>')
+                  f'L{An[0]-12+toe*4},{An[1]+16} Z" fill="{FILL}" stroke="{STROKE}" stroke-width="{sw}" stroke-linejoin="round"/>')
 
     torso = (
         f'<path d="M110,104 L110,118 M130,104 L130,118" {s()}/>'
@@ -159,13 +222,19 @@ def robot_svg(target_local):
         f'<path d="M120,6 C146,6 160,24 160,50 L160,74 C160,94 146,104 120,104 C94,104 80,94 80,74 '
         f'L80,50 C80,24 94,6 120,6 Z" {P}/>'
         f'<path d="M90,40 C90,30 102,26 120,26 C138,26 150,30 150,40 L150,62 C150,74 138,80 120,80 '
-        f'C102,80 90,74 90,62 Z" fill="{INK}" stroke="{INK}" stroke-width="{sw*0.8}"/>'
+        f'C102,80 90,74 90,62 Z" fill="{VISOR}" stroke="{STROKE}" stroke-width="{sw*0.8}"/>'
         f'<path d="M100,38 C108,33 122,32 132,34" fill="none" stroke="{PAPER}" stroke-width="{sw}" '
         f'stroke-linecap="round" opacity="0.8"/></g>')
 
+    body = f'{leg("L")}{leg("R")}{torso}{head}{armL}{armR}'
+    if mirror:
+        # scale(-1,1) about x=120 (the rig is symmetric about it): the solved
+        # R arm reads as the robot's left arm reaching to the viewer's left.
+        # tip_local stays reported in SOURCE space; the caller maps x -> 240-x.
+        body = f'<g transform="scale(-1,1) translate(-240,0)">{body}</g>'
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{VIEW[0]} {VIEW[1]} {VIEW[2]} {VIEW[3]}" '
            f'width="{VIEW[2]*RASTER}" height="{VIEW[3]*RASTER}" style="background:transparent">'
-           f'{leg("L")}{leg("R")}{torso}{head}{armL}{armR}</svg>')
+           f'{body}</svg>')
     return svg, tip_local
 
 
@@ -179,61 +248,137 @@ def raster(svg, out, w, h):
     os.remove(html)
 
 
+def gradient_title(text, fonts, size, cx, top, max_w=None):
+    """One-line gradient title (v4, mimicking the reference): yellow->ACCENT
+    vertical gradient, thick black outer stroke, thin white inner hairline,
+    soft drop shadow. cx/top are canvas px (title horizontally centered at cx,
+    cap top at top). size auto-fits down to max_w. Returns a full-canvas RGBA
+    layer."""
+    if max_w is None:
+        max_w = int(0.88 * W * S)
+    while True:
+        f = ImageFont.truetype(fonts, size)
+        f.set_variation_by_axes([900])
+        bb = ImageDraw.Draw(Image.new("L", (8, 8))).textbbox((0, 0), text, font=f)
+        if bb[2] - bb[0] <= max_w or size < 24:
+            break
+        size = int(size * max_w / (bb[2] - bb[0])) - 1
+    w0, h0 = bb[2] - bb[0], bb[3] - bb[1]
+    x, y = cx - w0 // 2 - bb[0], top - bb[1]
+    lay = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    for ox, oy in [(10, 12), (14, 16)]:
+        d.text((x + ox, y + oy), text, font=f, fill=(10, 8, 6, 150))
+    d.text((x, y), text, font=f, stroke_width=16, stroke_fill=(8, 6, 4, 255),
+           fill=(8, 6, 4, 255))
+    d.text((x, y), text, font=f, stroke_width=4, stroke_fill=(255, 255, 255, 255),
+           fill=(255, 255, 255, 255))
+    # glyph mask, then fill it with a vertical yellow->ACCENT gradient
+    mask = Image.new("L", lay.size, 0)
+    ImageDraw.Draw(mask).text((x, y), text, font=f, fill=255)
+    g = Image.new("RGB", lay.size, (0, 0, 0))
+    top_c, bot_c = (255, 210, 63), (232, 84, 47)
+    y0, y1 = y + bb[1], y + bb[1] + h0
+    for yy in range(max(y0, 0), min(y1, lay.size[1])):
+        t = (yy - y0) / max(1, h0 - 1)
+        col = tuple(int(a + (b - a) * t) for a, b in zip(top_c, bot_c))
+        ImageDraw.Draw(g).line([(0, yy), (lay.size[0], yy)], fill=col)
+    grad = g.convert("RGBA")
+    grad.putalpha(mask)
+    return Image.alpha_composite(lay, grad)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raw", required=True)
+    ap.add_argument("--raw", default=None, help="source video; frame extracted at --at")
+    ap.add_argument("--plate", default=None, help="human-supplied still plate (png/jpg/webp)")
     ap.add_argument("--at", type=float, default=20.0)
     ap.add_argument("--fonts", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--tip", default=None, help="fingertip target override 'x,y' thumb px")
+    ap.add_argument("--mode", choices=["v3", "v4"], default="v4")
+    ap.add_argument("--tip", default=None, help="contact point override 'x,y' thumb px")
     ap.add_argument("--body", default=None, help="hum (0,0) placement override 'x,y' thumb px")
-    ap.add_argument("--scale", type=float, default=K)
+    ap.add_argument("--scale", type=float, default=None)
     ap.add_argument("--textsize", type=int, default=186)
     ap.add_argument("--name", default="thumb-first-act")
     ap.add_argument("--mark", action="store_true", help="draw a verification crosshair at the tip")
     A = ap.parse_args()
+    if bool(A.raw) == bool(A.plate):
+        raise SystemExit("give exactly one of --raw (video frame) or --plate (still)")
     os.makedirs(A.out, exist_ok=True)
-    tip = tuple(int(v) for v in A.tip.split(",")) if A.tip else TIP
-    body = tuple(int(v) for v in A.body.split(",")) if A.body else BODY
-    k = A.scale
+    v4 = A.mode == "v4"
+    tip = tuple(int(v) for v in A.tip.split(",")) if A.tip else (TIP4 if v4 else TIP)
+    k = A.scale if A.scale else (K4 if v4 else K)
+    view = VIEW4 if v4 else VIEW
 
-    tmp = tempfile.mktemp(suffix=".png")
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{A.at:.4f}", "-i", A.raw,
-                    "-frames:v", "1", tmp], check=True)
-    plate = Image.open(tmp).convert("RGB"); os.remove(tmp)
-    assert plate.size == (3840, 2160), plate.size
+    tmp = None
+    if A.plate:
+        plate = Image.open(A.plate).convert("RGB")
+        assert min(plate.size) >= H, f"plate too small: {plate.size}"
+        cw, ch = plate.size
+        tw = int(ch * 16 / 9)
+        if tw > cw:
+            tw, ch, (cw, ch) = cw, int(cw * 9 / 16), (cw, ch)
+        ox0 = (plate.size[0] - tw) // 2
+        plate = plate.crop((ox0, 0, ox0 + tw, ch))
+    else:
+        tmp = tempfile.mktemp(suffix=".png")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{A.at:.4f}", "-i", A.raw,
+                        "-frames:v", "1", tmp], check=True)
+        plate = Image.open(tmp).convert("RGB"); os.remove(tmp)
+        assert plate.size == (3840, 2160), plate.size
     plate = (plate.resize((W * S, H * S), Image.LANCZOS)
                   .filter(ImageFilter.UnsharpMask(radius=1.2, percent=55))).convert("RGBA")
 
-    txt = Image.new("RGBA", plate.size, (0, 0, 0, 0))
-    td = ImageDraw.Draw(txt)
-    f = ImageFont.truetype(A.fonts, A.textsize * S)
-    f.set_variation_by_axes([900])
-    for i, (word, col) in enumerate([("FIRST", PAPER), ("ACT", ACCENT)]):
-        bb = td.textbbox((0, 0), word, font=f)
-        x = 2 * 1252 - (bb[2] - bb[0])
-        y = 2 * (14 + i * 148) - bb[1]
-        for ox, oy in [(10, 10), (14, 14)]:
-            td.text((x + ox, y + oy), word, font=f, fill=(20, 17, 14, 155))
-        td.text((x, y), word, font=f, fill=col)
-    plate = Image.alpha_composite(plate, txt)
+    if v4:
+        plate = Image.alpha_composite(
+            plate, gradient_title("FIRST ACT", A.fonts, A.textsize * S,
+                                  (W * S) // 2, int(0.02 * H * S)))
+    else:
+        txt = Image.new("RGBA", plate.size, (0, 0, 0, 0))
+        td = ImageDraw.Draw(txt)
+        f = ImageFont.truetype(A.fonts, A.textsize * S)
+        f.set_variation_by_axes([900])
+        for i, (word, col) in enumerate([("FIRST", PAPER), ("ACT", ACCENT)]):
+            bb = td.textbbox((0, 0), word, font=f)
+            x = 2 * 1252 - (bb[2] - bb[0])
+            y = 2 * (14 + i * 148) - bb[1]
+            for ox, oy in [(10, 10), (14, 14)]:
+                td.text((x + ox, y + oy), word, font=f, fill=(20, 17, 14, 155))
+            td.text((x, y), word, font=f, fill=col)
+        plate = Image.alpha_composite(plate, txt)
 
-    # thumb px per user unit is k/2 (the canvas is 2 px per thumb px); the IK
-    # target is body->tip in USER units so the solve sees the real distance
-    target_local = (2 * (tip[0] - body[0]) / k, 2 * (tip[1] - body[1]) / k)
-    svg, tip_local = robot_svg(target_local)
+    # v4 solves a NATURAL pose: the IK target is a pose in hum user units
+    # (TARGET4: 158 of 175 units from the shoulder, out to the side at
+    # shoulder height, like the reference) and the paste anchors the SLOVED
+    # fingertip onto TIP. v3 kept the old model: the IK target is derived from
+    # where the body sits relative to the tip.
+    if v4:
+        target_local = TARGET4
+    else:
+        body = tuple(int(v) for v in A.body.split(",")) if A.body else BODY
+        target_local = (2 * (tip[0] - body[0]) / k, 2 * (tip[1] - body[1]) / k)
+    svg, tip_local = robot_svg(target_local, mirror=v4,
+                               style="outline" if v4 else "spec")
     png = tempfile.mktemp(suffix=".png")
-    raster(svg, png, VIEW[2] * RASTER, VIEW[3] * RASTER)
+    raster(svg, png, view[2] * RASTER, view[3] * RASTER)
     rob = Image.open(png).convert("RGBA"); os.remove(png)
-    rob = rob.resize((int(VIEW[2] * k), int(VIEW[3] * k)), Image.LANCZOS)
+    rob = rob.resize((int(view[2] * k), int(view[3] * k)), Image.LANCZOS)
     # image top-left is user (VIEW[0],VIEW[1]); thumb px per user unit is k/2.
-    # Paste so the SLOVED fingertip tip_local lands exactly on `tip`.
-    ox = tip[0] - (tip_local[0] - VIEW[0]) * k / 2
-    oy = tip[1] - (tip_local[1] - VIEW[1]) * k / 2
+    # Paste so the SLOVED fingertip tip_local lands exactly on `tip`. Under
+    # mirror the rendered rig is scale(-1,1) about x=120: tip x -> 240 - x.
+    mtip = (240 - tip_local[0], tip_local[1]) if v4 else tuple(tip_local)
+    ox = tip[0] - (mtip[0] - view[0]) * k / 2
+    oy = tip[1] - (mtip[1] - view[1]) * k / 2
     rx, ry = int(2 * ox), int(2 * oy)
 
+    # drop shadow = the robot's ALPHA as a black silhouette. Pasting the robot
+    # itself and blurring (v3) blurred its white pixels: on a bright wall it
+    # read as a white glow, not a shadow (v4 review 2026-12-11).
     sh = Image.new("RGBA", plate.size, (0, 0, 0, 0))
-    sh.paste(rob, (rx + 22, ry + 28))
+    blk = Image.new("RGBA", rob.size, (10, 8, 6, 255))
+    blk.putalpha(rob.split()[3])
+    sh.paste(blk, (rx + 22, ry + 28))
     plate = Image.alpha_composite(plate, sh.filter(ImageFilter.GaussianBlur(26)))
 
     # spark UNDER the robot: the spec gripper fingers read on top of it, rays
@@ -241,11 +386,17 @@ def main():
     # C-fingers into one blob and read as a paw, verifier FAIL 2026-12-11)
     d = ImageDraw.Draw(plate)
     sx, sy = 2 * tip[0], 2 * tip[1]
-    # rays sized so ~8px of them survive the 360px feed downscale (verifier:
-    # the previous size sat at the visibility floor, 7x10px total)
-    for ang, ln in [(150, 64), (178, 82), (206, 66), (124, 48), (232, 54)]:
-        d.line([(sx, sy), (sx + ln * math.cos(math.radians(ang)), sy - ln * math.sin(math.radians(ang)))],
-               fill=(232, 84, 47, 245), width=11)
+    if v4:
+        # reference look: white wedge ticks around the contact, not orange
+        for ang, ln in [(105, 58), (135, 74), (168, 62), (198, 70), (228, 52), (258, 46)]:
+            d.line([(sx, sy), (sx + ln * math.cos(math.radians(ang)), sy - ln * math.sin(math.radians(ang)))],
+                   fill=(247, 245, 241, 235), width=10)
+    else:
+        # rays sized so ~8px of them survive the 360px feed downscale (verifier:
+        # the previous size sat at the visibility floor, 7x10px total)
+        for ang, ln in [(150, 64), (178, 82), (206, 66), (124, 48), (232, 54)]:
+            d.line([(sx, sy), (sx + ln * math.cos(math.radians(ang)), sy - ln * math.sin(math.radians(ang)))],
+                   fill=(232, 84, 47, 245), width=11)
     plate.alpha_composite(rob, (rx, ry))
     if A.mark:
         d.line([(sx - 46, sy), (sx + 46, sy)], fill=(0, 255, 0, 255), width=4)
