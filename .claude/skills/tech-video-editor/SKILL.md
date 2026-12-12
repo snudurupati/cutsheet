@@ -520,12 +520,30 @@ builder and adapt it). Judge them at 360px: that is the size a thumbnail is chos
   native crop), watch every scale factor in the composite chain (a 2x supersample applied to the
   canvas but not the contact term put the mitten 65px off on 2.6 and read as a botched high-five).
   Before presenting, draw a crosshair at the claimed landmark onto the render and read the image.
+  Draw contact effects (spark, burst) UNDER the drawn character: a spark over a small hand fuses
+  the fingers into one dark blob and the verifier reads it as a paw (2.6 rejection round 3).
 - **Drawn-character contrast follows the plate, not the brand.** On a dark shirt and dark frame
   edges a brand-ink robot is invisible (2.6 rejection: "my shirt and other things in the background
   are dark, so use a white humanoid"). Paper fill, ink outline, accent details, soft drop shadow.
 - **"Bust" means large, cropped by the frame edge, with every visible limb complete.** A torso
   running through the bottom edge is the crop; a hand or arm ending mid-part is an amputation and
   reads as a defect (2.6: "dont abruptly chop the humaniods body parts").
+- **A recurring drawn character must be PORTED from the series component, never redrawn from
+  memory.** On 2.6 the thumbnail robot was improvised twice and rejected twice ("looks like a drum
+  and its arms like a spatula", "humanoid isnt to spec"); the spec was the existing hum.mjs series
+  humanoid used in the final cut's hook graphic. Copy the component's geometry verbatim (joints,
+  head, visor, torso, tube limbs, hub joints, two-finger grippers, feet) and only pick its colors
+  per the plate-contrast rule. If a component exists in the codebase, using it is not optional.
+- **Default to the full-length figure when the canvas and the reach allow it** (2.6 human: "use full
+  length if it fits and can reach arm for hi5"). Bust is the fallback, not the first try.
+- **A frame the human names is final.** "raw clip at 0:20 is the right frame" ends the search: no
+  re-searching, no "better" candidate, later rounds only move the approved frame on the canvas.
+- **Reach contact is IK, not placement guesswork.** Pose the drawn arm with the component's own IK
+  (humReach-style brute solve against the real shoulder-to-target distance in the composite's true
+  units, tolerance a few units, refuse to render if unsolved), then choose the figure's scale and
+  position so the solve is nearly fully extended: that reads as a real high-five and puts the feet
+  on the bottom edge in one step (2.6: three eyeballed placements failed; one kinematics pass,
+  shoulder-to-palm over max reach, landed exact).
 
 **Titles and description** go to `outputs/youtube-titles-and-description.txt`: three or four
 titles, a recommended A/B pairing, the description, chapters on the final cut's times, and tags.

@@ -928,6 +928,10 @@
   {
    "date": "2026-12-11",
    "rule": "A takeover holds full frame until its own end: never cut back to the head mid-takeover; adjacent takeovers covering one argument are one part (2.6-first-act: Flatland cut face in and out mid-sequence, ruled a huge mistake that breaks continuation; passed only as a one-time waiver)."
+  },
+  {
+   "date": "2026-12-11",
+   "rule": "Thumbnail robots are ports, not drawings: when a drawn character already exists as a series component (hum.mjs humanoid, hook graphic), copy its geometry verbatim and recolor for the plate; two improvised redraws on 2.6-first-act were rejected ('drum', 'spatula', 'isnt to spec') before the port passed. Full length when the canvas and IK reach allow it; a human-named source frame (0:20) is final, no re-searching; contact placement comes from the component IK solve near full extension, which fixes scale and grounding together."
   }
  ],
  "cut": {

@@ -12,3 +12,4 @@
 {"stage": 5, "name": "export (finished-4k.mp4 remux)", "startedAt": "2026-12-11T11:16:00-08:00", "finishedAt": "2026-12-11T11:19:02-08:00", "wallSeconds": 420, "agentActiveSeconds": 420}
 {"stage": 4, "name": "finishing (final chain runs incl. c01 hold-to-end fix)", "startedAt": "2026-12-11T10:44:00-08:00", "finishedAt": "2026-12-11T12:25:08-08:00", "wallSeconds": 5400, "agentActiveSeconds": 3400}
 {"stage": 5, "name": "export (finished-4k.mp4 remux, 4K from 4K source)", "startedAt": "2026-12-11T12:25:00-08:00", "finishedAt": "2026-12-11T12:25:08-08:00", "wallSeconds": 300, "agentActiveSeconds": 300}
+{"stage": "5-export", "startedAt": "2026-12-11T14:34:54-08:00", "finishedAt": "2026-12-11T15:11:43-0800", "wallSeconds": null, "agentActiveSeconds": null, "note": "reclaim applied per human instruction; 227G->43G; export.py fixed for renamed job folder + publish sidecar sweep"}
