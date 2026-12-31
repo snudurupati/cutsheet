@@ -102,3 +102,9 @@ projects/**/:memory:.ses
 # regenerable scratch, never tracked (2.1/2.2 precedent; made explicit 2.5).
 projects/**/transcript/work-*/**/*.key
 projects/**/logs/
+# Job-local TTS runtime: uv cache, venv, HF model cache (320M re-downloadable
+# weights). Rebuilt by the synthetic-video skill's setup block.
+projects/**/.uv-cache/
+projects/**/.venv-tts/
+projects/**/.hf/
+projects/**/xdg-data/

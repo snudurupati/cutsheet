@@ -1,0 +1,80 @@
+{
+ "voiceChain": "adeclip,highpass=f=60:p=2,equalizer=f=140:t=q:w=1.0:g=1,equalizer=f=280:t=q:w=1.1:g=-3,equalizer=f=3400:t=q:w=2.0:g=4,deesser=i=0.4:m=0.5:f=0.5",
+ "_voiceChainWhy": "adeclip: the OBS filter order (Limiter before a +8 dB Compressor) clipped 83 seconds of 04's cut. 05 measured 84 excursions above -0.1 dBFS and flat factor 11.4 on the raw voice; the before/after is measured in mix_audio. highpass 60Hz: rumble -1.7 dB for -0.1 dB of chest (75Hz cost -0.3). EQ: variant A (03-project-context's by-ear choice, same mic and room). No A/B: the human does not hear subtle EQ/declip differences (memory, 2026-09); chosen by measurement and reported.",
+ "output": "outputs/finished.mov",
+ "measuredAgainst": {
+  "render": "../outputs/graphics-pass.mov",
+  "frames": 37757
+ },
+ "_measuredAgainstWhy": "mix_audio.py refuses any input that does not have this frame count. Rule 11 shipped old audio on new video and passed every count gate, because nothing tied the audio decisions to the picture they were measured from.",
+ "_outputWhy": "the file the finishing stage actually writes. export gates promotion on this rather than picking the newest render by mtime: on 2026-08-31 a picker filtered to *.mp4, could not see finished.mov, and planned to promote the graphics pass (no music, no sfx) then delete the only file that had them.",
+ "_levelsAreRelativeToVoice": "musicBedDb and sfxDb are dB relative to the MEASURED integrated loudness of the voice on the render, not raw gains on the source files. Measure the voice, measure each source, compute the gain. A licensed track mastered at -10 LUFS and one mastered at -20 LUFS must land at the same bed level; a flat gain puts them 10 dB apart. Measured 2026-08-20 on still-data-engineer: voice -22.3 LUFS -> bed -40.3 LUFS (gain -30.1 dB); all five effects -> -32.3 LUFS (gains -13.7 to -27.9 dB).",
+ "voiceLufs": -24.0,
+ "voiceEq": "140Hz +1, 280Hz -3 (Q1.1), 3400Hz +4.0 (Q2.0), then a de-esser. Chosen by ear. The presence bell must stay NARROW: a first attempt at 3.8kHz Q0.9 lifted 5-9kHz with the consonants and read as harsh and sibilant.",
+ "deliveryTarget": {
+  "lufs": -14.0,
+  "truePeakDb": -1.5,
+  "_why": "the platform normalisation point, so nothing is turned down on upload. Not in style.json; chosen here and flagged."
+ },
+ "music": {
+  "track": null,
+  "trackLufs": null,
+  "targetLufs": null,
+  "gainDb": null,
+  "placements": [],
+  "_why": "human decision at prompt level: 'no background music for this specific video' (CLAUDE.md allows direction the files cannot supply). Voice and sfx are planned unchanged. This is per video; the next job asks again."
+ },
+ "sfx": {
+  "gainRule": -10,
+  "placements": [
+   {
+    "id": "s-g002",
+    "file": "hauntsync-mechanical-keyboard-typing-sound-effect-ai-made-sfx-473872",
+    "at": 15.33,
+    "beat": "intro typing under the hook (cutsheet: keyboard)",
+    "sourceLufs": -17.1,
+    "gainDb": -16.9
+   },
+   {
+    "id": "s-g007",
+    "file": "musicmbuildings-deep-and-cinematic-woosh-sound-effect-318325",
+    "at": 109.63,
+    "beat": "the bill lands: price count-up reveal (cutsheet wanted a tick; no clock sample in the library, woosh is the nearest approved family)",
+    "sourceLufs": -18.6,
+    "gainDb": -15.4
+   },
+   {
+    "id": "s-g019",
+    "file": "hauntsync-mechanical-keyboard-typing-sound-effect-ai-made-sfx-473872",
+    "at": 316.63,
+    "beat": "terminal typing on the dashboard beat (cutsheet: keyboard)",
+    "sourceLufs": -17.1,
+    "gainDb": -16.9
+   },
+   {
+    "id": "s-g033",
+    "file": "ribhavagrawal-cinematic-transition-type-02-265533",
+    "at": 553.93,
+    "beat": "the self-demonstrating terminal beat turns (cutsheet wanted a glitch; nearest approved transition texture)",
+    "sourceLufs": -4.4,
+    "gainDb": -29.6
+   },
+   {
+    "id": "s-g051",
+    "file": "hauntsync-mechanical-keyboard-typing-sound-effect-ai-made-sfx-473872",
+    "at": 890.63,
+    "beat": "curl typing on the Spark beat (cutsheet: keyboard)",
+    "sourceLufs": -17.1,
+    "gainDb": -16.9
+   },
+   {
+    "id": "s-g071",
+    "file": "poorartistt-orchestral-outro-type-04-328682",
+    "at": 1245.57,
+    "beat": "end card outro, structural close",
+    "sourceLufs": -12.5,
+    "gainDb": -21.5
+   }
+  ]
+ }
+}

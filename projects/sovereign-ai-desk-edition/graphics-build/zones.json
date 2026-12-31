@@ -1,0 +1,11 @@
+{
+  "note": "No-camera job: there is no base footage to measure, so styles/measure_zones.py was not run. The base is a generated $bg paper plate (see PLAN.md ground rules). The whole frame is therefore clear for graphics: no narrator column, no furniture boxes. The right-column face boxes in styles/editorial/style.json are face-video artifacts and do not apply to this job (rule 3 disclosure, signed at plan gate).",
+  "video": "outputs/plate-4k.mp4 (generated paper plate, pending checkpoint build)",
+  "canvas": [1920, 1080],
+  "zones": {
+    "primary": { "x": [0, 1920], "y": [0, 1080], "detail": 0.0, "motion": 0.0, "clear": true }
+  },
+  "furniture": [],
+  "titleSafe": { "x": [192, 1728], "y": [108, 972] },
+  "outroRight40Clear": true
+}

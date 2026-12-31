@@ -1,0 +1,2481 @@
+{
+ "job": "sovereign-ai-desk-edition",
+ "source": "outputs/transcript-cut.json",
+ "fps": 30,
+ "totalSeconds": 1258.566667,
+ "cutTranscript": "outputs/transcript-cut.json",
+ "parts": [
+  {
+   "id": "g001",
+   "start": 0,
+   "end": 15.333333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 0,
+   "endFrame": 460,
+   "cues": [
+    [
+     0.498,
+     0.978
+    ],
+    [
+     4.339,
+     5.259
+    ],
+    [
+     11.481,
+     12.441
+    ]
+   ],
+   "cuePhrases": [
+    "Every prompt",
+    "somebody else",
+    "unfinished thoughts"
+   ],
+   "direction": "Hook. Opens on a push from frame 1: $bg paper with grain. The series humanoid (hum.mjs port, verbatim geometry, currentColor) walks in carrying a stack of prompt cards, feeds them one by one into a server cylinder drawn right, under load: cards queue up, the humanoid strains as the pile grows (humArm/humReach + humIdle). The spoken hook line is NOT typed on screen; only short card slugs (\"my notes\", \"client work\") read as the cards pass. Hero: the humanoid feeding the cylinder. Accent once: the last card. Full safe margins.",
+   "sfx": "paper",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g002",
+   "start": 15.333333,
+   "end": 40.266667,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 460,
+   "endFrame": 1208,
+   "cues": [
+    [
+     15.822,
+     16.683
+    ],
+    [
+     20.764,
+     22.224
+    ],
+    [
+     24.585,
+     24.945
+    ],
+    [
+     33.766,
+     34.547
+    ],
+    [
+     35.868,
+     37.089
+    ]
+   ],
+   "cuePhrases": [
+    "A few weeks ago",
+    "150 millimeters",
+    "262,000",
+    "private tunnel",
+    "DeepSeek harness"
+   ],
+   "direction": "Wireframe of the desk build (v3 geometry, brand tokens, #2563eb removed): line draw-on per cue: the box (150mm callout), server node (262,000 counts up at stat floor 160px), firewall tick, tunnel arc, laptop with harness chip. Each element lands on its word. Hero: the box, drawn solid ink while others stay line art.",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g003",
+   "start": 40.266667,
+   "end": 49.166667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 1208,
+   "endFrame": 1475,
+   "cues": [
+    [
+     40.752,
+     41.252
+    ],
+    [
+     43.094,
+     44.055
+    ],
+    [
+     47.037,
+     47.498
+    ]
+   ],
+   "cuePhrases": [
+    "every step",
+    "parts that broke",
+    "your desk"
+   ],
+   "direction": "Title lockup: \"DGX SPARK, SOVEREIGN\" eyebrow + display line lands by 0.8s per stagger budget. Held with takeoverDrift (beat is a hold). One accent element: underline rule draws left to right under the word \"sovereign\".",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g004",
+   "start": 49.166667,
+   "end": 77.866667,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 1475,
+   "endFrame": 2336,
+   "scene": "contrast",
+   "cues": [
+    [
+     49.68,
+     50.281
+    ],
+    [
+     50.961,
+     51.862
+    ],
+    [
+     58.305,
+     59.706
+    ],
+    [
+     60.226,
+     61.207
+    ],
+    [
+     63.028,
+     64.009
+    ]
+   ],
+   "cuePhrases": [
+    "restaurant",
+    "your own kitchen",
+    "the chef sees your order",
+    "menu changes",
+    "prices are set"
+   ],
+   "direction": "Full-frame drawn contrast, two worlds side by side equal weight: left kitchen (line art, warm), right restaurant pass (order ticket lands showing your prompt text, chef cap reads a faceless org mark). Tickets pile up on the counter as the three \"the\" clauses land. Idle motion while narration runs: steam lines wave over the kitchen pot, newest ticket flutters on its pin (continuous, never frozen on the static plate). No words except ticket text.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g005",
+   "start": 77.866667,
+   "end": 103.833333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 2336,
+   "endFrame": 3115,
+   "scene": "strike-list",
+   "cues": [
+    [
+     78.38,
+     79.141
+    ],
+    [
+     81.782,
+     81.942
+    ],
+    [
+     83.143,
+     83.843
+    ],
+    [
+     89.367,
+     89.707
+    ],
+    [
+     90.887,
+     91.808
+    ],
+    [
+     97.931,
+     99.132
+    ]
+   ],
+   "cuePhrases": [
+    "four reasons",
+    "One.",
+    "Privacy",
+    "Two.",
+    "Continuity",
+    "No silent updates"
+   ],
+   "direction": "Strike list builds on the left third: numbered rows land on their spoken numerals (One., Two.), each row a chip icon (lock, clock) + two-word label. Rows stay struck as the beat continues. Right two-thirds: the kitchen side of the contrast stays lit, dimming toward this beat, for continuity.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g006",
+   "start": 103.833333,
+   "end": 109.633333,
+   "kind": "zoom",
+   "class": "segment",
+   "startFrame": 3115,
+   "endFrame": 3289,
+   "scene": "lens",
+   "cues": [
+    [
+     104.335,
+     105.896
+    ],
+    [
+     106.824,
+     108.165
+    ]
+   ],
+   "cuePhrases": [
+    "changes without telling you",
+    "policy made about you"
+   ],
+   "direction": "Lens grows out of the Continuity row node (growsOutOfItsNode), keeps node visible on a leader, content from first frame: a hosted-model menu card redrawing itself under a faceless hand, \"changed without notice\" stamp. Closes 1.0s before next part start. maxDiameter 330px.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g007",
+   "start": 109.633333,
+   "end": 136.566667,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 3289,
+   "endFrame": 4097,
+   "cues": [
+    [
+     110.147,
+     110.547
+    ],
+    [
+     115.27,
+     116.451
+    ],
+    [
+     120.994,
+     123.456
+    ],
+    [
+     132.542,
+     133.063
+    ]
+   ],
+   "cuePhrases": [
+    "Three.",
+    "one-time purchase",
+    "about $6,950",
+    "about $8,174"
+   ],
+   "direction": "Price takeover. Row Three lands, then the counter: 0 -> $6,949.99 in 1.2s display 900 at 220px, \"%\" no units, \"$\" real. Sub-line \"before tax\" muted 26px. On the second cue counts up again to $8,173.68 with \"+ tax, protection, surge protector\" chip. Holds 1.2s+ on \"sit with the number\" with takeoverDrift 1.0->1.03. Accent once: the numeral.",
+   "sfx": "tick",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g008",
+   "start": 136.566667,
+   "end": 143.133333,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 4097,
+   "endFrame": 4294,
+   "cues": [
+    [
+     137.08,
+     138.541
+    ],
+    [
+     139.922,
+     140.782
+    ]
+   ],
+   "cuePhrases": [
+    "lot of hosted tokens",
+    "sit with the number"
+   ],
+   "direction": "Ledger callback: the price numeral stays pinned top-left, a token-jar glyph fills beside it on \"lot of hosted tokens\" (crossing back to the ledger motif), then a pause chip: the beat holds on \"sit with the number\" (long-pause signal at 3:20 lands here). Accent once: the jar.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g009",
+   "start": 143.133333,
+   "end": 152.933333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 4294,
+   "endFrame": 4588,
+   "scene": "strike-list",
+   "cues": [
+    [
+     143.624,
+     144.064
+    ],
+    [
+     147.886,
+     149.147
+    ],
+    [
+     150.888,
+     151.668
+    ]
+   ],
+   "cuePhrases": [
+    "Four.",
+    "what the model can see",
+    "who can reach it"
+   ],
+   "direction": "Strike-list state continuity (same geometry as g005): rows One through Three dim-struck, Four lands (dial icon), then three eye/hand/key chips settle under it on their cue words. Accent once: the Four row.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g010",
+   "start": 152.933333,
+   "end": 173.066667,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 4588,
+   "endFrame": 5192,
+   "scene": "contrast",
+   "cues": [
+    [
+     153.429,
+     154.23
+    ],
+    [
+     156.971,
+     158.012
+    ],
+    [
+     162.374,
+     162.874
+    ],
+    [
+     165.076,
+     165.696
+    ]
+   ],
+   "cuePhrases": [
+    "honest ledger",
+    "weaker than the best",
+    "up front",
+    "sysadmin"
+   ],
+   "direction": "Two-column ledger drawn as an actual ledger book, spine down the middle, equal ink weight both sides (wins are not quieter): three cons land on their cues as pen strokes. Third con \"you become the sysadmin\" gets a wrench + this-video ribbon. One accent: the ledger ribbon. 20s+ check: continuous pen motion.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g011",
+   "start": 173.066667,
+   "end": 232.333333,
+   "kind": "diagram",
+   "class": "segment",
+   "startFrame": 5192,
+   "endFrame": 6970,
+   "scene": "map",
+   "cues": [
+    [
+     173.567,
+     174.368
+    ],
+    [
+     176.649,
+     177.19
+    ],
+    [
+     186.756,
+     187.557
+    ],
+    [
+     193.101,
+     194.201
+    ],
+    [
+     197.944,
+     198.324
+    ],
+    [
+     204.779,
+     205.779
+    ],
+    [
+     210.461,
+     210.941
+    ],
+    [
+     214.603,
+     215.103
+    ],
+    [
+     218.985,
+     220.225
+    ],
+    [
+     225.708,
+     226.648
+    ]
+   ],
+   "cuePhrases": [
+    "Five layers",
+    "Hardware",
+    "Model server",
+    "port 8000",
+    "Model:",
+    "262,144",
+    "Network",
+    "tailnet",
+    "client plus memory",
+    "Obsidian Sync"
+   ],
+   "direction": "MAP first visit. Five-layer stack bottom to top on paper, container fills as layers land one per cue (stepBuild oneElementPerCue): box chip (Hardware), server rack (vLLM, :8000), brain jar (Model, 262,144 chip), gate (ufw+tailnet), laptop+vault (harness, Sync arrows). Unlit slots faint from first frame. Edges stop 22px short of nodes, labels on paper backing. Idle motion on the inter-cue gaps (longest 9.6s): link dots travel the edges between landed layers, sync arrows pulse. Same geometry returns in ch12 payoff.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g012",
+   "start": 232.333333,
+   "end": 246.3,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 6970,
+   "endFrame": 7389,
+   "scene": "analogy",
+   "cues": [
+    [
+     232.823,
+     233.543
+    ],
+    [
+     235.384,
+     235.724
+    ],
+    [
+     236.305,
+     237.505
+    ],
+    [
+     240.267,
+     240.907
+    ]
+   ],
+   "cuePhrases": [
+    "fuel tank",
+    "weights",
+    "conversation cache",
+    "bigger tank"
+   ],
+   "direction": "Drawn analogy: a fuel tank (line art) filling; two pipes draw from the same tank, one labeled by icon to a brain (weights), one to a speech bubble stack (cache). Bigger tank frame: gauge needle sweeps to 128. Land on cues. Accent once: the fill line.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g013",
+   "start": 246.3,
+   "end": 263.333333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 7389,
+   "endFrame": 7900,
+   "scene": "analogy",
+   "cues": [
+    [
+     246.811,
+     247.531
+    ],
+    [
+     248.932,
+     250.253
+    ],
+    [
+     253.034,
+     253.675
+    ],
+    [
+     256.776,
+     257.857
+    ],
+    [
+     260.688,
+     261.231
+    ]
+   ],
+   "cuePhrases": [
+    "three locks",
+    "firewall is the gate",
+    "front door",
+    "safe in the bedroom",
+    "all three"
+   ],
+   "direction": "Drawn analogy: house elevation, three locks close in spoken order: garden gate swings shut (firewall), front door deadbolts (keyhole key turns), bedroom window safe clicks (key chip). Each close lands on its cue word with a soft thud sfx. Final: all three state chips lit, brain jar sleeping inside. Accent once: the last bolt.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g014",
+   "start": 263.333333,
+   "end": 271.833333,
+   "kind": "broll-slot",
+   "class": "segment",
+   "startFrame": 7900,
+   "endFrame": 8155,
+   "cues": [
+    [
+     263.823,
+     264.423
+    ],
+    [
+     264.844,
+     265.484
+    ]
+   ],
+   "cuePhrases": [
+    "Unboxing",
+    "5 minutes"
+   ],
+   "direction": "Real photos (CC BY-SA, Daniel Lu): spark-oblique hero slow 1.03 drift + foam-insert cut on \"5 minutes\". Attribution rides the end card (g071). Ken Burns only, no AI footage.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g015",
+   "start": 271.833333,
+   "end": 278.466667,
+   "kind": "diagram",
+   "class": "segment",
+   "startFrame": 8155,
+   "endFrame": 8354,
+   "cues": [
+    [
+     272.348,
+     273.509
+    ],
+    [
+     276.41,
+     277.031
+    ]
+   ],
+   "cuePhrases": [
+    "one Ethernet cable",
+    "first-boot"
+   ],
+   "direction": "Line build: Spark box + laptop + router glyph; one cable draws port to port on cue, link dot travels it, then a first-boot checklist chip (3 rows, all pre-checked) taps in. Accent once: the link dot.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g016",
+   "start": 278.466667,
+   "end": 289.033333,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 8354,
+   "endFrame": 8671,
+   "cues": [
+    [
+     278.952,
+     279.993
+    ],
+    [
+     286.156,
+     287.017
+    ]
+   ],
+   "cuePhrases": [
+    "isolation story",
+    "chapter five"
+   ],
+   "direction": "Teaser card: a curtain line-art half drawn with \"ch. 5\" pinned on it, curtain edge drifts (idle motion). Sets the plan-vs-reality arc without spoiling it. Accent once: the pin.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g017",
+   "start": 289.033333,
+   "end": 300.9,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 8671,
+   "endFrame": 9027,
+   "cues": [
+    [
+     289.518,
+     290.319
+    ],
+    [
+     293.272,
+     294.232
+    ],
+    [
+     294.472,
+     295.333
+    ]
+   ],
+   "cuePhrases": [
+    "NVIDIA Sync",
+    "SSH keys",
+    "port forwarding"
+   ],
+   "direction": "Rendered macOS Sync window (designed chrome, device names placeholdered DEVICE-A/B), pair-animation: two device chips link on cue. SSH key + port chips tap in beside it on their words. Real product UI is rendered-not-recorded (no Mac screen capture available); labeled as such in notes.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g018",
+   "start": 300.9,
+   "end": 316.633333,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 9027,
+   "endFrame": 9499,
+   "cues": [
+    [
+     301.416,
+     302.397
+    ],
+    [
+     304.938,
+     306.319
+    ]
+   ],
+   "cuePhrases": [
+    "update everything",
+    "DGX Dashboard"
+   ],
+   "direction": "Instruction card: firmware queue, three steps land staggered (dashboard -> firmware -> reboots handled). One accent: current step chip. Icons not words where possible. Idle motion on the 10.3s tail: firmware progress bar advances slowly, current-step chip pulses.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g019",
+   "start": 316.633333,
+   "end": 323.633333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 9499,
+   "endFrame": 9709,
+   "cues": [
+    [
+     317.145,
+     318.165
+    ],
+    [
+     319.446,
+     321.047
+    ]
+   ],
+   "cuePhrases": [
+    "100 updates",
+    "not start this mid-job"
+   ],
+   "direction": "RENDERED apt terminal (caption chip \"rendered\": day-one upgradable list is not reproducible today, honesty over faking): ~100 updates line inside designed terminal chrome, the \"100\" highlighted once. Real ch11-apt tail (captures.json) shows beside it as the present-day pair (chip \"71 to install today\", count-up on cue).",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g020",
+   "start": 323.633333,
+   "end": 329.533333,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 9709,
+   "endFrame": 9886,
+   "cues": [
+    [
+     324.135,
+     325.497
+    ],
+    [
+     327.261,
+     327.742
+    ]
+   ],
+   "cuePhrases": [
+    "stops on every reboot",
+    "chapter six"
+   ],
+   "direction": "Forward-pointer card: server chip lit, power-cycle arrow, server chip dark (the failure foreshadowed, one clean state change), \"ch. 6\" pin lands. Matches g014 curtain motif.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g021",
+   "start": 329.533333,
+   "end": 340.866667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 9886,
+   "endFrame": 10226,
+   "cues": [
+    [
+     330.038,
+     330.599
+    ],
+    [
+     332.36,
+     333.84
+    ]
+   ],
+   "cuePhrases": [
+    "the router",
+    "plan and my reality"
+   ],
+   "direction": "Chapter title beat: split composition, blueprint corner (plan) vs sketch corner (reality), both draw simultaneously. Sets the visual grammar for the chapter (blue = plan ink, real = accent ink... NO blue: blueprint = $muted dashed, reality = $ink solid, accent once).",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g022",
+   "start": 340.866667,
+   "end": 366.166667,
+   "kind": "diagram",
+   "class": "segment",
+   "startFrame": 10226,
+   "endFrame": 10985,
+   "cues": [
+    [
+     341.364,
+     342.125
+    ],
+    [
+     349.469,
+     349.889
+    ],
+    [
+     360.819,
+     361.939
+    ],
+    [
+     362.52,
+     363.64
+    ],
+    [
+     363.881,
+     364.401
+    ]
+   ],
+   "cuePhrases": [
+    "own subnet",
+    "air gap",
+    "no apt updates",
+    "no Docker pulls",
+    "no model"
+   ],
+   "direction": "Plan diagram builds confident (muted dashed blueprint): travel router box, WAN port empty, spark inside own subnet, \"no traffic in/out\" arcs. Then three denial stamps land on the three \"no\" cues, each stamp a red-free $ink X-chip. Idle motion in the static stretches (10.9s): blueprint dashes march (deterministic dash-offset crawl), arcs shimmer. Hero: the lonely router box.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g023",
+   "start": 366.166667,
+   "end": 385.666667,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 10985,
+   "endFrame": 11570,
+   "scene": "contrast",
+   "cues": [
+    [
+     366.662,
+     367.763
+    ],
+    [
+     377.868,
+     378.629
+    ],
+    [
+     380.009,
+     380.55
+    ],
+    [
+     380.69,
+     381.31
+    ],
+    [
+     381.55,
+     382.171
+    ]
+   ],
+   "cuePhrases": [
+    "reality set in",
+    "main network",
+    "One cable",
+    "one subnet",
+    "one address"
+   ],
+   "direction": "Match-cut from the g022 blueprint: plan panel shrinks to a thumbnail corner while the reality panel draws solid: main router, spark cable lands on \"one cable\", then two chips (1 subnet, 1 address) tap in. Equal weights: plan thumbnail keeps its frame, it is advice not a joke. Idle motion: link dot travels the cable after landing.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g024",
+   "start": 385.666667,
+   "end": 400.666667,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 11570,
+   "endFrame": 12020,
+   "cues": [
+    [
+     386.173,
+     387.514
+    ],
+    [
+     389.506,
+     391.267
+    ],
+    [
+     395.11,
+     396.271
+    ],
+    [
+     397.792,
+     398.312
+    ]
+   ],
+   "cuePhrases": [
+    "firewall on the box",
+    "denies everything coming in",
+    "port 8000",
+    "tailnet"
+   ],
+   "direction": "Real capture (ch07-ufw) inside designed terminal chrome beside a flat-LAN mini-map: as each cue lands, the matching row in the table highlights once, arrow from arrow to the two allow rows. Honest caption chip: \"real ufw status, Virinchi\".",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g025",
+   "start": 400.666667,
+   "end": 422,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 12020,
+   "endFrame": 12660,
+   "cues": [
+    [
+     401.154,
+     401.935
+    ],
+    [
+     407.959,
+     408.359
+    ],
+    [
+     411.862,
+     413.083
+    ]
+   ],
+   "cuePhrases": [
+    "not the same",
+    "neighbor",
+    "close every door"
+   ],
+   "direction": "Pull-quote card (verbatim quote lands on cue, display serif 64px): the honest distinction. Two house silhouettes: neighbor door open-ish vs outside wall closed. Equal ink weight; the concession line is not quieter than the claim. Idle on the 8.9s hold after the quote lands: letter-spacing breathes a hair, wall hatching redraws stroke by stroke.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g026",
+   "start": 422,
+   "end": 447.966667,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 12660,
+   "endFrame": 13439,
+   "scene": "strike-list",
+   "cues": [
+    [
+     422.493,
+     423.334
+    ],
+    [
+     427.737,
+     428.658
+    ],
+    [
+     435.642,
+     436.543
+    ],
+    [
+     437.924,
+     439.025
+    ],
+    [
+     440.506,
+     441.326
+    ],
+    [
+     441.647,
+     442.327
+    ]
+   ],
+   "cuePhrases": [
+    "Router mode",
+    "WPA2",
+    "WPS off",
+    "UPnP off",
+    "port forwards",
+    "DMZ"
+   ],
+   "direction": "Advice strike-list, six rows land on their cues (router mode, WPA2 20-char, WPS off, UPnP off, no port forwards, no DMZ/remote admin). \"advice card\" ribbon because the author stayed flat. Continuous row motion satisfies 20s rule.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g027",
+   "start": 447.966667,
+   "end": 472.533333,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 13439,
+   "endFrame": 14176,
+   "cues": [
+    [
+     448.483,
+     449.704
+    ],
+    [
+     451.105,
+     452.486
+    ],
+    [
+     453.586,
+     454.387
+    ],
+    [
+     455.367,
+     456.588
+    ],
+    [
+     460.251,
+     461.011
+    ],
+    [
+     470.397,
+     470.937
+    ]
+   ],
+   "cuePhrases": [
+    "stops being optional",
+    "hide the SSID",
+    "WAN pings",
+    "MAC allowlist",
+    "speed bumps",
+    "treat these"
+   ],
+   "direction": "Two states: firewall-on-box chip lights (the real control, accent once), then three speed-bump icons (SSID eye, ping block, MAC list) dim to gray on \"speed bumps\" with a small \"spoofable\" tag. \"Do the real settings first\" lands as the struck checklist from above dimming to background. Idle motion on the 9.4s tail: packet ticks knock and bounce off the wall glyph, firewall chip pulses.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g028",
+   "start": 472.533333,
+   "end": 480.166667,
+   "kind": "zoom",
+   "class": "segment",
+   "startFrame": 14176,
+   "endFrame": 14405,
+   "scene": "lens",
+   "cues": [
+    [
+     473.029,
+     474.109
+    ],
+    [
+     474.81,
+     475.13
+    ],
+    [
+     477.451,
+     478.671
+    ]
+   ],
+   "cuePhrases": [
+    "vLLM",
+    "engine",
+    "over an API"
+   ],
+   "direction": "MAP second visit: lens grows from the Model server node of the ch03 stack (returns same geometry, node lit this visit), contents: engine cylinder loading the brain jar, API pipe sprouting. Node stays visible on leader. Closes before next part.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g029",
+   "start": 480.166667,
+   "end": 493.533333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 14405,
+   "endFrame": 14806,
+   "cues": [
+    [
+     480.652,
+     481.192
+    ],
+    [
+     485.634,
+     486.695
+    ],
+    [
+     488.295,
+     489.456
+    ]
+   ],
+   "cuePhrases": [
+    "Docker",
+    "published recipe",
+    "this exact box"
+   ],
+   "direction": "Rendered recipe page (build.nvidia.com/spark/vllm/advanced, designed mock, URL legible once on cue), container whale chip + docker pull line types in. The one spoken mention of the URL: make it readable for 2s.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g030",
+   "start": 493.533333,
+   "end": 525.233333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 14806,
+   "endFrame": 15757,
+   "cues": [
+    [
+     494.038,
+     495.278
+    ],
+    [
+     496.759,
+     497.799
+    ],
+    [
+     498.62,
+     498.92
+    ],
+    [
+     507.623,
+     508.263
+    ],
+    [
+     511.123,
+     513.084
+    ]
+   ],
+   "cuePhrases": [
+    "where the money goes",
+    "max-model-len",
+    "262,144",
+    "fp8",
+    "0.8"
+   ],
+   "direction": "Real launcher capture (captures.json ch06-launcher) in designed terminal chrome; per-cue the flag highlights once (max-model-len, then kv-cache-dtype fp8 + gpu-memory-utilization 0.8 together on memory words). Memory split bar appears under the flags: weights block + cache block + OS slack to 121. Key shows REDACTED (already scrubbed). Idle motion on the 12.2s tail: terminal output scrolls gently, split-bar boundary breathes.",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g031",
+   "start": 525.233333,
+   "end": 536.9,
+   "kind": "diagram",
+   "class": "segment",
+   "startFrame": 15757,
+   "endFrame": 16107,
+   "cues": [
+    [
+     525.748,
+     527.428
+    ],
+    [
+     527.708,
+     528.208
+    ],
+    [
+     529.929,
+     530.289
+    ]
+   ],
+   "cuePhrases": [
+    "draft a few tokens ahead",
+    "check them",
+    "speed"
+   ],
+   "direction": "Drawn draft-and-check: brain glyph drafts four ghost tokens forward, verifier ticks three, one re-drawn; speed arrow lengthens. Loops once per beat (loop anatomy: two beats of the cycle visible). Accent once: the accepted run.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g032",
+   "start": 536.9,
+   "end": 553.933333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 16107,
+   "endFrame": 16618,
+   "cues": [
+    [
+     537.415,
+     537.835
+    ],
+    [
+     538.456,
+     539.276
+    ],
+    [
+     543.037,
+     543.858
+    ],
+    [
+     545.118,
+     545.819
+    ]
+   ],
+   "cuePhrases": [
+    "thinking",
+    "tool calls",
+    "max-num-seqs",
+    "8 requests"
+   ],
+   "direction": "Same launcher chrome, remaining flags highlight per cue; eight request slots light as dots filling a queue bar on \"eight requests run at once\". Slot dots are the hero; one accent on the lit row. Idle: lit slots tick over like a served queue.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g033",
+   "start": 553.933333,
+   "end": 579.833333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 16618,
+   "endFrame": 17395,
+   "scene": "self-demonstrating",
+   "cues": [
+    [
+     554.442,
+     555.422
+    ],
+    [
+     566.134,
+     566.734
+    ],
+    [
+     573.836,
+     574.956
+    ]
+   ],
+   "cuePhrases": [
+    "Sync disconnected",
+    "not there",
+    "life expectancy"
+   ],
+   "direction": "The demo scene: designed (RENDERED chip, per the rendered-UI rule) Sync-panel mock disconnects on cue (link dot dies), docker ps panel redraws EMPTY on \"not there\" (a struck row where the container was), then a coffin-shaped login-session timer card on \"life expectancy\". Frame-exact, no footage; the graphic IS the demo (self-demonstrating). Idle: coffin-timer second hand ticks. Accent once: the empty row.",
+   "sfx": "glitch",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g034",
+   "start": 579.833333,
+   "end": 590.333333,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 17395,
+   "endFrame": 17710,
+   "cues": [
+    [
+     580.318,
+     581.198
+    ],
+    [
+     583.059,
+     584.279
+    ],
+    [
+     585.019,
+     585.599
+    ]
+   ],
+   "cuePhrases": [
+    "write my own",
+    "restart policy",
+    "survives"
+   ],
+   "direction": "Fix card: four chips land (detached, restart=unless-stopped, host net, cache mounted) then a shield outline closes around them on \"survives\". Matches g013 chips. Accent once: the shield.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g035",
+   "start": 590.333333,
+   "end": 603.166667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 17710,
+   "endFrame": 18095,
+   "cues": [
+    [
+     590.841,
+     591.461
+    ],
+    [
+     592.793,
+     594.354
+    ],
+    [
+     598.856,
+     600.036
+    ]
+   ],
+   "cuePhrases": [
+    "Generate it",
+    "file only you can read",
+    "reads on startup"
+   ],
+   "direction": "Key-to-file sequence: key glyph generates (hex stream blurs, never legible), drops into a file chip ~/.vllm_api_key with a lock + chmod-600 tag on cue. Arrow from launcher to file on \"reads on startup\". Accent once: the lock.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g036",
+   "start": 603.166667,
+   "end": 619.633333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 18095,
+   "endFrame": 18589,
+   "cues": [
+    [
+     603.678,
+     604.418
+    ],
+    [
+     605.819,
+     608.12
+    ],
+    [
+     609.36,
+     610.261
+    ],
+    [
+     610.541,
+     611.761
+    ],
+    [
+     613.042,
+     613.662
+    ]
+   ],
+   "cuePhrases": [
+    "Docker run",
+    "restart policy of unless-stopped",
+    "Host networking",
+    "GPU access",
+    "mounted in"
+   ],
+   "direction": "Full real launcher (ch06-launcher) types in line by line on the cue words (detached+restart, host net+GPU, mount). This is the payoff of the flags beat: whole script visible, key line reads API_KEY from file (scrubbed). Accent once: restart policy token.",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g037",
+   "start": 619.633333,
+   "end": 645.433333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 18589,
+   "endFrame": 19363,
+   "scene": "strike-list",
+   "cues": [
+    [
+     620.145,
+     620.805
+    ],
+    [
+     623.613,
+     624.674
+    ],
+    [
+     627.074,
+     627.795
+    ],
+    [
+     632.636,
+     633.656
+    ]
+   ],
+   "cuePhrases": [
+    "three ways",
+    "restart policy",
+    "logs show",
+    "gets a 401"
+   ],
+   "direction": "Three verification rows strike in on cues, each a real mini-capture thumbnail (ch06-restart-policy, ch06-log-loading \"Model loading took\", ch09-curl 401 stamp) inside designed chrome. Then 401 chip zooms slightly as the meaning line lands. Idle motion between rows: thumbnails scroll gently.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g038",
+   "start": 645.433333,
+   "end": 664.633333,
+   "kind": "stat",
+   "class": "segment",
+   "startFrame": 19363,
+   "endFrame": 19939,
+   "scene": "unit-dots",
+   "cues": [
+    [
+     645.94,
+     646.9
+    ],
+    [
+     649.601,
+     649.881
+    ],
+    [
+     650.581,
+     652.002
+    ],
+    [
+     653.664,
+     655.906
+    ]
+   ],
+   "cuePhrases": [
+    "one memory pool",
+    "free",
+    "not nvidia-smi",
+    "103 of 121"
+   ],
+   "direction": "unitDots: 121 dots grid, key \"1 dot = 1 GiB\", 103 lit as two clusters (weights + cache), real free -h strip (ch06-memory capture) along the bottom. nvidia-smi \"N/A\" line stamps then fades (the honest-check gag). Count-up lands on the spoken number. Idle: a few unlit dots flicker like allocation churn. Accent once: the lit set.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g039",
+   "start": 664.633333,
+   "end": 670.566667,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 19939,
+   "endFrame": 20117,
+   "cues": [
+    [
+     665.134,
+     665.695
+    ],
+    [
+     667.796,
+     668.237
+    ]
+   ],
+   "cuePhrases": [
+    "20 minutes",
+    "still up"
+   ],
+   "direction": "Real ch06-container capture (docker ps) in chrome; clock-hand overlay sweeps 20min over the terminal, the \"Up 9 days\" STATUS cell highlights on \"still up\" (the understatement is the joke: 9 days >> 20 min). Idle: clock hand keeps sweeping. Accent once: the Up line.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g040",
+   "start": 670.566667,
+   "end": 687.8,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 20117,
+   "endFrame": 20634,
+   "scene": "strike-list",
+   "cues": [
+    [
+     671.069,
+     671.369
+    ],
+    [
+     676.753,
+     677.734
+    ],
+    [
+     678.114,
+     678.914
+    ],
+    [
+     679.695,
+     681.236
+    ]
+   ],
+   "cuePhrases": [
+    "audit",
+    "who had logged in",
+    "what was listening",
+    "firewall actually said"
+   ],
+   "direction": "Audit clipboard restage (not a fourth terminal strike-list, keeps the seam with g037 varied): a clipboard sheet draws, three command rows type onto it on cues (last, ss -tlnp, cat /tmp/ufw-status.txt), each with its real-capture thumbnail clipped beside it, output scrolls gently (idle). \"audit before trust\" stamp lands on the first cue. Three rows, equal weight.",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g041",
+   "start": 687.8,
+   "end": 695.133333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 20634,
+   "endFrame": 20854,
+   "cues": [
+    [
+     688.301,
+     689.041
+    ],
+    [
+     692.323,
+     693.144
+    ]
+   ],
+   "cuePhrases": [
+    "good news",
+    "my own key"
+   ],
+   "direction": "Real ch07-audit-last capture in chrome: login rows list, each row gets a drawn tick on cue (wins marked as loudly as misses rule); caption chip \"real last(1), Virinchi\". Accent once: the ticks.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g042",
+   "start": 695.133333,
+   "end": 712.566667,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 20854,
+   "endFrame": 21377,
+   "cues": [
+    [
+     695.646,
+     697.267
+    ],
+    [
+     702.625,
+     705.766
+    ],
+    [
+     708.286,
+     709.707
+    ]
+   ],
+   "cuePhrases": [
+    "Password logins are off",
+    "00-hardening.conf",
+    "refused my password"
+   ],
+   "direction": "Two real captures side by side: the keys-only grep (ch07-keys-only, PasswordAuthentication no) with the drop-in path labeled, and the client-side refusal line (ch07-password-refused, forced password auth from the Mac). The refusal lands on its cue with a denied-stamp. Equal weight, no embellishment.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g043",
+   "start": 712.566667,
+   "end": 731.066667,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 21377,
+   "endFrame": 21932,
+   "cues": [
+    [
+     713.068,
+     714.068
+    ],
+    [
+     716.909,
+     717.909
+    ],
+    [
+     720.23,
+     721.39
+    ],
+    [
+     725.071,
+     726.151
+    ]
+   ],
+   "cuePhrases": [
+    "active and small",
+    "Look at the table",
+    "port 8000",
+    "tailnet interface"
+   ],
+   "direction": "Full real ufw table (ch07-ufw) takeover-sized inside chrome: rows light per cue (subnet pair, then tailscale0 pair), door outline drawn around the table (the six rules = the whole door), 22px gaps kept from labels. Accent once: the tailscale0 rows.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g044",
+   "start": 731.066667,
+   "end": 743.4,
+   "kind": "diagram",
+   "class": "segment",
+   "startFrame": 21932,
+   "endFrame": 22302,
+   "cues": [
+    [
+     731.573,
+     732.454
+    ],
+    [
+     732.714,
+     733.915
+    ],
+    [
+     737.938,
+     738.959
+    ]
+   ],
+   "cuePhrases": [
+    "host networking",
+    "no published ports",
+    "never bypasses"
+   ],
+   "direction": "Two paths: top path -p publish bypasses the wall (muted, crossed out), bottom path host networking goes through ufw (solid, lit, dots travel). The lit path is the hero; crossed path stays readable (advice not gag). Accent once: the traveling dots.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g045",
+   "start": 743.4,
+   "end": 782.2,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 22302,
+   "endFrame": 23466,
+   "scene": "contrast",
+   "cues": [
+    [
+     743.903,
+     744.743
+    ],
+    [
+     748.146,
+     749.567
+    ],
+    [
+     761.471,
+     762.712
+    ],
+    [
+     777.922,
+     779.143
+    ],
+    [
+     779.843,
+     780.584
+    ]
+   ],
+   "cuePhrases": [
+    "less good news",
+    "binds every interface",
+    "command-line flag",
+    "environment variable",
+    "next patch"
+   ],
+   "direction": "Honest rows at the same type floor and stamp weight as the win beats (g041 ticks, g051 200-stamp): 0.0.0.0 bind row (mini socket fan drawing) and cmdline-key row (ps output mock, key REDACTED, labeled rendered); a \"next patch: env var\" arrow chip lands on cue. One accent shared by the two row heads, equal to the win accents. No dimming, no apology music. Idle: socket fan rotates.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g046",
+   "start": 782.2,
+   "end": 806.166667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 23466,
+   "endFrame": 24185,
+   "cues": [
+    [
+     782.705,
+     783.686
+    ],
+    [
+     784.206,
+     785.227
+    ],
+    [
+     785.487,
+     786.648
+    ],
+    [
+     794.156,
+     795.637
+    ]
+   ],
+   "cuePhrases": [
+    "did not install",
+    "fail to ban",
+    "unattended upgrades",
+    "last two priorities"
+   ],
+   "direction": "Two gray (never red) cards land on their names at the same type floor as the win stamps (160px heads), \"not installed\" chip on each, real is-active inactive lines inside them at the same 26px caption floor as win captions. Ranking line \"last two priorities, not my first four\" lands struck-through-style honest. Accent parity with wins: one accent per card plus the ranking underline. Idle: cards swing gently on their pins.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g047",
+   "start": 806.166667,
+   "end": 825.8,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 24185,
+   "endFrame": 24774,
+   "scene": "analogy",
+   "cues": [
+    [
+     806.671,
+     807.171
+    ],
+    [
+     814.717,
+     815.638
+    ],
+    [
+     819.44,
+     820.681
+    ],
+    [
+     822.082,
+     822.703
+    ],
+    [
+     823.703,
+     824.284
+    ]
+   ],
+   "cuePhrases": [
+    "one door",
+    "two garages",
+    "starts with 100",
+    "encrypted",
+    "no port"
+   ],
+   "direction": "Drawn analogy: two garages (line art), tunnel bores between them on \"private tunnel\", spark chip one side, devices the other, a single door with a key chip on \"one door\"; 100.x address tags appear, lock icon on \"encrypted\", and a port-forward sign explicitly absent (empty bracket). Accent once: the key.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g048",
+   "start": 825.8,
+   "end": 844.566667,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 24774,
+   "endFrame": 25337,
+   "cues": [
+    [
+     826.305,
+     826.825
+    ],
+    [
+     831.741,
+     833.162
+    ],
+    [
+     836.705,
+     837.866
+    ],
+    [
+     842.27,
+     843.171
+    ]
+   ],
+   "cuePhrases": [
+    "Install",
+    "two firewall rules",
+    "tailscale status",
+    "100 addresses"
+   ],
+   "direction": "Real ch08-spark-side capture (tailscale status + addr) in chrome; peer rows highlight on cue. NOTE: Mac-side peers simulated (author travel mac), styled to match; caption chip says \"Spark side real\". Accent once: the 100 column.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g049",
+   "start": 844.566667,
+   "end": 877.2,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 25337,
+   "endFrame": 26316,
+   "scene": "contrast",
+   "cues": [
+    [
+     845.053,
+     846.134
+    ],
+    [
+     852.199,
+     853.54
+    ],
+    [
+     854.822,
+     855.562
+    ],
+    [
+     863.729,
+     864.49
+    ],
+    [
+     867.39,
+     869.011
+    ]
+   ],
+   "cuePhrases": [
+    "hour I wasted",
+    "curl just hung",
+    "Two causes",
+    "not one of them",
+    "not actually on the tailnet"
+   ],
+   "direction": "Spinner terminal on \"curl just hung\" (the hang must feel real: cursor blinks, clock hand crawls), then two cause cards equal weight land on cues: firewall-missing-row diagram (one row absent, hole visible) and off-tailnet device (chip without the 100 tag, packet fades mid-air). Hero: the hanging cursor.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g050",
+   "start": 877.2,
+   "end": 890.633333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 26316,
+   "endFrame": 26719,
+   "scene": "contrast",
+   "cues": [
+    [
+     877.693,
+     878.233
+    ],
+    [
+     879.254,
+     880.254
+    ],
+    [
+     882.394,
+     882.915
+    ],
+    [
+     884.215,
+     885.235
+    ]
+   ],
+   "cuePhrases": [
+    "timeout",
+    "silently dropping",
+    "refused",
+    "nothing is listening"
+   ],
+   "direction": "Two terminal cards side by side equal weight: left a curl that fades to nothing (packets dissolving mid-wire, \"dropping\" mark), right an instant \"Connection refused\" line (empty port glyph, nothing behind the counter). Rule-of-thumb stamp lands center-low, tattooed-hint icon. Accent once per card max.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g051",
+   "start": 890.633333,
+   "end": 910.9,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 26719,
+   "endFrame": 27327,
+   "cues": [
+    [
+     891.129,
+     892.29
+    ],
+    [
+     894.971,
+     896.511
+    ],
+    [
+     897.772,
+     898.692
+    ],
+    [
+     903.074,
+     904.535
+    ]
+   ],
+   "cuePhrases": [
+    "verify in order",
+    "100 address of its own",
+    "Tailscale ping",
+    "a 401 means"
+   ],
+   "direction": "Three-step capture sequence: ip addr tailscale0 100 line (RENDERED, chip: Mac tailscale CLI unavailable for the ping demo, line drawn from the real ch08-spark-side address) and tailscale ping ok (RENDERED, same chip) land on cues, then the real ch08-spark-side curl \"via tailnet: 200\" stamp (captured). Steps check off top-down. The 200 is the green light (wins loud): stamp is full size.",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g052",
+   "start": 910.9,
+   "end": 936.933333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 27327,
+   "endFrame": 28108,
+   "cues": [
+    [
+     911.398,
+     911.978
+    ],
+    [
+     916.22,
+     917.38
+    ],
+    [
+     920.609,
+     922.21
+    ],
+    [
+     926.692,
+     927.712
+    ]
+   ],
+   "cuePhrases": [
+    "at login",
+    "enabled and running",
+    "disable key expiry",
+    "breaks silently"
+   ],
+   "direction": "Rendered admin console (designed mock, rendered chip per the rendered-UI rule, account fields placeholdered): key-expiry toggle row lands, cursor flips it off on cue, \"expires never\" chip; a silent-calendar icon fades behind it on \"breaks silently\" (the trap made visible). Idle: console cursor blinks, field caret pulses. Accent once: the toggle.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g053",
+   "start": 936.933333,
+   "end": 945.266667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 28108,
+   "endFrame": 28358,
+   "cues": [
+    [
+     937.417,
+     938.618
+    ],
+    [
+     939.218,
+     939.858
+    ],
+    [
+     941.819,
+     943.1
+    ]
+   ],
+   "cuePhrases": [
+    "cellular hotspot",
+    "SSH",
+    "hostname comes back"
+   ],
+   "direction": "Phone glyph on hotspot waves (no wifi = cellular bars), ssh line types to 100.x (masked already), hostname echo returns as a stamp chip on \"comes back\". Small \"away from home\" scene tag. Accent once: the echo stamp.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g054",
+   "start": 945.266667,
+   "end": 966.533333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 28358,
+   "endFrame": 28996,
+   "cues": [
+    [
+     945.766,
+     946.306
+    ],
+    [
+     948.827,
+     949.907
+    ],
+    [
+     955.169,
+     956.73
+    ],
+    [
+     962.012,
+     962.732
+    ]
+   ],
+   "cuePhrases": [
+    "every day",
+    "DeepSeek harness",
+    "memory lives in files",
+    "only client"
+   ],
+   "direction": "Real DeepSeek Harness session on the Mac [NEEDS USER SCREENSHOT: 10s session clip, secrets redacted, user-approved before build]. Chat pane drifts slowly (live session feel), memory-files chip + out-of-way feather icon land on cues. Desk shows one laptop + one client icon.",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g055",
+   "start": 966.533333,
+   "end": 989.933333,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 28996,
+   "endFrame": 29698,
+   "cues": [
+    [
+     967.034,
+     968.355
+    ],
+    [
+     970.876,
+     971.716
+    ],
+    [
+     976.926,
+     978.247
+    ],
+    [
+     979.048,
+     981.39
+    ],
+    [
+     986.234,
+     987.275
+    ]
+   ],
+   "cuePhrases": [
+    "an address and a key",
+    "LAN address",
+    "the 100 address",
+    "only the port 8000 changes",
+    "stored in a file"
+   ],
+   "direction": "Settings card, placeholders only (<LAN-IP>, <100.x-IP>, <key-file-path>): two fields land on cues, a swap-arrow shows LAN->100 address exchange on the travel clause, port 8000 stays fixed (it is the one constant). Key row reuses the g032 key-file chip (state continuity).",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g056",
+   "start": 989.933333,
+   "end": 1007.1,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 29698,
+   "endFrame": 30213,
+   "cues": [
+    [
+     990.417,
+     991.058
+    ],
+    [
+     996.783,
+     998.344
+    ],
+    [
+     999.585,
+     1000.465
+    ],
+    [
+     1000.686,
+     1001.006
+    ]
+   ],
+   "cuePhrases": [
+    "model name",
+    "FlashNext FP4",
+    "Tool calling",
+    "thinking"
+   ],
+   "direction": "Chips card: model-name chip types (serves whatever vLLM serves), then two callback chips (tool-call parser, reasoning parser) fly in from the flags terminal thumbnail: explicit callback to ch06, same chip art (recurring object rule). Idle: chips bob on settle.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g057",
+   "start": 1007.1,
+   "end": 1016.333333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 30213,
+   "endFrame": 30490,
+   "cues": [
+    [
+     1007.598,
+     1008.659
+    ],
+    [
+     1010.76,
+     1011.34
+    ],
+    [
+     1012.881,
+     1013.922
+    ]
+   ],
+   "cuePhrases": [
+    "test the endpoint",
+    "One curl",
+    "five words back"
+   ],
+   "direction": "Real ch09-curl capture: no-key 401 / right-key 200 stamps land first (recap, small), then the completion types out word by word, \"I will reply with words\" five tokens counting on cue. Key shows Bearer $VLLM_KEY (never expanded). Hero: the five words.",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g058",
+   "start": 1016.333333,
+   "end": 1026,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 30490,
+   "endFrame": 30780,
+   "cues": [
+    [
+     1016.824,
+     1019.586
+    ],
+    [
+     1022.528,
+     1024.149
+    ]
+   ],
+   "cuePhrases": [
+    "http, not https",
+    "Tailscale already encrypts"
+   ],
+   "direction": "URL card: http:// highlights (deliberately not-secure glyph, honest), then tunnel shield draws over it on the Tailscale clause. One accent: the shield. Verbatim quote line small under it.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g059",
+   "start": 1026,
+   "end": 1044.766667,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 30780,
+   "endFrame": 31343,
+   "scene": "analogy",
+   "cues": [
+    [
+     1026.508,
+     1027.489
+    ],
+    [
+     1034.673,
+     1035.814
+    ],
+    [
+     1037.515,
+     1038.075
+    ],
+    [
+     1039.696,
+     1040.096
+    ],
+    [
+     1040.276,
+     1040.877
+    ],
+    [
+     1041.357,
+     1042.037
+    ],
+    [
+     1042.317,
+     1042.918
+    ]
+   ],
+   "cuePhrases": [
+    "forgets everything",
+    "markdown files",
+    "Buddhi",
+    "Areas",
+    "Projects",
+    "Resources",
+    "Archives"
+   ],
+   "direction": "Drawn vault: oblivion fog clears on cue 1 (\"forgets everything\"), then four hanging folders build one per cue (Areas/Projects/Resources/Archives). Note glyphs (plain md page marks) settle into folders. Hero: the vault, ink solid against clearing fog outline. Accent once: the Buddhi nameplate.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g060",
+   "start": 1044.766667,
+   "end": 1062.133333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 31343,
+   "endFrame": 31864,
+   "cues": [
+    [
+     1045.259,
+     1046.34
+    ],
+    [
+     1046.62,
+     1048.461
+    ],
+    [
+     1050.862,
+     1052.243
+    ],
+    [
+     1057.767,
+     1058.227
+    ]
+   ],
+   "cuePhrases": [
+    "file on my disk",
+    "Obsidian is the window",
+    "harness reads and writes",
+    "correct"
+   ],
+   "direction": "Real Obsidian window capture [NEEDS USER SCREENSHOT: vault opened, note titles placeholdered, user-approved], with two cursor chips (you + harness) editing the same file line on \"harness reads and writes\": the shared-files idea made literal. A pencil-correct mark lands on \"correct\". Accent once: the shared cursor. Idle: caret blinks, list scrolls a hair.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g061",
+   "start": 1062.133333,
+   "end": 1074.066667,
+   "kind": "diagram",
+   "class": "segment",
+   "startFrame": 31864,
+   "endFrame": 32222,
+   "cues": [
+    [
+     1062.63,
+     1063.951
+    ],
+    [
+     1065.252,
+     1066.153
+    ],
+    [
+     1066.213,
+     1067.053
+    ],
+    [
+     1068.815,
+     1069.795
+    ]
+   ],
+   "cuePhrases": [
+    "one paid subscription",
+    "Obsidian Sync",
+    "carries the vault",
+    "version history"
+   ],
+   "direction": "Device graph: phone, laptop, spark chips; sync arrows pulse through a cloud glyph on \"carries\", version-history clock chip taps in, subscription chip lands on cue 1. Subtle: the cloud is drawn as a small vendor mark (placeholder), honestly labeled (not local).",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g062",
+   "start": 1074.066667,
+   "end": 1094.333333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 32222,
+   "endFrame": 32830,
+   "scene": "contrast",
+   "cues": [
+    [
+     1074.559,
+     1075.599
+    ],
+    [
+     1077.861,
+     1078.842
+    ],
+    [
+     1083.608,
+     1084.609
+    ],
+    [
+     1087.792,
+     1088.933
+    ]
+   ],
+   "cuePhrases": [
+    "receipts-and-history",
+    "five commands",
+    "merge conflict",
+    "subscription is for"
+   ],
+   "direction": "Contrast, equal weight: left a git receipts card (init/commit/push stamps land like a receipt printing), right a merge-conflict knot that tightens on \"merge conflict\"; then a paid-subscription card slides over the knot on the final cue (the trade made visible, not a dunk: the receipt card stays legible).",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g063",
+   "start": 1094.333333,
+   "end": 1124.866667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 32830,
+   "endFrame": 33746,
+   "cues": [
+    [
+     1094.838,
+     1095.338
+    ],
+    [
+     1095.398,
+     1095.879
+    ],
+    [
+     1097.76,
+     1098.941
+    ],
+    [
+     1099.401,
+     1100.522
+    ],
+    [
+     1103.825,
+     1104.746
+    ],
+    [
+     1115.572,
+     1116.533
+    ],
+    [
+     1119.578,
+     1120.38
+    ]
+   ],
+   "cuePhrases": [
+    "Obsidian",
+    "servers",
+    "end to end encrypted",
+    "keys on my side",
+    "small company",
+    "Git still works",
+    "escape hatch"
+   ],
+   "direction": "Pull-quote card: \"trusting a small company's cryptography\" lands display serif 64px on cue; three small state chips below land per cue (server-held on \"Obsidian\", E2EE lock on \"end to end encrypted\", key-split halves on \"keys on my side\"); a fork glyph branches to a folder chip on \"Git still works\"; escape-hatch door glyph dims in at bottom-right on last cue (always there, never advertised). Accent once: the lock. Idle: lock shackle glints.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g064",
+   "start": 1124.866667,
+   "end": 1158.433333,
+   "kind": "screenshot",
+   "class": "segment",
+   "startFrame": 33746,
+   "endFrame": 34753,
+   "cues": [
+    [
+     1125.363,
+     1125.983
+    ],
+    [
+     1126.644,
+     1127.284
+    ],
+    [
+     1139.093,
+     1139.713
+    ],
+    [
+     1150.06,
+     1151.503
+    ]
+   ],
+   "cuePhrases": [
+    "Once a week",
+    "five minutes",
+    "Once a month",
+    "reboot once on purpose"
+   ],
+   "direction": "Calendar card left (week/month rings land), real ch11-weekly capture right in chrome (four commands run, outputs scroll gently); reboot-on-purpose chip lands with a power icon cycle. Continuous output motion covers the 20s rule. Accent once: the week ring.",
+   "sfx": "keyboard",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g065",
+   "start": 1158.433333,
+   "end": 1161.966667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 34753,
+   "endFrame": 34859,
+   "cues": [
+    [
+     1158.937,
+     1159.258
+    ],
+    [
+     1159.659,
+     1160.3
+    ]
+   ],
+   "cuePhrases": [
+    "hope",
+    "not a plan"
+   ],
+   "direction": "Pull-quote card (this is a punchline): \"A recovery you have never tested / is a hope, not a plan.\" two-line display type, \"hope\" muted, \"plan\" ink, one accent underline under \"plan\". Held 2.5s with drift. Match-cuts from the calendar card.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g066",
+   "start": 1161.966667,
+   "end": 1176.433333,
+   "kind": "diagram",
+   "class": "segment",
+   "startFrame": 34859,
+   "endFrame": 35293,
+   "scene": "map",
+   "cues": [
+    [
+     1162.47,
+     1163.17
+    ],
+    [
+     1165.332,
+     1165.912
+    ],
+    [
+     1166.452,
+     1167.593
+    ],
+    [
+     1168.654,
+     1169.494
+    ],
+    [
+     1171.596,
+     1172.376
+    ]
+   ],
+   "cuePhrases": [
+    "actually get",
+    "answers me",
+    "hardware I own",
+    "locks I set",
+    "text editor"
+   ],
+   "direction": "MAP third visit (payoff): the ch03 five-layer stack returns, same geometry, every node lit in turn on its cue (brain answers, box lights, gate locks, vault chip opens as an editor window). Unlit nodes from visit 1 are all lit: the state change IS the argument. Accent once: the fully lit stack.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g067",
+   "start": 1176.433333,
+   "end": 1195.133333,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 35293,
+   "endFrame": 35854,
+   "scene": "contrast",
+   "cues": [
+    [
+     1176.919,
+     1178.64
+    ],
+    [
+     1181.242,
+     1182.143
+    ],
+    [
+     1182.223,
+     1182.863
+    ],
+    [
+     1190.689,
+     1191.289
+    ],
+    [
+     1192.502,
+     1193.502
+    ]
+   ],
+   "cuePhrases": [
+    "Every prompt I write is a thought",
+    "somebody else",
+    "database",
+    "my desk",
+    "room I locked"
+   ],
+   "direction": "Contrast of the video thesis, equal weight: left a thought card drifts into a corporate database (their policies/breach/price chips orbit it), right a thought card settles onto the desk box and a lock closes. The left world is not a joke: same line quality as the right. Accent once: the lock on the desk side. Idle: orbit chips keep orbiting, lock shackle settles.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g068",
+   "start": 1195.133333,
+   "end": 1204.866667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 35854,
+   "endFrame": 36146,
+   "cues": [
+    [
+     1195.644,
+     1197.165
+    ],
+    [
+     1199.066,
+     1200.207
+    ],
+    [
+     1202.028,
+     1202.669
+    ],
+    [
+     1202.709,
+     1203.669
+    ]
+   ],
+   "cuePhrases": [
+    "does not mean disconnected",
+    "internet all day",
+    "I decide",
+    "who is inside"
+   ],
+   "direction": "Pull-quote card, one accent word \"decide\": internet pipe stays drawn and flowing (not disconnected, stated plainly), a guest-list chip with a deciding hand glyph lands on \"I decide\". No flags, no fireworks.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g069",
+   "start": 1204.866667,
+   "end": 1227.7,
+   "kind": "takeover",
+   "class": "segment",
+   "startFrame": 36146,
+   "endFrame": 36831,
+   "scene": "strike-list",
+   "cues": [
+    [
+     1205.331,
+     1206.772
+    ],
+    [
+     1208.493,
+     1210.114
+    ],
+    [
+     1214.077,
+     1215.498
+    ],
+    [
+     1218.58,
+     1219.401
+    ],
+    [
+     1221.353,
+     1222.253
+    ]
+   ],
+   "cuePhrases": [
+    "limits, stated plainly",
+    "not a security professional",
+    "not a penetration test",
+    "not the best one",
+    "GitHub holds"
+   ],
+   "direction": "Three limit rows land, plain ink, no spin styling (wins are not quieter; here limits are not dimmer either: they are the credibility): audited-not-pentested chip, model-not-best chip, GitHub-copy chip with repo link glyph. Each lands on its cue, rows stay struck. Idle: rows breathe on settle.",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g070",
+   "start": 1227.7,
+   "end": 1245.566667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 36831,
+   "endFrame": 37367,
+   "cues": [
+    [
+     1228.215,
+     1228.935
+    ],
+    [
+     1230.576,
+     1231.836
+    ],
+    [
+     1233.216,
+     1233.677
+    ],
+    [
+     1236.337,
+     1237.398
+    ],
+    [
+     1242.039,
+     1242.979
+    ]
+   ],
+   "cuePhrases": [
+    "worked for me",
+    "chart your own path",
+    "checklist",
+    "pinned at GitHub",
+    "top to bottom"
+   ],
+   "direction": "Checklist takeover, 12 rows on paper (the durable checklist), rows ripple-lit top to bottom over the run (continuous motion 20s+ rule). All 12 rows stay static-legible the entire beat: the ripple lights, never fades or grays. Repo URL pinned bottom-right legible, \"12 items, read top to bottom\" chip. Hero: the checklist itself (this card must be readable frame by frame).",
+   "builtBy": "hyperframes"
+  },
+  {
+   "id": "g071",
+   "start": 1245.566667,
+   "end": 1258.566667,
+   "kind": "card",
+   "class": "segment",
+   "startFrame": 37367,
+   "endFrame": 37757,
+   "cues": [
+    [
+     1246.08,
+     1246.78
+    ],
+    [
+     1247.701,
+     1248.201
+    ]
+   ],
+   "cuePhrases": [
+    "Subscribe",
+    "what breaks"
+   ],
+   "direction": "End card is the user's authored clip assets/g071V2.mp4 (3840x2160 30fps 13.0s, director-supplied 2026-12-30, replacing the hand-built card): confetti burst, HAPPY NEW YEAR 2027, a Powered-by-open-source credits card, then a CONNECT card with like/subscribe and every handle. The HyperFrames layer adds only what the clip lacks: subscribe bell glyph + subscribe chip on the Subscribe cue in the bottom-left band (clear of the clip's center card), repo chip top-right on the sign-off cue, and the attribution ledger line bottom-left, clear of the card's left edge (Spark photos: Daniel Lu, CC BY-SA 4.0). No duplicate New Year banner: the clip owns it.",
+   "builtBy": "hyperframes"
+  }
+ ],
+ "totalFrames": 37757
+}

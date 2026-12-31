@@ -1,0 +1,1 @@
+{"enters": {"cutSeconds": 0, "frame": 0}, "leaves": {"cutSeconds": 1258.566667, "frame": 37757}, "_why": "no camera and no demo scene in this job; the plate is generated. plan_audio requires a demo json; these bounds produce no demo spine."}

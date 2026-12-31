@@ -1,0 +1,202 @@
+{
+ "host": "Virinchi",
+ "capturedAt": "2026-12-30T03:47:20.829Z",
+ "scenes": [
+  {
+   "id": "ch06-uptime",
+   "match": "the box still there, still serving",
+   "cmds": [
+    {
+     "cmd": "hostname",
+     "out": "virinci\n"
+    },
+    {
+     "cmd": "uptime",
+     "out": " 19:43:13 up 12 days, 13:39,  4 users,  load average: 0.72, 0.95, 0.98\n"
+    }
+   ]
+  },
+  {
+   "id": "ch06-container",
+   "match": "docker ps and the container was simply not there",
+   "cmds": [
+    {
+     "cmd": "docker ps --format 'table {{.Names}}\\t{{.Status}}'",
+     "out": "NAMES                                STATUS\nvllm-spark-128gb-qwen38-flash-next   Up 9 days\n"
+    }
+   ]
+  },
+  {
+   "id": "ch06-restart-policy",
+   "match": "check the restart policy",
+   "cmds": [
+    {
+     "cmd": "docker inspect vllm-spark-128gb-qwen38-flash-next --format 'RestartPolicy: {{.HostConfig.RestartPolicy.Name}}'",
+     "out": "RestartPolicy: unless-stopped\n"
+    }
+   ]
+  },
+  {
+   "id": "ch06-memory",
+   "match": "95 of 128 (real: free -h line)",
+   "cmds": [
+    {
+     "cmd": "free -h | head -2",
+     "out": "               total        used        free      shared  buff/cache   available\nMem:           121Gi       103Gi        16Gi       195Mi       3.5Gi        18Gi\n"
+    }
+   ]
+  },
+  {
+   "id": "ch06-launcher",
+   "match": "run-vllm.sh on screen",
+   "cmds": [
+    {
+     "cmd": "head -24 ~/run-vllm.sh",
+     "out": "#!/usr/bin/env bash\nset -euo pipefail\n\nNAME=\"vllm-spark-128gb-qwen38-flash-next\"\nPORT=8000\nAPI_KEY_FILE=\"$HOME/.vllm_api_key\"\nHF_CACHE_DIR=\"${HF_HOME:-$HOME/.cache/huggingface}\"\n\n[[ -s \"${API_KEY_FILE}\" ]] || { echo \"Missing ${API_KEY_FILE}\" >&2; exit 1; }\nAPI_KEY=\"$(<\"${API_KEY_FILE}\")\"\n\nmkdir -p \"${HF_CACHE_DIR}\" \"$HOME/.cache/vllm\" \\\n  \"$HOME/.cache/flashinfer\" \"$HOME/.triton\" \"$HOME/.cache/b12x\"\n\ndocker rm -f \"${NAME}\" >/dev/null 2>&1 || true\n\ndocker run -d \\\n  --name \"${NAME}\" \\\n  --restart unless-stopped \\\n  --gpus all \\\n  --ipc host \\\n  --network host \\\n  --shm-size=16g \\\n  --ulimit memlock=-1 \\\n"
+    }
+   ]
+  },
+  {
+   "id": "ch07-audit-ports",
+   "match": "what is listening",
+   "cmds": [
+    {
+     "cmd": "ss -tln | head -9",
+     "out": "State  Recv-Q Send-Q                          Local Address:Port  Peer Address:PortProcess\nLISTEN 0      4096                               127.0.0.54:53         0.0.0.0:*          \nLISTEN 0      4096                            127.0.0.53%lo:53         0.0.0.0:*          \nLISTEN 0      2048                                  0.0.0.0:8000       0.0.0.0:*          \nLISTEN 0      4096                                  0.0.0.0:22         0.0.0.0:*          \nLISTEN 0      4096                                127.0.0.1:11000      0.0.0.0:*          \nLISTEN 0      4096                                127.0.0.1:631        0.0.0.0:*          \nLISTEN 0      4096                            100.98.x.x:36689      0.0.0.0:*          \nLISTEN 0      4096                 100.98.x.x%tailscale0:39393      0.0.0.0:*          \n"
+    }
+   ]
+  },
+  {
+   "id": "ch07-audit-last",
+   "match": "who has logged in",
+   "cmds": [
+    {
+     "cmd": "last -n 4 | head -6",
+     "out": "snudurup pts/0        192.168.0.x    Tue Dec 29 16:01   still logged in\nsnudurup pts/0        192.168.0.x    Tue Dec 29 16:00 - 16:00  (00:00)\nsnudurup pts/0        100.122.x.x   Wed Dec 23 13:08 - 15:26  (02:17)\nsnudurup pts/0        192.168.0.x    Sun Dec 20 07:20 - 08:55  (01:34)\n\nwtmp begins Sun Oct  4 20:38:55 2026\n"
+    }
+   ]
+  },
+  {
+   "id": "ch07-ufw",
+   "match": "the firewall rules",
+   "cmds": [
+    {
+     "cmd": "cat /tmp/ufw-status.txt",
+     "out": "Status: active\n\n     To                         Action      From\n     --                         ------      ----\n[ 1] 22/tcp                     ALLOW IN    192.168.0.x/24            \n[ 2] 8000/tcp                   ALLOW IN    192.168.0.x/24            \n[ 3] 8000/tcp on tailscale0     ALLOW IN    Anywhere                  \n[ 4] 22/tcp on tailscale0       ALLOW IN    Anywhere                  \n[ 5] 8000/tcp (v6) on tailscale0 ALLOW IN    Anywhere (v6)             \n[ 6] 22/tcp (v6) on tailscale0  ALLOW IN    Anywhere (v6)             \n\n"
+    }
+   ]
+  },
+  {
+   "id": "ch07-services",
+   "match": "unattended upgrades and fail2ban status",
+   "cmds": [
+    {
+     "cmd": "systemctl is-active unattended-upgrades",
+     "out": "inactive"
+    },
+    {
+     "cmd": "systemctl is-active fail2ban",
+     "out": "inactive"
+    }
+   ]
+  },
+  {
+   "id": "ch07-keys-only",
+   "match": "password logins refused",
+   "cmds": [
+    {
+     "cmd": "grep -RhiE '^(PasswordAuthentication|PermitRootLogin|PubkeyAuthentication)' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/ | sort -u",
+     "out": "PasswordAuthentication no\n"
+    }
+   ]
+  },
+  {
+   "id": "ch09-curl",
+   "match": "one curl one chat completion five words back",
+   "cmds": [
+    {
+     "cmd": "curl -s -o /dev/null -w 'no key: %{http_code}\\n' http://localhost:8000/v1/models; curl -s -o /dev/null -w 'right key: %{http_code}\\n' -H \"Authorization: Bearer $VLLM_KEY\" http://localhost:8000/v1/models",
+     "out": "no key: 401\nright key: 200\n"
+    },
+    {
+     "cmd": "curl -s -H \"Content-Type: application/json\" -H \"Authorization: Bearer $VLLM_KEY\" http://localhost:8000/v1/chat/completions -d '{\"model\":\"nvidia/Qwen3.8-Flash-Next-FP4-Local\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with exactly five words, no reasoning preamble, just the five words.\"}],\"max_tokens\":200}' | python3 -c \"import json,sys; m=json.load(sys.stdin)['choices'][0]['message']; print((m.get('content') or m.get('reasoning','')).strip())\"",
+     "out": "This response has five words\n"
+    }
+   ]
+  },
+  {
+   "id": "ch08-spark-side",
+   "match": "real from the Spark half of the tailscale demo",
+   "cmds": [
+    {
+     "cmd": "ip -4 addr show tailscale0 | grep inet",
+     "out": "    inet 100.98.x.x/32 scope global tailscale0\n"
+    },
+    {
+     "cmd": "tailscale status --peers=false 2>/dev/null | head -1",
+     "out": "100.98.x.x  virinci  raghav.sreeram@  linux  -  \n"
+    },
+    {
+     "cmd": "curl -s -o /dev/null -w 'via tailnet: %{http_code}\\n' --max-time 5 -H \"Authorization: Bearer $VLLM_KEY\" http://100.98.x.x:8000/v1/models",
+     "out": "via tailnet: 200\n"
+    }
+   ]
+  },
+  {
+   "id": "ch11-weekly",
+   "match": "the weekly check ritual",
+   "cmds": [
+    {
+     "cmd": "uptime",
+     "out": " 19:46:07 up 12 days, 13:42,  4 users,  load average: 0.13, 0.58, 0.82\n"
+    },
+    {
+     "cmd": "free -h | head -2",
+     "out": "               total        used        free      shared  buff/cache   available\nMem:           121Gi       103Gi        16Gi       195Mi       3.5Gi        18Gi\n"
+    },
+    {
+     "cmd": "docker ps --format 'table {{.Names}}\\t{{.Status}}'",
+     "out": "NAMES                                STATUS\nvllm-spark-128gb-qwen38-flash-next   Up 9 days\n"
+    },
+    {
+     "cmd": "journalctl -u tailscaled --since '-24 hours' --no-pager 2>/dev/null | tail -3",
+     "out": "-- No entries --\n"
+    }
+   ]
+  },
+  {
+   "id": "ch06-log-loading",
+   "match": "logs show (real docker logs Model loading line)",
+   "cmds": [
+    {
+     "cmd": "docker logs vllm-spark-128gb-qwen38-flash-next 2>&1 | grep -m1 'Model loading took' | cut -c1-170",
+     "out": "(EngineCore pid=173) INFO 12-20 16:38:24 [model_runner.py:456] Model loading took 70.32 GiB memory and 164.977111 seconds\n"
+    }
+   ]
+  },
+  {
+   "id": "ch07-password-refused",
+   "match": "my second terminal refused my password (client-side, real)",
+   "cmds": [
+    {
+     "cmd": "ssh -o BatchMode=yes -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive -o ConnectTimeout=8 Virinchi hostname",
+     "out": "snudurupati@virinci.local: Permission denied (publickey)."
+    }
+   ]
+  },
+  {
+   "id": "ch11-apt",
+   "match": "pending updates weekly check (real apt list)",
+   "cmds": [
+    {
+     "cmd": "apt list --upgradable 2>/dev/null | grep -c upgradable",
+     "out": "71\n"
+    },
+    {
+     "cmd": "apt list --upgradable 2>/dev/null | sed -n '2,4p' | cut -c1-90",
+     "out": "cryptsetup-bin/noble-updates,noble-security 2:2.7.0-1ubuntu4.4 arm64 [upgradable from: 2:2\ncryptsetup-initramfs/noble-updates,noble-security 2:2.7.0-1ubuntu4.4 all [upgradable from:\ncryptsetup/noble-updates,noble-security 2:2.7.0-1ubuntu4.4 arm64 [upgradable from: 2:2.7.0\n"
+    }
+   ]
+  }
+ ]
+}

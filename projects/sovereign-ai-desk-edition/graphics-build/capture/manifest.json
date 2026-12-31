@@ -1,0 +1,128 @@
+{
+ "host": "Virinchi",
+ "notes": "Deterministic SSH captures for sovereign-ai-desk-edition. Each scene replays inside terminal chrome, timed to narration word boundaries. Output is scrubbed at capture time: hex40+ tokens never enter manifests; tailnet and LAN addresses masked to octet ranges.",
+ "scenes": [
+  {
+   "id": "ch06-uptime",
+   "match": "the box still there, still serving",
+   "cmds": [
+    "hostname",
+    "uptime"
+   ]
+  },
+  {
+   "id": "ch06-container",
+   "match": "docker ps and the container was simply not there",
+   "cmds": [
+    "docker ps --format 'table {{.Names}}\\t{{.Status}}'"
+   ]
+  },
+  {
+   "id": "ch06-restart-policy",
+   "match": "check the restart policy",
+   "cmds": [
+    "docker inspect vllm-spark-128gb-qwen38-flash-next --format 'RestartPolicy: {{.HostConfig.RestartPolicy.Name}}'"
+   ]
+  },
+  {
+   "id": "ch06-memory",
+   "match": "95 of 128 (real: free -h line)",
+   "cmds": [
+    "free -h | head -2"
+   ]
+  },
+  {
+   "id": "ch06-launcher",
+   "match": "run-vllm.sh on screen",
+   "cmds": [
+    "head -24 ~/run-vllm.sh"
+   ]
+  },
+  {
+   "id": "ch07-audit-ports",
+   "match": "what is listening",
+   "cmds": [
+    "ss -tln | head -9"
+   ]
+  },
+  {
+   "id": "ch07-audit-last",
+   "match": "who has logged in",
+   "cmds": [
+    "last -n 4 | head -6"
+   ]
+  },
+  {
+   "id": "ch07-ufw",
+   "match": "the firewall rules",
+   "cmds": [
+    "cat /tmp/ufw-status.txt"
+   ]
+  },
+  {
+   "id": "ch07-services",
+   "match": "unattended upgrades and fail2ban status",
+   "cmds": [
+    "systemctl is-active unattended-upgrades",
+    "systemctl is-active fail2ban"
+   ]
+  },
+  {
+   "id": "ch07-keys-only",
+   "match": "password logins refused",
+   "cmds": [
+    "grep -RhiE '^(PasswordAuthentication|PermitRootLogin|PubkeyAuthentication)' /etc/ssh/sshd_config /etc/ssh/sshd_config.d/ | sort -u"
+   ]
+  },
+  {
+   "id": "ch09-curl",
+   "match": "one curl one chat completion five words back",
+   "cmds": [
+    "export VLLM_KEY=$(grep '^LLM_API_KEY=' ~/.ai_digest.env | cut -d= -f2-); curl -s -o /dev/null -w 'no key: %{http_code}\\n' http://localhost:8000/v1/models; curl -s -o /dev/null -w 'right key: %{http_code}\\n' -H \"Authorization: Bearer $VLLM_KEY\" http://localhost:8000/v1/models",
+    "export VLLM_KEY=$(grep '^LLM_API_KEY=' ~/.ai_digest.env | cut -d= -f2-); curl -s -H \"Content-Type: application/json\" -H \"Authorization: Bearer $VLLM_KEY\" http://localhost:8000/v1/chat/completions -d '{\"model\":\"nvidia/Qwen3.8-Flash-Next-FP4-Local\",\"messages\":[{\"role\":\"user\",\"content\":\"Reply with exactly five words, no reasoning preamble, just the five words.\"}],\"max_tokens\":200}' | python3 -c \"import json,sys; m=json.load(sys.stdin)['choices'][0]['message']; print((m.get('content') or m.get('reasoning','')).strip())\""
+   ]
+  },
+  {
+   "id": "ch08-spark-side",
+   "match": "real from the Spark half of the tailscale demo",
+   "cmds": [
+    "ip -4 addr show tailscale0 | grep inet",
+    "tailscale status --peers=false 2>/dev/null | head -1",
+    "export VLLM_KEY=$(grep '^LLM_API_KEY=' ~/.ai_digest.env | cut -d= -f2-); curl -s -o /dev/null -w 'via tailnet: %{http_code}\\n' --max-time 5 -H \"Authorization: Bearer $VLLM_KEY\" http://100.98.154.77:8000/v1/models"
+   ]
+  },
+  {
+   "id": "ch11-weekly",
+   "match": "the weekly check ritual",
+   "cmds": [
+    "uptime",
+    "free -h | head -2",
+    "docker ps --format 'table {{.Names}}\\t{{.Status}}'",
+    "journalctl -u tailscaled --since '-24 hours' --no-pager 2>/dev/null | tail -3"
+   ]
+  },
+  {
+   "id": "ch06-log-loading",
+   "match": "logs show (real docker logs Model loading line)",
+   "cmds": [
+    "docker logs vllm-spark-128gb-qwen38-flash-next 2>&1 | grep -m1 'Model loading took' | cut -c1-170"
+   ]
+  },
+  {
+   "id": "ch07-password-refused",
+   "local": true,
+   "match": "my second terminal refused my password (client-side, real)",
+   "cmds": [
+    "ssh -o BatchMode=yes -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive -o ConnectTimeout=8 Virinchi hostname"
+   ]
+  },
+  {
+   "id": "ch11-apt",
+   "match": "pending updates weekly check (real apt list)",
+   "cmds": [
+    "apt list --upgradable 2>/dev/null | grep -c upgradable",
+    "apt list --upgradable 2>/dev/null | sed -n '2,4p' | cut -c1-90"
+   ]
+  }
+ ]
+}

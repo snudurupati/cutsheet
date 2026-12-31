@@ -1,0 +1,841 @@
+{
+  "source": "outputs/transcript-cut.json",
+  "fps": 30,
+  "totalSeconds": 1249.47,
+  "candidates": [
+    {
+      "start": 0.5,
+      "end": 1248.64,
+      "cue": "analogy",
+      "scene": "analogy",
+      "marker": "think of a",
+      "draw": "One drawn object, line art, built in movements on the spoken cues.",
+      "section": null,
+      "text": "Every prompt you send to a cloud, AI gets filed on somebody else's machine. My notes. My client work. The unfinished thoughts I would not read aloud in a room. A few weeks ago, I built the opposite of that. A box about 150 millimeters wide, serving a model with a 262,000 token context window. Behind a firewall I set myself, reachable on my network and through a private tunnel, driven by the deep seek harness I use for everything. I will show you every step of building it, including the parts that broke. By the end, you will have one on your desk too. Think of a restaurant versus your own kitchen. At the restaurant, the food is good and somebody else does the work. But the chef sees your order, the menu changes without telling you, and the prices are set by people you will never meet. In your own kitchen, you buy the groceries and you do the cooking. But nobody knows what you ate. Local AI is the kitchen. There are four reasons I made the switch. One, privacy. Prompts, files, and notes never leave my network. Two, continuity. The model I run today is the model I run next year. No silent updates. No retired versions. When a hosted model changes without telling you, That is a policy made about you by them. Three, predictable cost. The hardware is a one-time purchase, and no per token meter is running. Mine was about $6,950 before tax. With California tax, three years of protection, and a surge protector I did not need, about $8,174. that buys a lot of hosted tokens, and I want you to sit with the number before you buy the box. Four, control. I decide what the model can see, what it can touch, and who can reach it. Now the honest ledger. A local model is weaker than the best hosted ones on some tasks. You pay for the hardware up front, and you become the sysadmin. which is the job this whole video is about. Here is the whole thing on one page. Five layers, bottom to top. Hardware, an NVIDIA DGX Spark. GB10 chip, 128 gigabytes of unified memory. Model server, VLLM in Docker, an OpenAI-style API on port 8000, protected by an API key. Model QN3. 8 flashnext quantized to fp4 with a 262,144 token context network ufwill on the spark open only to my subnet and the tailnet plus tailscale for anywhere else and client plus memory the deep seek harness on my macbook pro with a plain markdown vault that obsidian sync carries between my machines Think of the 128 gigabytes as a fuel tank. The model weights and the conversation cache both draw from the same tank. So a bigger tank is what lets you run a bigger engine for longer. Security works like a house with three locks. The firewall is the gate. SSH keys are the front door. The API key is the safe in the bedroom. Somebody has to get past all three to touch my model. Unboxing takes 5 minutes. The real work is what comes after. I wired the Spark into my network with one Ethernet cable and went through the DGX OS first boot setup. The isolation story everyone tells you first is mine too, and I will tell you exactly where it ended up in Chapter 5. Then I installed NVIDIA Sync on the Mac. Sync sets up the SSH keys and port forwarding for you, which beats hand-rolling them on day one. Before anything else, update everything. I did firmware through the DGX dashboard, because that is the path NVIDIA supports, and it handles the ordering and the reboots. Then the regular packages. I had about 100 updates waiting, so do not start this mid-job. and know that the model server stops on every reboot until we fix that in Chapter 6. A word about the router, because this is where my plan and my reality parted company. The textbook build says put the spark behind its own travel router. Own subnet, own firewall, nothing on the main network able to start a conversation with it. I tried the air gap first, a travel router with nothing plugged into its WAN port. The safest option, and it got annoying fast. Because no internet means no apt updates, no docker pulls and no model downloads. Then reality set in. The box wants constant pulls, and every hop I add is another place for it to break. So today, the spark sits on my main network. One cable, one subnet, one address. What replaced the isolation story is a firewall on the box itself. It denies everything coming in, allows what goes out, and lets SSH and port 8000 from my own subnet and the tailnet, nothing else. That is not the same as network isolation. If something is already inside my LAN, it is a neighbor, not a stranger. What it does is close every door to everyone outside. If you can afford the extra hop, a VLAN or that travel router, set it up like this. Router mode, on a different subnet than your main network. WPA2 or WPA3 with a random passphrase, 20 characters or more. WPS off. UPNP off. No port forwards, no DMZ, remote admin off. If you stay flat like me, The firewall on the box stops being optional. And hide the SSID, block WAN pings, set a MAC allow list if you like. My honest take, those are speed bumps. An SSID shows up in any scanner and MAC addresses can be spoofed. Do the real settings first and treat these as hobbies. VLLM is the engine that loads the model and serves it over an API. I run it in Docker using a community image built for the Spark, starting from a published recipe for this exact model on this exact box. A few of the flags are worth knowing because they are where the money goes. The MaxModelLen flag at 262,144 is the 256K context. KV cache at FP8 and GPU memory utilization at 0. 8 are how the weights and the conversation cache fit inside 128GB with room left for the operating system. The speculative config makes the model draft a few tokens ahead and check them, which is where most of the speed comes from. The reasoning parser, the tool call parser, an auto tool choice return thinking, and tool calls in a shape the harness understands. And MaxNumSex at 8 lets 8 requests run at once. Now the part that broke. I launched the model from NVIDIA Sync, and every time Sync disconnected, the model disappeared. It was not crashed. It was gone. I checked Docker PS, and the container was simply not there. The recipe script stops and removes the container when it exits, so my model had the life expectancy of my login session. The fix was to stop using it for launching and write my own, detached with a restart policy so it survives disconnects and reboots alike. First the key. Generate it. Then store it in a file only you can read. Mine lives at home in a file the launcher reads on startup. Then the run script. Docker run detached with a restart policy of unless stopped. Host networking, GPU access, the model cache mounted in. And the serve command with those flags from a minute ago. Verify it three ways. The container reports the restart policy you asked for. The logs show the model loading. And curl hits the model's endpoint and gets a 401. A 401 is the good answer here. The API is up and asking for a key. Loading takes a few minutes. This box has one memory pool for everything, so the honest check is free. not nvidia smi and it reads about 103 of 121 gigs resident on a day that has been up two weeks then the test that actually matters i disconnected sync for 20 minutes the container was still up The first thing I did was audit my own box, and I audited it before I trusted it. I checked who had logged in, what was listening, what the firewall actually said. Here is what an honest audit found on the real machine on screen. The good news. Every login in the log was my own key from my own machines. Password logins are off, and not by accident. There is a file in SSHD config called 00hardening. Conf that says so, and a second terminal refused my password before I touched it. The firewall is active and small, which is what you want. Look at the table. SSH and port 8000 from my subnet. The same two over the tailnet interface. That is the whole door. and because the container uses host networking with no published ports, UFWA actually applies. Docker never bypasses it, which is the whole reason I chose host networking. The less good news stated plainly. The API binds every interface, so the firewall is what stands between the model and the network, not a default deny bind. The API key gets passed to VLLM as a command line flag, which means any local user could read it from the process list. It lives in a file only my account can read, and this is a one-user box, so the risk is small and real. Moving it to an environment variable is the next patch. And two things I did not install fail to ban an unattended upgrades. Both would help. On a single user box behind an honest firewall, they were my last two priorities, not my first four, and pretending otherwise belongs in a different video. The Spark sits on my LAN. Tailscale is the one door I cut through the wall, and only my own devices have a key to it. Think of a private tunnel between two garages. Every device gets a stable address that starts with 100, the traffic is encrypted, and there is no port forwarding. Install it on the Spark and on every device that needs to reach it. Then add the two firewall rules from the last chapter. On the box, tail scale status shows my laptop and the other machines by name with their 100 addresses. Now the hour I wasted, so you do not have to waste it. A client could not reach the model over tail scale and curl, just hung. Two causes, both of them yours to check. The firewall only allowed the LAN subnet, and the tailnet interface was not one of them. Or the client machine was not actually on the tailnet, so its packets had no identity to arrive with. The rule of thumb, and it is worth tattooing somewhere, a timeout means something is silently dropping your packets. A refused connection means nothing is listening. They are different problems, and they have different fixes. So verify in order. The client shows a 100 address of its own. Tailscale ping the spark. Then curl the models and point, and a 401 means you are through. Two things make it stick. On the client, launch Tailscale at login and leave it connected. On the spark, the daemon is enabled and running. And in the admin console, disable key expiry on the spark, because node keys expire after a while and it breaks silently, on the one day you are traveling. The final test is the one that tells you the whole chain works from outside your house. Phone on cellular hotspot, SSH to the tail scale address, host name comes back. This is the part I use every day for everything. The DeepSeek harness is my window into the model. It runs on the Mac. My memory lives in files I can open and it gets out of my way. That is why it is the only client on this desk. It needs two things from the Spark, an address and a key. At the desk that is the LAN address, port 8000 V1. Away from the desk, it is the 100 address, and only the port 8000 changes. The key is the one we generated in Chapter 6, stored in a file on each machine that needs it. The model name is whatever VLLM serves, in my case QN3. 8 FlashNext FP4. Tool calling and thinking work, because of those parser flags from Chapter 6. Before you blame the harness, test the endpoint on its own. One curl, one chat completion, five words back. And yes, the URL says HTTP, not HTTPS. That is fine here, because Tailscale already encrypts the tunnel. A model forgets everything when the session ends, so memory has to live somewhere I control. Mine lives in plain markdown files in an obsidian vault called Budai, organized as areas, projects, resources, and archives. Every note is a file on my disk and obsidian is the window I read it through. The harness reads and writes the same files I do. so what it learns is something I can open, read, and correct. Getting it to my phone and the other laptop is one paid subscription. Obsidian Sync carries the vault between machines with version history, and I stopped hand-rolling Git for this. Git was the receipts and history answer, free and local, five commands and a private repo. It worked. then one merge conflict on a day, I was in a hurry taught me what a subscription is for. The honest ledger. The notes pass through and live on Obsidian servers. They sync end to end encrypted, keys on my side their side. So I am trusting a small company's cryptography, which is a different risk than trusting the model company's training data policy and smaller. If that trade is not yours, Git still works, and a folder the sink ignores is always an escape hatch. Hardening is not a one-time job. Once a week, I spend five minutes on it. Who has logged in recent logins, failed SSH attempts? What is listening, firewall status, container list, pending updates? Once a month, apply updates, check firmware in the DGX dashboard, and read the authorized keys file for a key you do not recognize. and reboot once on purpose, to prove the model and the firewall come back on their own. A recovery you have never tested is a hope, not a plan. So what did I actually get? A model that answers me on hardware I own, behind locks I set, with memory I can open in a text editor. But the real thing is bigger than that. Every prompt I write is a thought. When my thoughts live in somebody else's database, they fall under their policies, their breaches, and their price changes. When they live on a box on my desk, They stay in a room I locked. Sovereignty does not mean disconnected. I use the internet all day. It means I decide who is inside. Now the limits stated plainly. I am not a security professional. I audited my own box, and that is not a penetration test. The model I run is not the best one available. and GitHub holds a copy of my notes, the checklist I am about to show you. This is what worked for me. You should chart your own path. The checklist for the whole build is on screen now and pinned at GitHub. com slash snoojeroo potty. Run it top to bottom before you call your setup done. Subscribe if you want to see what breaks next."
+    }
+  ],
+  "signals": [
+    {
+      "kind": "long-pause",
+      "at": 28.84,
+      "seconds": 3.02,
+      "why": "3.02s of silence before 'Behind'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 200.48,
+      "seconds": 1.89,
+      "why": "1.89s of silence before '8'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 427.74,
+      "seconds": 1.64,
+      "why": "1.64s of silence before 'WPA2'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 435.64,
+      "seconds": 1.7,
+      "why": "1.70s of silence before 'WPS'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 975.33,
+      "seconds": 2.73,
+      "why": "2.73s of silence before 'Away'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 996.78,
+      "seconds": 1.58,
+      "why": "1.58s of silence before 'FlashNext'. He is landing something."
+    },
+    {
+      "kind": "long-pause",
+      "at": 1005.86,
+      "seconds": 1.61,
+      "why": "1.61s of silence before 'Before'. He is landing something."
+    },
+    {
+      "kind": "long-beat",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "1248.1s in one breath group. Above the style's 20s continuous-motion floor, so whatever goes here must keep moving for its whole run."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'every' said 13 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'gets' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'somebody' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'machine' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'notes' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'client' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'work' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'read' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'room' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'model' said 29 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'token' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'context' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'window' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'behind' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'firewall' said 13 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'network' said 9 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'through' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'private' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'tunnel' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'harness' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'everything' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'show' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'desk' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'think' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'kitchen' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'good' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'else' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'does' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'changes' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'you' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'never' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'local' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'four' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'files' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'next' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'updates' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'hosted' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'policy' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'three' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'hardware' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'mine' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'before' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'want' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'box' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'reach' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'honest' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'than' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'whole' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'here' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'five' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'nvidia' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'spark' said 12 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'memory' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'vllm' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'docker' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'port' said 9 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'8000' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'key' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'open' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'only' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'subnet' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'tailnet' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'tailscale' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'vault' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'obsidian' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'sync' said 8 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'between' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'machines' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'tank' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'conversation' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'cache' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'both' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'from' said 14 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'same' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'bigger' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'lets' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'works' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'keys' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'door' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'minutes' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'real' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'comes' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'into' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'first' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'isolation' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'where' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'chapter' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'stops' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'router' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'says' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'travel' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'nothing' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'main' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'means' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'address' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'something' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'inside' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'different' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'off' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'list' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'shows' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'over' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'flags' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'check' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'parser' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'tool' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'once' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'disconnected' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'container' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'login' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'own' said 5 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'restart' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'file' said 7 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'lives' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'reads' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'host' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'networking' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'curl' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'test' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'listening' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'small' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'interface' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'needs' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'tail' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'scale' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'name' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'their' said 6 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'back' said 3 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    },
+    {
+      "kind": "repeated-word",
+      "at": 0.5,
+      "seconds": 1248.14,
+      "why": "'live' said 4 times in one breath group. That word is the concept. Promote it to type and drop the rest."
+    }
+  ]
+}

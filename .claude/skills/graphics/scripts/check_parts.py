@@ -24,8 +24,17 @@ import argparse, json, os, subprocess, sys, tempfile
 from PIL import Image, ImageChops, ImageStat
 
 
-def ink_bbox(path, thr=170, alpha=False):
+def ink_bbox(path, thr=170, alpha=False, bg=None, bg_thr=60):
     """path is an RGBA still of the part; flatten it onto the page colour here.
+
+    --bg (2026-12-30, sovereign-ai-desk-edition, human-approved write-back): jobs
+    on a DARK plate (style palette job-localised to dark mode) invert the test.
+    The paper colour is then the background and the ink is light, so the light-mode
+    rule "luma < 170 is ink" reads the entire plate as ink: 142 false CLIPPED rows
+    on a job whose cards were verified unclipped from frames. With bg set, flatten
+    onto that colour and call a pixel ink by its DISTANCE from the bg luma, so the
+    page itself never counts. Default (no --bg) keeps the light-job behaviour
+    exactly as it was: same cream flatten, same absolute threshold.
 
     Do NOT flatten with ffmpeg by overlaying onto a lavfi colour source. That was
     the first implementation and it silently returned BLANK frames: seeking a
@@ -41,20 +50,27 @@ def ink_bbox(path, thr=170, alpha=False):
         # colour cannot see. 05-agent-swarm: g05, g08, g14, g17, g17b read EMPTY with full
         # alpha in the render. Ink still sets the box, for the clipping test; opaque alpha
         # only decides whether the frame is empty.
-        b = ink_bbox(path, thr)
+        b = ink_bbox(path, thr, bg=bg, bg_thr=bg_thr)
         if b is not None:
             return b
         ab = src.getchannel("A").point(lambda v: 255 if v > 128 else 0).getbbox()
         return None if ab is None else "alpha-only"
-    im = Image.new("RGB", src.size, (247, 245, 241))
+    paper = (247, 245, 241) if bg is None else tuple(
+        int(bg.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+    im = Image.new("RGB", src.size, paper)
     im.paste(src, (0, 0), src)
     im = im.convert("L")
     W, H = im.size
     px = im.load()
+    if bg is None:
+        is_ink = lambda v: v < thr
+    else:
+        bgl = 0.299 * paper[0] + 0.587 * paper[1] + 0.114 * paper[2]
+        is_ink = lambda v: abs(v - bgl) > bg_thr
     x0, y0, x1, y1 = W, H, -1, -1
     for y in range(0, H, 3):
         for x in range(0, W, 3):
-            if px[x, y] < thr:
+            if is_ink(px[x, y]):
                 if x < x0: x0 = x
                 if x > x1: x1 = x
                 if y < y0: y0 = y
@@ -109,6 +125,12 @@ def main():
     ap.add_argument("--only", default="", help="comma-separated part ids")
     ap.add_argument("--samples", type=int, default=5)
     ap.add_argument("--edge", type=int, default=4, help="px from the frame edge that counts as clipped")
+    ap.add_argument("--bg", default="",
+                    help="#RRGGBB page colour of a DARK-mode plate (job-localised palette). "
+                         "Flattens onto it and reads ink by distance from its luma instead of "
+                         "luma < 170, so the dark paper is not counted as ink. Omit for light jobs.")
+    ap.add_argument("--bg-threshold", type=int, default=60,
+                    help="min |luma distance| from --bg for a pixel to count as ink")
     ap.add_argument("--still-seconds", type=float, default=5.0,
                     help="flag a FULL-FRAME takeover that holds a still picture this long. "
                          "0 disables the check.")
@@ -155,7 +177,8 @@ def main():
             subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y",
                             "-ss", f"{t:.2f}", "-i", f, "-frames:v", "1",
                             "-pix_fmt", "rgba", png], check=True)
-            b = ink_bbox(png, alpha=p["class"] == "overlay")
+            b = ink_bbox(png, alpha=p["class"] == "overlay",
+                         bg=a.bg or None, bg_thr=a.bg_threshold)
             if b is None:
                 empty += 1
                 continue
